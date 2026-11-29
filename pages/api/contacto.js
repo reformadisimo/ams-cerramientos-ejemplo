@@ -84,7 +84,7 @@ async function aviso(d, res, detalle) {
     await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: 'Bearer ' + clave, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: DE, to: AVISO_PARA.split(',').map(s => s.trim()).filter(Boolean), bcc: AV.bcc, subject: (d.encaje ? d.encaje.split(' (')[0] + ' · ' : '') + 'Nuevo contacto: ' + String(d.nombre).slice(0, 40) + ' (' + (res.origen || 'sin dato') + ')', html })
+      body: JSON.stringify({ from: DE, to: AVISO_PARA.split(',').map(s => s.trim()).filter(Boolean), bcc: AV.bcc, reply_to: 'info@amscerramientos.es', subject: (d.encaje ? d.encaje.split(' (')[0] + ' · ' : '') + 'Nuevo contacto: ' + String(d.nombre).slice(0, 40) + ' (' + (res.origen || 'sin dato') + ')', html })
     });
   } catch (e) { /* el aviso no puede tumbar el guardado */ }
 }
