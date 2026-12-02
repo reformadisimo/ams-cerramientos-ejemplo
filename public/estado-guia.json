@@ -1,11 +1,15 @@
 {
- "version": "2026-11-30T09:00",
- "fecha": "30 de noviembre de 2026",
- "aviso": "",
+ "version": "2026-12-02T09:00",
+ "fecha": "2 de diciembre de 2026",
+ "aviso": "Tus anuncios de Google ya están en marcha desde el 1 de diciembre.",
  "ultimo": [
   {
-    "f": "30 nov",
-    "t": "Perfecto, quedamos así: mañana 1 de diciembre empezamos\n- Gracias por contestar. **Lo de la tarjeta lo llevas bien**: cuando llegue la nueva, avísanos y te decimos dónde ponerla\n- No tienes que hacer nada más ahora"
+   "f": "1 dic",
+   "t": "Tus anuncios de Google ya están en marcha\n- Los activamos el **1 de diciembre**, como acordamos\n- Van a **ventanas y cancelas**, **16 € al día** en total (unos 500 € al mes)\n- Es poco dinero: los primeros días saldrán **pocos clics**. Lo normal es esperar **una o dos semanas** para ver qué funciona\n- **Tú no tienes que hacer nada** ahora. Nosotros vamos mirando y te contamos\n- Cuando tengas la tarjeta nueva, avísanos y te decimos dónde ponerla"
+  },
+  {
+   "f": "30 nov",
+   "t": "Perfecto, quedamos así: mañana 1 de diciembre empezamos\n- Gracias por contestar. **Lo de la tarjeta lo llevas bien**: cuando llegue la nueva, avísanos y te decimos dónde ponerla\n- No tienes que hacer nada más ahora"
   },
   {
    "f": "29 nov",
@@ -53,7 +57,7 @@
   }
  ],
  "cuentas": {
-  "ads": "Tu cuenta de Google Ads (con tu Gmail amscerramientos@gmail.com) está conectada con Casiopea 360 y la sigues controlando tú. La campaña de prueba que creó Google está pausada, y las nuestras (ventanas, cancelas y tu marca) están preparadas en pausa: nada se activa sin tu visto bueno, a partir del 1 de diciembre. Facebook e Instagram: la página de Facebook nueva la creas tú (la de Raúl se elimina) y luego nos das acceso como socio.",
+  "ads": "Tu cuenta de Google Ads (con tu Gmail amscerramientos@gmail.com) está conectada con Casiopea 360 y la sigues controlando tú. Desde el 1 de diciembre están en marcha los anuncios de ventanas y cancelas, con 16 € al día en total (unos 500 € al mes). La campaña de prueba que creó Google sigue pausada. Cuando tengas la tarjeta nueva, avísanos y te decimos dónde ponerla. Facebook e Instagram: la página de Facebook nueva la creas tú (la de Raúl se elimina) y luego nos das acceso como socio.",
   "analytics": "Ya tienes tu propia cuenta de Google Analytics, creada por ti con tu correo de Gmail de empresa, y nos has dado acceso de administrador. Nos has pasado el código de medición para conectarla con la web nueva.",
   "dominio": "Tuyo, en DonDominio, a tu nombre, y se renueva solo. Tu web nueva está en amscerramientos.es desde el 2 de noviembre. Tu correo info@amscerramientos.es también está ya en DonDominio (desde el 3 de noviembre), a tu nombre, y desde el 11 de noviembre lo recibes bien en tu Outlook.",
   "search": "Search Console: ya eres propietario con amscerramientos@gmail.com. Le hemos enviado a Google el mapa de tu web nueva (70 páginas). Clarity (cómo se mueve la gente por la web): ya estás dentro como administrador. Bing: entra una vez en bing.com/webmasters con tu Gmail y pulsa «Importar».",
