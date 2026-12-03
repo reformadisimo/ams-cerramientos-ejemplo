@@ -112,7 +112,7 @@ module.exports = async (req, res) => {
       const detalle = String(d.detalle || '').slice(0, 4000); delete d.detalle; // texto largo solo para el correo a Javi
       const r = await rpc('web_contacto', { d });
       if (nivel !== 'No encaja') await aviso(d, r, detalle); // lo que no encaja queda en la libreta, sin correo a Javi
-      return res.json({ ok: !!(r && r.ok) });
+      return res.json({ ok: !!(r && r.ok), nuevo: !!(r && r.ok && !r.repetido) });
     }
     return res.status(400).json({ ok: false });
   } catch (e) {
