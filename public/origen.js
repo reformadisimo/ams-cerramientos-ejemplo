@@ -48,7 +48,18 @@
   }
   function enviar(cuerpo) {
     var s = JSON.stringify(cuerpo);
-    try { fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: s, keepalive: true }).catch(function () {}); }
+    var medirSolicitud = cuerpo.tipo === 'contacto' && permiso();
+    try {
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: s, keepalive: true })
+        .then(function (respuesta) {
+          if (!medirSolicitud || !respuesta.ok) return;
+          return respuesta.json().then(function (resultado) {
+            if (resultado.nuevo === true && permiso() && window.amsEvento) {
+              window.amsEvento('solicitud_recibida', { canal: cuerpo.canal });
+            }
+          });
+        }).catch(function () {});
+    }
     catch (e) { try { navigator.sendBeacon(API, new Blob([s], { type: 'application/json' })); } catch (e2) {} }
   }
   // Para la calculadora, el configurador y el chat
