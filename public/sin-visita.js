@@ -104,7 +104,7 @@
         var m = medir(v.folio, v.marco);
         if (m && m.ancho >= 20 && m.ancho <= 600 && m.alto >= 20 && m.alto <= 400) {
           an.value = m.ancho; al.value = m.alto; v.como = 'foto';
-          aviso('Tu ventana mide unos ' + m.ancho + ' × ' + m.alto + ' cm.' + (Math.max(m.ancho, m.alto) > 180 ? ' Como es un hueco grande, esta medida es solo orientativa: la confirmamos con láser al medir.' : ''));
+          aviso('Tu ventana mide unos ' + m.ancho + ' × ' + m.alto + ' cm.' + (Math.max(m.ancho, m.alto) > 180 ? ' Como es un hueco grande, esta medida es solo orientativa: la confirmamos al medir.' : ''));
         } else aviso('La medida no sale bien. Pulsa «Volver a marcar» y toca bien las esquinas, o escribe la medida a mano.', true);
       }
     }
@@ -204,7 +204,7 @@
       y += 3;
       u.datos.forEach(function (x, k) { var p = u.precio.lineas[k]; txt('· ' + linea(x, k) + (p ? ': ' + eur(p.low) + ' a ' + eur(p.high) : ''), 11); });
       y += 4;
-      txt('Las medidas se han calculado con la foto y el folio, y son aproximadas. Antes de fabricar vamos a tu casa, medimos con láser y te damos el presupuesto definitivo por escrito, sin compromiso.', 10, false, [74, 90, 104]);
+      txt('Las medidas se han calculado con la foto y el folio, y son aproximadas. Antes de fabricar vamos a tu casa, medimos y te damos el presupuesto definitivo por escrito, sin compromiso.', 10, false, [74, 90, 104]);
       txt('Te contestamos lo antes posible y vamos a medir en 1 o 2 días. Si lo prefieres, llámanos o escríbenos por WhatsApp al 639 78 82 20.', 10, false, [74, 90, 104]);
       u.fotos.forEach(function (f, k) {
         if (!f) return;
@@ -229,7 +229,7 @@
         '<div class="sv-precio">' + eur(r.precio.low) + ' a ' + eur(r.precio.high) + '</div><p style="margin:0;color:#4A5A68">' + (r.precio.iva ? 'IVA incluido. ' : 'Más IVA. ') + 'PVC de calidad, vidrio térmico, montaje y remates incluidos.</p>' +
         '<ul>' + datos.map(function (x, k) { var p = r.precio.lineas[k]; return '<li>' + esc(linea(x, k)) + (p ? ': <b>' + eur(p.low) + ' a ' + eur(p.high) + '</b>' : '') + '</li>'; }).join('') + '</ul>' +
         (r.correo ? '<p style="margin:0;color:#1B6B3A;font-weight:600">Te lo hemos mandado a ' + esc(m) + '.</p>' : '') +
-        '<p style="margin:0;line-height:1.55"><b>¿Y ahora?</b> Te contestamos lo antes posible y vamos a medir con láser en 1 o 2 días, para darte el presupuesto definitivo por escrito, sin compromiso.</p>' +
+        '<p style="margin:0;line-height:1.55"><b>¿Y ahora?</b> Te contestamos lo antes posible y vamos a medir en 1 o 2 días, para darte el presupuesto definitivo por escrito, sin compromiso.</p>' +
         '<div style="display:flex;flex-wrap:wrap;gap:12px"><button type="button" class="b1" id="sv-pdf">Descargar en PDF</button><a class="b2" href="tel:+34639788220">Llamar ahora</a><a class="b2" href="https://wa.me/34639788220">WhatsApp</a></div>';
       document.getElementById('sv-pdf').addEventListener('click', pdf);
     }

@@ -91,7 +91,7 @@ module.exports = async (req, res) => {
     '<p>Hola' + (nombre && nombre !== '(sin nombre)' ? ' ' + esc(nombre.split(' ')[0]) : '') + ':</p>' +
     '<p>Hemos recibido tu petición de visita para el <b>' + esc(diaTxt) + ' a las ' + esc(hora) + '</b>.</p>' +
     '<p>Te llamamos o te escribimos por WhatsApp para <b>confirmártela</b>. Si a esa hora no podemos, te proponemos otra muy cerca.</p>' +
-    '<p>En la visita medimos con láser, te enseñamos los modelos y te damos el presupuesto definitivo por escrito, gratis y sin compromiso. Como ya conoces tu precio, el definitivo sale prácticamente igual.</p>' +
+    '<p>En la visita medimos, te enseñamos los modelos y te damos el presupuesto definitivo por escrito, gratis y sin compromiso. Como ya conoces tu precio, el definitivo sale prácticamente igual.</p>' +
     '<p>Te pedimos un favor: si cambian tus planes o todavía no lo tienes decidido, avísanos y la movemos sin problema. Así podemos atender antes a quien está listo para empezar, y cuando seas tú, iremos igual de rápido a tu casa.</p>' +
     '<p>Un saludo,<br>AMS Cerramientos<br>639 78 82 20</p></div>';
   const manda = body => fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + clave, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(x => x.ok).catch(() => false);

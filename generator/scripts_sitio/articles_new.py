@@ -150,14 +150,14 @@ def a_oscilobatientes():
         + h2("Errores que salen caros")
         + ul([
             "<strong>Ahorrar en el herraje.</strong> Un herraje flojo hace que la hoja se descuelgue y roce en pocos años.",
-            "<strong>Medir a ojo.</strong> Medimos con láser para que la ventana entre al milímetro.",
+            "<strong>Medir a ojo.</strong> Medimos para que la ventana entre al milímetro.",
             "<strong>Instalar sin sellar bien.</strong> Una buena ventana mal sellada pierde buena parte de su aislamiento.",
             "<strong>Elegir el vidrio por precio.</strong> Es lo que determina el confort térmico y el ruido.",
             "<strong>Olvidar el cajón de persiana.</strong> Si es antiguo, conviene cambiarlo a la vez: por ahí se escapa calor.",
             "<strong>Comparar presupuestos que no son comparables.</strong> Mira que incluyan la misma serie, el mismo vidrio, la instalación y la retirada de las ventanas viejas.",
         ])
         + h2("Plazos y proceso")
-        + p("Medimos gratis con láser, fabricamos en nuestro taller en 2 o 3 semanas y montamos con fijación mecánica y sellado. La instalación suele llevar uno o dos días. <a href=\"/ventanas-aluminio\" style=\"color: #B8430A\">Ver ventanas de aluminio</a>.")
+        + p("Medimos gratis , fabricamos en nuestro taller en 2 o 3 semanas y montamos con fijación mecánica y sellado. La instalación suele llevar uno o dos días. <a href=\"/ventanas-aluminio\" style=\"color: #B8430A\">Ver ventanas de aluminio</a>.")
         + h2("En Alcalá de Henares")
         + p("Si vives en una comunidad, el color y el tipo de ventana suelen estar fijados por los estatutos o por acuerdo de la junta: pregunta antes de decidir. Para pisos cerca de vías con tráfico, prioriza el vidrio y el sellado. Cubrimos Alcalá y todo el Corredor del Henares. <a href=\"/alcala-de-henares\" style=\"color: #B8430A\">Ver Alcalá de Henares</a>.")
         + faq([
@@ -177,7 +177,7 @@ def a_oscilobatientes():
             "una oscilobatiente es la ventana que se abre como una puerta y también se inclina desde arriba para ventilar. Es la más cómoda para dormitorios y la que mejor equilibra ventilación y seguridad. Como referencia de 2026, una ventana de aluminio con rotura de puente térmico de 120 × 120 cm, instalada, va de <strong>420 €</strong> (doble vidrio básico) a <strong>580 €</strong> (triple vidrio).",
             inner,
             "¿Cambias las ventanas de casa?",
-            "Te medimos gratis con láser y te damos el presupuesto por escrito, con serie, vidrio e instalación detallados."),
+            "Te medimos gratis  y te damos el presupuesto por escrito, con serie, vidrio e instalación detallados."),
     )
 
 
@@ -185,7 +185,7 @@ def a_instalacion_pvc():
     inner = (
         h2("Qué incluye una buena instalación")
         + ul([
-            "<strong>Medición con láser en obra</strong>, hueco a hueco, antes de fabricar.",
+            "<strong>Medición en obra</strong>, hueco a hueco, antes de fabricar.",
             "<strong>Retirada de la ventana vieja</strong> y de los escombros.",
             "<strong>Colocación del marco</strong> nivelado y a plomo, con fijación mecánica.",
             "<strong>Sellado perimetral</strong> con espuma y silicona adecuada, por dentro y por fuera.",
@@ -196,7 +196,7 @@ def a_instalacion_pvc():
         + table(
             ["Fase", "Qué ocurre", "Tiempo orientativo"],
             [
-                ["Visita y medición", "Medimos con láser y revisamos el estado del hueco", "Sin compromiso, en tu casa"],
+                ["Visita y medición", "Medimos y revisamos el estado del hueco", "Sin compromiso, en tu casa"],
                 ["Fabricación", "Se fabrican las ventanas a medida", "2 a 3 semanas"],
                 ["Instalación", "Desmontaje, colocación, sellado y ajuste", "Uno o dos días en una vivienda estándar"],
                 ["Revisión", "Comprobamos el cierre y los remates", "El mismo día"],
@@ -228,7 +228,7 @@ def a_instalacion_pvc():
         art("Instalación de ventanas de PVC",
             "Cómo se instala bien una ventana de PVC y cuánto se tarda", 5,
             "/img/lapiz-medicion.jpg", "Manos marcando una medida con lápiz y regla antes de cortar",
-            "una instalación bien hecha incluye medición con láser, retirada de la ventana vieja, colocación con fijación mecánica y sellado completo. Suele llevar <strong>uno o dos días</strong>, tras 2 o 3 semanas de fabricación.",
+            "una instalación bien hecha incluye medición, retirada de la ventana vieja, colocación con fijación mecánica y sellado completo. Suele llevar <strong>uno o dos días</strong>, tras 2 o 3 semanas de fabricación.",
             inner,
             "¿Quieres cambiar tus ventanas?",
             "Te medimos gratis y te damos el presupuesto por escrito, con la instalación incluida."),
@@ -357,7 +357,7 @@ def a_epoca():
         + p("Las ventanas se fabrican a medida en el taller, normalmente en 2 o 3 semanas desde que se confirma el presupuesto. Si quieres tenerlas puestas antes de las primeras heladas, lo sensato es pedir presupuesto y que midan a finales de verano o principios de otoño.")
         + h2("Cómo se organiza el cambio para que molesten lo mínimo")
         + ul([
-            "Se mide antes, con láser, y se confirma por escrito la serie, el vidrio y el color.",
+            "Se mide antes y se confirma por escrito la serie, el vidrio y el color.",
             "El día de montaje se trabaja por habitaciones: no se abren todos los huecos a la vez.",
             "Se retiran las ventanas viejas y los escombros el mismo día.",
             "Se sella el perímetro por dentro y por fuera para que no haya filtraciones ni puentes de frío.",

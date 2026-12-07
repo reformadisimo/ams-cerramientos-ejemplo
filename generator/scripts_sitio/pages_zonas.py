@@ -19,7 +19,7 @@ DATA = {
         lead="Fabricamos y montamos ventanas, cerramientos de terraza, puertas y rejas en Torrejón de Ardoz. Estamos a pocos minutos por la A-2, así que medimos pronto y atendemos cualquier incidencia sin esperas.",
         ctx="Torrejón es una ciudad grande del Corredor del Henares, con mucha vivienda en bloque y en comunidades. Por eso lo que más nos piden es cambiar ventanas, cerrar terrazas y reparar persianas, y en comunidades, puertas de portal y garajes.",
         servicios=[("Ventanas de aluminio y PVC", "Mejoran el aislamiento y el ruido en pisos de bloque.", "/ventanas-aluminio", "Ver ventanas"), ("Cerramientos de terraza", "Con acristalamiento a medida y tramitación del permiso.", "/cerramientos-terrazas", "Ver cerramientos"), ("Comunidades", "Puertas de portal, cancelas y mantenimiento de garajes.", "/comunidades", "Ver comunidades")],
-        faq=[("¿Necesito licencia para cerrar la terraza en Torrejón?", "En la mayoría de los casos sí, y además suele hacer falta el visto bueno de la comunidad. Te decimos qué documentación pide el ayuntamiento y te preparamos el presupuesto que hay que presentar."), ("¿Medís sin compromiso?", "Sí. La medición con láser es gratuita y el presupuesto es por escrito."), ("¿Cuánto tardáis?", "La fabricación lleva 2 o 3 semanas y el montaje de las ventanas de una vivienda suele ocupar uno o dos días.")],
+        faq=[("¿Necesito licencia para cerrar la terraza en Torrejón?", "En la mayoría de los casos sí, y además suele hacer falta el visto bueno de la comunidad. Te decimos qué documentación pide el ayuntamiento y te preparamos el presupuesto que hay que presentar."), ("¿Medís sin compromiso?", "Sí. La medición es gratuita y el presupuesto es por escrito."), ("¿Cuánto tardáis?", "La fabricación lleva 2 o 3 semanas y el montaje de las ventanas de una vivienda suele ocupar uno o dos días.")],
     ),
     "villalbilla": dict(
         nombre="Villalbilla", prep="en", kw="Ventanas, cerramientos y puertas",
@@ -77,7 +77,7 @@ def pagina(slug):
                 '<img src="/img/ventana-aluminio.webp" alt="Ventana de aluminio instalada" style="width: 100%; height: 100%; object-fit: cover; display: block">')
     body += sec(head(f"Qué hacemos {d['prep']} {n}") + f'<p style="{P}; max-width: 780px">{d["ctx"]}</p>' + cards(d["servicios"]))
     body += sec(head("Cómo trabajamos") + steps([
-        ("Medición gratis", "Vamos a tu casa y medimos con láser."),
+        ("Medición gratis", "Vamos a tu casa y medimos."),
         ("Presupuesto por escrito", "Con serie, vidrio e instalación detallados."),
         ("Fabricación propia", "En nuestro taller de Villalbilla, en 2 o 3 semanas."),
         ("Montaje y garantía", "Instalación limpia y 2 años de garantía."),

@@ -8,7 +8,7 @@
   var CUANDO = ['Lo antes posible', 'En un mes', 'De 1 a 3 meses', 'Más adelante'];
   // En qué punto está (3-nov-2026): la visita es el último paso antes de contratar, no el primero.
   var FASE = [['decidido', 'Ya lo he decidido, quiero confirmar medidas'], ['comparando', 'Estoy comparando presupuestos'], ['precio', 'Solo quería saber el precio']];
-  var TXT_SERIO = 'La visita es gratis y sin compromiso. Ya conoces tu precio: en casa lo confirmamos midiendo con láser y te damos el presupuesto definitivo por escrito, que sale prácticamente igual. Por eso te pedimos que la reserves cuando ya tengas decidido cambiarlas. Así atendemos antes a quien está listo para empezar, y cuando seas tú, iremos igual de rápido a tu casa.';
+  var TXT_SERIO = 'La visita es gratis y sin compromiso. Ya conoces tu precio: en casa lo confirmamos midiendo y te damos el presupuesto definitivo por escrito, que sale prácticamente igual. Por eso te pedimos que la reserves cuando ya tengas decidido cambiarlas. Así atendemos antes a quien está listo para empezar, y cuando seas tú, iremos igual de rápido a tu casa.';
   var MAN = ['9:00', '10:00', '11:00', '12:00', '13:00'], TAR = ['16:00', '17:00', '18:00'];
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   function css() {
