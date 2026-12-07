@@ -60,8 +60,6 @@ def a_cancelas():
         + p("Mide con calma el espacio lateral, la pendiente de la entrada y cómo llegan los coches. Si lo dudas, mándanos una foto de la entrada y te decimos cuál encaja.")
         + h2("Diseño y color")
         + p("Se hacen con lamas horizontales o verticales, paneles ciegos, paneles perforados o vidrio de seguridad, y se combinan en una misma cancela. El lacado se hace en cualquier color de la carta RAL; el antracita mate es el más pedido porque disimula el polvo y combina con casi cualquier fachada. <a href=\"/acabados\" style=\"color: #B8430A\">Ver acabados</a>.")
-        + h2("Seguridad")
-        + p("Una buena cancela lleva cerradura multipunto y bulones antipalanca, y un diseño sin puntos donde meter una palanca. Es lo que se mira en una cancela de entrada a un chalet, y es lo primero que se recorta en las baratas.")
         + h2("Si la vas a motorizar")
         + p("Una cancela motorizada tiene que cumplir el marcado CE (norma UNE-EN 13241) y las normas de seguridad de uso (UNE-EN 12453). En la práctica significa fotocélulas, bandas antiaplastamiento y un motor dimensionado al peso de la hoja. Si te ofrecen un motor sin fotocélulas ni bandas, desconfía. <a href=\"/automatismos\" style=\"color: #B8430A\">Ver automatismos</a>.")
         + h2("Cuánto cuesta")
@@ -99,7 +97,7 @@ def a_cancelas():
     return (
         "/blog/cancelas-aluminio-soldado", "blog/cancelas-aluminio-soldado.html",
         "Cancelas de aluminio soldado: lo que debes saber antes de comprar | AMS Cerramientos",
-        "Guía de cancelas de aluminio soldado: diferencias con el hierro, corredera o batiente, seguridad, normativa del motor, precios de referencia y mantenimiento.",
+        "Guía de cancelas de aluminio soldado: diferencias con el hierro, corredera o batiente, normativa del motor, precios de referencia y mantenimiento.",
         art("Cancelas de aluminio soldado",
             "Cancelas de aluminio soldado: lo que debes saber antes de comprar", 6,
             "/img/cancela.webp", "Cancela corredera de aluminio gris antracita en la entrada de un chalet",
