@@ -1,11 +1,15 @@
 {
- "version": "2026-12-08T09:00",
+ "version": "2026-12-08T17:50",
  "fecha": "8 de diciembre de 2026",
- "aviso": "",
+ "aviso": "Gracias por las puertas de dos hojas y por lo de los 80 €. Lo tienes en «Lo último».",
  "ultimo": [
   {
    "f": "8 dic",
-   "t": "Gracias por las correderas y por tus respuestas\n- **Días de anuncios:** de acuerdo, quitamos solo los jueves 24 y 31 de diciembre. Los demás días se quedan. Lo cambiamos nosotros\n- **Correderas:** ya tenemos tu tabla de ventanas y puertas. Entendido: precios sin IVA, en blanco, con cristal Guardian Sun 4/16/4, y el mínimo que cobráis es 350 € (700 x 700)\n- **Lo que nos cuentas:** se piden poco, aíslan poco y no valen para subvenciones; lo normal son abatibles. Por eso no las promocionamos en los anuncios ni en la calculadora principal\n- **Una duda:** los 80 € que sumáis a cada ventana, ¿de qué son? Te lo preguntamos en el próximo correo"
+   "t": "Gracias: puertas de dos hojas, colores y los 80 €\n- **Los 80 €:** entendido, es un recargo que se suma a cada unidad de la tabla de correderas, ventana o puerta, porque el programa deja poco margen. No es el montaje\n- **Puertas abatibles de dos hojas:** ya tenemos tus tablas en blanco, con cristal Guardian Sun 4/16/4, sin persiana y con persiana. A cada puerta se le suman 100 €, sin IVA y sin montaje\n- **Colores:** entendido que no se puede dar un precio fijo: depende de los retales, de la referencia del perfil, del tapajuntas, y los colores madera son más complicados; algunos tardan hasta 10 semanas en servirse. Tenemos tu estimación en gris antracita, con tapajuntas por dentro y por fuera y persiana, sin contar los retales\n- **Jueves 24 y 31:** gracias por el «de acuerdo». Los quitamos nosotros de la campaña y te avisamos"
+  },
+  {
+   "f": "8 dic",
+   "t": "Gracias por las correderas y por tus respuestas\n- **Días de anuncios:** de acuerdo, quitamos solo los jueves 24 y 31 de diciembre. Los demás días se quedan. Lo cambiamos nosotros\n- **Correderas:** ya tenemos tu tabla de ventanas y puertas. Entendido: precios sin IVA, en blanco, con cristal Guardian Sun 4/16/4, y el mínimo que cobráis es 350 € (700 x 700)\n- **Lo que nos cuentas:** se piden poco, aíslan poco y no valen para subvenciones; lo normal son abatibles. Por eso no las promocionamos en los anuncios ni en la calculadora principal"
   },
   {
    "f": "7 dic",
@@ -22,10 +26,6 @@
   {
    "f": "7 dic",
    "t": "Hecho: quitado «con láser» de toda la web\n- **Tu corrección, aplicada:** dijiste que mejor solo «vamos a medir», sin el láser. Ya está\n- **No era solo ese paso:** «con láser» salía en **22 páginas** de la web (portada, configurador, agenda, páginas de pueblos, zona norte, garantía, empresa, blog, correos de ejemplo y las respuestas del asistente). **Lo hemos quitado de todas**\n- Ahora dice «vamos a medir», «medimos» y «medición gratis». Tú decides cómo medís: la web ya no promete una herramienta\n- Lo único que se queda es lo que hace el **cliente** con su iPhone en las fotos, que no es cosa vuestra\n- Si ves algún sitio donde aún salga, dínoslo"
-  },
-  {
-   "f": "7 dic",
-   "t": "Pagador cambiado: muy bien\n- **Lo has hecho bien:** el pagador de Google Ads ya sale a nombre de **AMS CERRAMIENTOS Y SERVICIOS, S.L.**\n- Sigue valiendo **la misma tarjeta** de siempre: no hace falta tarjeta nueva\n- **Todavía no tienes que subir nada.** Google está revisando nuestra parte de la verificación y el cambio de pagador la ha reiniciado\n- Cuando te toque a ti, **te avisamos y te mandamos el enlace**. Entonces subes el certificado censal y la foto del DNI directamente en Google\n- Hay tiempo hasta el **5 de enero** y tus anuncios siguen funcionando"
   }
  ],
  "cuentas": {
@@ -241,7 +241,7 @@
    "hecho": true
   },
   {
-   "t": "Tu tarifa ampliada (en diciembre está bien)\n- Ventana y puerta de una hoja: ya la tenemos\n- Correderas: ya la tenemos, gracias (7 de diciembre)\n- Faltan: colores y madera, mosquitera plisada, dos o tres cristales con las mismas medidas, y puertas de dos hojas",
+   "t": "Tu tarifa ampliada (en diciembre está bien)\n- Ventana y puerta de una hoja: ya la tenemos\n- Correderas: ya la tenemos, gracias (7 de diciembre)\n- Puertas de dos hojas, con y sin persiana: ya las tenemos, gracias (8 de diciembre)\n- Colores: entendido que no hay precio fijo; tenemos tu estimación en gris antracita\n- Faltan: mosquitera plisada y dos o tres cristales con las mismas medidas",
    "prio": "En diciembre"
   },
   {
