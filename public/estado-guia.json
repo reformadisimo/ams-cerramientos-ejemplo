@@ -1,8 +1,12 @@
 {
- "version": "2026-12-07T20:30",
- "fecha": "7 de diciembre de 2026",
+ "version": "2026-12-08T09:00",
+ "fecha": "8 de diciembre de 2026",
  "aviso": "",
  "ultimo": [
+  {
+   "f": "8 dic",
+   "t": "Gracias por las correderas y por tus respuestas\n- **Días de anuncios:** de acuerdo, quitamos solo los jueves 24 y 31 de diciembre. Los demás días se quedan. Lo cambiamos nosotros\n- **Correderas:** ya tenemos tu tabla de ventanas y puertas. Entendido: precios sin IVA, en blanco, con cristal Guardian Sun 4/16/4, y el mínimo que cobráis es 350 € (700 x 700)\n- **Lo que nos cuentas:** se piden poco, aíslan poco y no valen para subvenciones; lo normal son abatibles. Por eso no las promocionamos en los anuncios ni en la calculadora principal\n- **Una duda:** los 80 € que sumáis a cada ventana, ¿de qué son? Te lo preguntamos en el próximo correo"
+  },
   {
    "f": "7 dic",
    "t": "Hecho: titular de la portada sin repetir «nosotros»\n- **Tu corrección, aplicada:** el titular de «Conócenos en 30 segundos» pasa de «Ventanas de PVC instaladas por nosotros y cancelas hechas en nuestro taller» a **«Ventanas de PVC y cancelas, fabricadas e instaladas por nosotros»**\n- Ya se ve en la portada\n- **Campañas:** las campañas necesitan al menos 2 semanas para aprender; lo revisamos juntos hacia el 15 de diciembre. Los 400 € de crédito de Google siguen activos hasta el 19 de enero (llevamos 92,74 € de 400 €)"
@@ -22,18 +26,6 @@
   {
    "f": "7 dic",
    "t": "Pagador cambiado: muy bien\n- **Lo has hecho bien:** el pagador de Google Ads ya sale a nombre de **AMS CERRAMIENTOS Y SERVICIOS, S.L.**\n- Sigue valiendo **la misma tarjeta** de siempre: no hace falta tarjeta nueva\n- **Todavía no tienes que subir nada.** Google está revisando nuestra parte de la verificación y el cambio de pagador la ha reiniciado\n- Cuando te toque a ti, **te avisamos y te mandamos el enlace**. Entonces subes el certificado censal y la foto del DNI directamente en Google\n- Hay tiempo hasta el **5 de enero** y tus anuncios siguen funcionando"
-  },
-  {
-   "f": "6 dic",
-   "t": "El 26 y el 28 de la calle: no pasa nada\n- Gracias por avisarnos: **nos sirve y es justo lo que Google compara**\n- Para Google vale el **26**, porque es el que sale en tu certificado\n- El 28 es tu nave de verdad. Que tu gestor cambie el domicilio fiscal al 28 es **un trámite aparte**, pero conviene que se lo digas, porque Hacienda te manda las notificaciones al 26"
-  },
-  {
-   "f": "6 dic",
-   "t": "Lo de Alcalá y los días de anuncio\n- La petición de Alcalá era **solo información** de una ventana de 2 x 2 de una hoja. Gracias por llamar enseguida\n- Te parece bien el reparto: **de lunes a jueves, de 8:00 a 22:00**, con los mismos 500 € al mes. Las cancelas siguen en pausa para centrarnos en ventanas\n- Lo del radio (de 25 a 12 km) lo miramos nosotros y te contamos"
-  },
-  {
-   "f": "1 dic",
-   "t": "Tus anuncios de Google ya están en marcha\n- Los activamos el **1 de diciembre**, como acordamos\n- Van a **ventanas y cancelas**, **16 € al día** en total (unos 500 € al mes)\n- Es poco dinero: los primeros días saldrán **pocos clics**. Lo normal es esperar **una o dos semanas** para ver qué funciona\n- **Tú no tienes que hacer nada** ahora. Nosotros vamos mirando y te contamos\n- Cuando tengas la tarjeta nueva, avísanos y te decimos dónde ponerla"
   }
  ],
  "cuentas": {
@@ -249,7 +241,7 @@
    "hecho": true
   },
   {
-   "t": "Tu tarifa ampliada (en diciembre está bien)\n- Ventana y puerta de una hoja\n- Correderas\n- Colores y madera\n- Mosquitera plisada\n- Dos o tres cristales con las mismas medidas",
+   "t": "Tu tarifa ampliada (en diciembre está bien)\n- Ventana y puerta de una hoja: ya la tenemos\n- Correderas: ya la tenemos, gracias (7 de diciembre)\n- Faltan: colores y madera, mosquitera plisada, dos o tres cristales con las mismas medidas, y puertas de dos hojas",
    "prio": "En diciembre"
   },
   {
