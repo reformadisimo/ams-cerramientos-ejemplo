@@ -26,3 +26,25 @@ function actualizar() {
 zona.addEventListener('change', actualizar);
 metros.addEventListener('input', actualizar);
 actualizar();
+
+const film = document.getElementById('luz');
+const boton = document.getElementById('control-luz');
+const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function mostrarEstado() {
+  boton.textContent = film.paused ? 'Ver vídeo' : 'Pausar vídeo';
+}
+function reproducir() {
+  film.play().catch(mostrarEstado);
+}
+boton.hidden = false;
+boton.addEventListener('click', () => {
+  if (film.paused) reproducir();
+  else film.pause();
+});
+film.addEventListener('play', mostrarEstado);
+film.addEventListener('pause', mostrarEstado);
+movimientoReducido.addEventListener('change', () => {
+  if (movimientoReducido.matches) film.pause();
+});
+if (!movimientoReducido.matches) reproducir();

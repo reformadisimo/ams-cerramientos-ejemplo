@@ -8,7 +8,7 @@
   <title>El invierno, al otro lado del cristal | AMS Cerramientos</title>
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/estilos.css">
-  <link rel="stylesheet" href="/propuestas/renove.css">
+  <link rel="stylesheet" href="/propuestas/renove.css?v=233">
 </head>
 <body class="renove">
   <a class="skip" href="#ayuda">Ir al cálculo de la ayuda</a>
@@ -18,7 +18,11 @@
   </div></header>
   <main>
     <section class="renove-hero" aria-labelledby="titular">
-      <picture><img src="/img/salon-ventanal.jpg" alt="Salón abierto a la luz de la calle a través de un gran ventanal" fetchpriority="high"></picture>
+      <video id="luz" class="hero-film" muted playsinline loop preload="none" poster="/img/mujer-luz.jpg" aria-hidden="true">
+        <source src="/img/mujer-luz.webm" type="video/webm">
+        <source src="/img/mujer-luz.mp4" type="video/mp4">
+      </video>
+      <button id="control-luz" class="film-toggle" type="button" aria-controls="luz" hidden>Ver vídeo</button>
       <div class="hero-shade"></div>
       <div class="shell hero-text">
         <p class="eyebrow warm">Plan Renove de Ventanas · Madrid</p>
@@ -72,5 +76,5 @@
     </div><aside class="ad-wrap"><p class="eyebrow">Maqueta de anuncio · Búsqueda móvil</p><div class="ad-card"><div class="search-term"><span aria-hidden="true">⌕</span> cambiar ventanas en Alcalá</div><small>Patrocinado</small><div class="ad-brand"><img src="/img/logo-cuadrado.png" width="32" height="32" alt=""><div><strong>AMS Cerramientos</strong><small>amscerramientos.es</small></div></div><h3>Ventanas abatibles en Alcalá | Consulta el Plan Renove</h3><p>Descubre qué ayuda podrías solicitar y calcula el precio de tus nuevas ventanas con instalación.</p></div></aside></div></section>
   </main>
   <footer class="shell renove-foot"><div><strong>Condiciones del ejemplo</strong><p>La cuantía general es de 120 €/m² de vidrio. Se añaden 40 € por motor de persiana, con el mismo límite de 3.000 €. Los 180 €/m² corresponden a municipios afectados por el incendio de la Sierra Oeste.</p><a href="https://www.comunidad.madrid/noticias/2026/12/08/comunidad-madrid-abre-nueva-convocatoria-ayudas-plan-renove-ventanas-dotada-3-millones-euros">Consultar la convocatoria anunciada por la Comunidad de Madrid ↗︎</a></div><p class="signature">AMS Cerramientos<br>Maqueta para Javi · Diciembre 2026</p></footer>
-  <script src="/propuestas/renove.js" defer></script>
+  <script src="/propuestas/renove.js?v=233" defer></script>
 </body></html>
