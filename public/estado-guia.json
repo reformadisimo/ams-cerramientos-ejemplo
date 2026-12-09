@@ -1,8 +1,13 @@
 {
- "version": "2026-12-08T17:50",
- "fecha": "8 de diciembre de 2026",
- "aviso": "Gracias por las puertas de dos hojas y por lo de los 80 €. Lo tienes en «Lo último».",
+ "version": "2026-12-09T16:10",
+ "fecha": "9 de diciembre de 2026",
+ "aviso": "Gracias por avisarnos de la subvención de ventanas. Tienes una propuesta nuestra en «Lo que te toca a ti».",
  "ultimo": [
+  {
+   "f": "9 dic",
+   "t": "Subvención de ventanas de la Comunidad de Madrid: gracias por el aviso\n- **Lo que nos contaste:** ha salido una ayuda para ventanas de la Comunidad de Madrid. Gracias por avisarnos; nosotros también lo escuchamos en la radio\n- **Nuestra propuesta:** como la ayuda es para viviendas de la Comunidad de Madrid, dejar Guadalajara fuera de la campaña de ventanas durante la prueba y concentrar el mismo presupuesto en la zona madrileña, donde ya hay interés (Alcalá y Torrejón: 39 clics del 1 al 8 de diciembre)\n- **El anuncio:** lo adaptaríamos al Plan Renove. Tienes una muestra en la web de AMS, para abrir desde el móvil\n- **No cambiamos nada** hasta que tú nos digas que sí",
+   "u": "https://www.amscerramientos.es/propuestas/plan-renove"
+  },
   {
    "f": "8 dic",
    "t": "Gracias: puertas de dos hojas, colores y los 80 €\n- **Los 80 €:** entendido, es un recargo que se suma a cada unidad de la tabla de correderas, ventana o puerta, porque el programa deja poco margen. No es el montaje\n- **Puertas abatibles de dos hojas:** ya tenemos tus tablas en blanco, con cristal Guardian Sun 4/16/4, sin persiana y con persiana. A cada puerta se le suman 100 €, sin IVA y sin montaje\n- **Colores:** entendido que no se puede dar un precio fijo: depende de los retales, de la referencia del perfil, del tapajuntas, y los colores madera son más complicados; algunos tardan hasta 10 semanas en servirse. Tenemos tu estimación en gris antracita, con tapajuntas por dentro y por fuera y persiana, sin contar los retales\n- **Jueves 24 y 31:** gracias por el «de acuerdo». Los quitamos nosotros de la campaña y te avisamos"
@@ -22,10 +27,6 @@
   {
    "f": "7 dic",
    "t": "Radio de los anuncios: vuelve a 25 km\n- **Tenías razón:** llegar un poco más lejos llega a más gente. Lo hemos dejado en **25 km** alrededor de Alcalá, como estaba\n- Se queda el reparto de lunes a jueves, de 8:00 a 22:00, con los mismos 500 € al mes\n- Gracias por contestar «Ok a todo»: no tienes que hacer nada más"
-  },
-  {
-   "f": "7 dic",
-   "t": "Hecho: quitado «con láser» de toda la web\n- **Tu corrección, aplicada:** dijiste que mejor solo «vamos a medir», sin el láser. Ya está\n- **No era solo ese paso:** «con láser» salía en **22 páginas** de la web (portada, configurador, agenda, páginas de pueblos, zona norte, garantía, empresa, blog, correos de ejemplo y las respuestas del asistente). **Lo hemos quitado de todas**\n- Ahora dice «vamos a medir», «medimos» y «medición gratis». Tú decides cómo medís: la web ya no promete una herramienta\n- Lo único que se queda es lo que hace el **cliente** con su iPhone en las fotos, que no es cosa vuestra\n- Si ves algún sitio donde aún salga, dínoslo"
   }
  ],
  "cuentas": {
@@ -75,6 +76,12 @@
   {
    "t": "Verificación de Google: cuando te avisemos, sube el certificado y el DNI\n- **Ahora no tienes que hacer nada**: primero Google revisa nuestra parte y te avisamos\n- Cuando te toque, te mandamos el enlace. Ten a mano el **certificado de situación censal** y tu **DNI** (foto original con el móvil, por delante y por detrás)\n- Se sube **directamente en la página de Google**, nunca por correo\n> Plazo de Google: **5 de enero**. Tus anuncios siguen funcionando mientras tanto.",
    "prio": "Antes del 5 de enero"
+  },
+  {
+   "t": "Decide tú: ¿probamos los anuncios con el Plan Renove?\n- Ha salido una ayuda para ventanas de la Comunidad de Madrid, y gracias por avisarnos\n- Proponemos dejar **Guadalajara fuera** de la campaña de ventanas durante la prueba y adaptar el anuncio al Plan Renove, con **el mismo presupuesto**\n1. Abre la muestra desde el móvil: mueve la barra para ver la ayuda orientativa y, al final, verás el anuncio con foto\n2. Dinos si te parece bien probar este enfoque\n> No cambiamos nada hasta que nos contestes. Respóndenos por correo o con «Escribir una respuesta».",
+   "prio": "Muy importante",
+   "u": "https://www.amscerramientos.es/propuestas/plan-renove",
+   "b": "Ver la muestra"
   },
   {
    "t": "Cambiar quién paga en Google Ads\n- Ya está hecho: el pagador sale a nombre de tu empresa, con la tarjeta de siempre\n- Gracias, lo has hecho bien",
@@ -241,7 +248,7 @@
    "hecho": true
   },
   {
-   "t": "Tu tarifa ampliada (en diciembre está bien)\n- Ventana y puerta de una hoja: ya la tenemos\n- Correderas: ya la tenemos, gracias (7 de diciembre)\n- Puertas de dos hojas, con y sin persiana: ya las tenemos, gracias (8 de diciembre)\n- Colores: entendido que no hay precio fijo; tenemos tu estimación en gris antracita\n- Faltan: mosquitera plisada y dos o tres cristales con las mismas medidas",
+   "t": "Tu tarifa ampliada (en diciembre está bien)\n- Ventana y puerta de una hoja: ya la tenemos\n- Correderas: ya la tenemos, gracias (7 de diciembre)\n- Puertas de dos hojas, con y sin persiana: ya las tenemos, gracias (8 de diciembre)\n- Colores: entendido que no hay precio fijo; tenemos tu estimación en gris antracita\n- Faltan: la tarifa aproximada de mosquiteras y la de cristales por metro cuadrado (con el triple cristal)",
    "prio": "En diciembre"
   },
   {
