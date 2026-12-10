@@ -33,6 +33,15 @@
     return '<svg viewBox="0 0 64 48" width="64" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1.5"/>' + g + ex + '</svg>';
   }
 
+  var auto = true;
+  function vista(d) {
+    dentro = d;
+    cont.querySelectorAll('.tipos').forEach(function (g) { g.classList.toggle('dentro', dentro); });
+    cont.querySelectorAll('button[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-v') === 'dentro') === dentro)); });
+  }
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    setInterval(function () { if (auto && !document.hidden) vista(!dentro); }, 3000);
+  }
   function pintar() {
     cont.innerHTML = '';
     filas.forEach(function (f, i) {
@@ -100,7 +109,8 @@
 
   cont.addEventListener('click', function (e) {
     var v = e.target.closest('button[data-v]');
-    if (v) { dentro = v.getAttribute('data-v') === 'dentro'; cont.querySelectorAll('.tipos').forEach(function (g) { g.classList.toggle('dentro', dentro); }); cont.querySelectorAll('button[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-v') === 'dentro') === dentro)); }); return; }
+    if (v) { auto = false; vista(v.getAttribute('data-v') === 'dentro'); return; }
+    if (e.target.closest('button[data-t]')) auto = false;
     var c = e.target.closest('button[data-t]');
     if (c) { filas[+c.getAttribute('data-i')].tipo = c.getAttribute('data-t'); pintar(); calcular(); return; }
     var b = e.target.closest('button[data-a]'); if (!b) return;
