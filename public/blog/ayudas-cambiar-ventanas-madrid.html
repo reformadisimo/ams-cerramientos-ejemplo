@@ -137,6 +137,41 @@ window.addEventListener("load",function(){if(S.z>0){done=-1;scaleText()}if(S.c)c
 
 
 
+<style>
+.pr-cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0}
+.pr-cifras div{background:#F3F5F7;border-radius:10px;padding:16px 14px}
+.pr-cifras b{display:block;font-size:clamp(24px,5vw,32px);font-weight:800;line-height:1.05;color:#12202B}
+.pr-cifras span{display:block;font-size:14px;line-height:1.35;color:#4A5A68;margin-top:6px}
+.pr-cifras .pr-top{background:#C2410C}.pr-cifras .pr-top b,.pr-cifras .pr-top span{color:#fff}
+.pr-tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pr-tipos a{display:block;background:#fff;border:1px solid #DCE2E7;border-radius:10px;overflow:hidden;text-decoration:none;color:#12202B;transition:transform .2s,box-shadow .2s}
+.pr-tipos a:hover,.pr-tipos a:focus{transform:translateY(-3px);box-shadow:0 10px 24px rgba(18,32,43,.14)}
+.pr-tipos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.pr-tipos span{display:block;padding:10px 12px 0;font-size:15px;font-weight:700;line-height:1.25}
+.pr-tipos small{display:block;padding:2px 12px 0;font-size:13px;color:#4A5A68}
+.pr-tipos em{display:block;font-style:normal;padding:6px 12px 12px;font-size:15px;font-weight:800;color:#C2410C}
+.pr-pasos{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0;padding:0;list-style:none}
+.pr-pasos li{background:#F3F5F7;border-radius:10px;padding:16px 16px 16px 60px;position:relative;font-size:16px;line-height:1.5}
+.pr-pasos li:before{content:attr(data-n);position:absolute;left:14px;top:14px;width:34px;height:34px;border-radius:50%;background:#12202B;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pr-pasos li:first-child:before{background:#C2410C}
+.pr-rx{background:#fff;border:1px solid #DCE2E7;border-radius:12px;padding:16px}
+.pr-rx-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pr-rx-tabs button{border:2px solid #DCE2E7;background:#fff;border-radius:999px;padding:10px 18px;font:700 15px/1 Inter,system-ui,sans-serif;color:#12202B;cursor:pointer;min-height:44px}
+.pr-rx-tabs button.on{background:#C2410C;border-color:#C2410C;color:#fff}
+.pr-rx-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px;align-items:center}
+.pr-rx-img{position:relative;aspect-ratio:1/1;background:#fff;border-radius:10px;border:1px solid #DCE2E7}
+.pr-rx-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:10px;opacity:0;transform:scale(.94);transition:opacity .45s ease,transform .5s ease}
+.pr-rx-img img.on{opacity:1;transform:scale(1)}
+.pr-rx h3{margin:0 0 8px;font-size:21px;font-weight:800;line-height:1.2}
+.pr-rx p{margin:0;font-size:16px;line-height:1.6}
+.pr-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0}
+.pr-gal figure{margin:0}
+.pr-gal img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px;display:block}
+.pr-gal figcaption{font-size:13px;color:#4A5A68;margin-top:6px;line-height:1.35}
+.pr-btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:6px;background:#C2410C;color:#fff;text-decoration:none;font-weight:700}
+@media(max-width:720px){.pr-cifras{grid-template-columns:repeat(2,1fr)}.pr-tipos{grid-template-columns:repeat(2,1fr)}.pr-pasos{grid-template-columns:1fr}.pr-rx-body{grid-template-columns:1fr}.pr-rx-img{aspect-ratio:4/3}.pr-gal{grid-template-columns:1fr 1fr}.pr-gal figure:last-child{grid-column:1/-1}.pr-gal figure:last-child img{aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){.pr-rx-img img,.pr-tipos a{transition:none}}
+</style>
 <article style="max-width: 760px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 22px; font-size: 18px; line-height: 1.7">
 <div style="font-size: 14px; color: #4A5A68"><a href="/">Inicio</a> / <a href="/blog">Blog</a> / Ayudas para cambiar ventanas</div>
 <h1 style="margin: 0; font-size: clamp(30px, 7vw, 44px); line-height: 1.1; font-weight: 800">Plan Renove de Ventanas 2026 en Madrid: cuánto dan y cómo pedirlo</h1>
@@ -146,6 +181,12 @@ window.addEventListener("load",function(){if(S.z>0){done=-1;scaleText()}if(S.c)c
 <div style="padding: 24px; background: #F3F5F7; border-radius: 10px; font-size: 17px; line-height: 1.6"><strong>Respuesta rápida (a 10 de diciembre de 2026):</strong> la Comunidad de Madrid ha abierto una <strong>nueva convocatoria del Plan Renove de Ventanas</strong>, con 3,2 millones de euros. Da <strong>120 € por m² de vidrio instalado</strong>, <strong>40 € más por cada motor de persiana</strong> y hasta <strong>3.000 € por actuación</strong>. Se concede <strong>por orden de presentación y hasta agotar el presupuesto</strong>. Esta ayuda se suma a otra que ya existía: la deducción del IRPF, que explicamos más abajo.</div>
 
 <p style="margin: 0">En octubre, en esta misma página, te contamos que no había ninguna ayuda abierta. Ha cambiado: el 8 de diciembre la Comunidad de Madrid anunció la nueva convocatoria. Te contamos lo que dice la nota oficial, qué falta por confirmar y qué hacer ahora.</p>
+<div class="pr-cifras" role="list">
+<div class="pr-top" role="listitem"><b>3.000 €</b><span>de ayuda como máximo por actuación</span></div>
+<div role="listitem"><b>120 €</b><span>por cada m² de vidrio instalado</span></div>
+<div role="listitem"><b>+40 €</b><span>por cada motor de persiana</span></div>
+<div role="listitem"><b>3,2 M€</b><span>de presupuesto, hasta agotarse</span></div>
+</div>
 
 <h2 style="margin: 16px 0 0; font-size: clamp(24px, 5.5vw, 30px); font-weight: 800; line-height: 1.2">El Plan Renove de Ventanas 2026, en cuatro datos</h2>
 <ul style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px">
@@ -168,15 +209,48 @@ window.addEventListener("load",function(){if(S.z>0){done=-1;scaleText()}if(S.c)c
 </div>
 <p style="margin: 0; font-size: 15px; color: #4A5A68">Vidrio y ayuda estimados. Cálculo orientativo: estimamos el vidrio como el 72 % de la ventana, a 120 € por m², más 40 € por motor, con el tope de 3.000 €. La cifra real la fija la Comunidad al conceder la ayuda, según la medición exacta y los fondos que queden. Esto no es una promesa de cobro.</p>
 <p style="margin: 0">Para ver tu caso, usa nuestra <a href="/ventanas-ayuda-madrid">calculadora de la ayuda</a> o el <a href="/configurador?ayuda=1">configurador con la ayuda</a>, que te enseña el precio con y sin ella.</p>
+<h2 style="margin: 16px 0 0; font-size: clamp(24px, 5.5vw, 30px); font-weight: 800; line-height: 1.2">Elige tu tipo de ventana y mira cuánto suma</h2>
+<p style="margin: 0">Cada tarjeta lleva la ayuda aproximada <strong>por ventana</strong>. Pulsa la tuya y sigue en la calculadora: ahí sumas varias, añades las persianas con motor y ves el total.</p>
+<div class="pr-tipos">
+<a href="/ventanas-ayuda-madrid#ayuda"><img src="/img/obras/mini/peq.webp" width="360" height="270" loading="lazy" alt="Baño o cocina pequeña"><span>Baño o cocina pequeña</span><small>60 × 90 cm</small><em>≈ 47 € de ayuda</em></a>
+<a href="/ventanas-ayuda-madrid#ayuda"><img src="/img/obras/mini/una.webp" width="360" height="270" loading="lazy" alt="Ventana de 1 hoja"><span>Ventana de 1 hoja</span><small>80 × 120 cm</small><em>≈ 83 € de ayuda</em></a>
+<a href="/ventanas-ayuda-madrid#ayuda"><img src="/img/obras/mini/dos.webp" width="360" height="270" loading="lazy" alt="Ventana de 2 hojas"><span>Ventana de 2 hojas</span><small>120 × 120 cm</small><em>≈ 124 € de ayuda</em></a>
+<a href="/ventanas-ayuda-madrid#ayuda"><img src="/img/obras/mini/gra.webp" width="360" height="270" loading="lazy" alt="Ventana grande de 2 hojas"><span>Ventana grande de 2 hojas</span><small>150 × 130 cm</small><em>≈ 168 € de ayuda</em></a>
+<a href="/ventanas-ayuda-madrid#ayuda"><img src="/img/obras/mini/tre.webp" width="360" height="270" loading="lazy" alt="Ventanal de 3 hojas"><span>Ventanal de 3 hojas</span><small>200 × 130 cm</small><em>≈ 225 € de ayuda</em></a>
+<a href="/ventanas-ayuda-madrid#ayuda"><img src="/img/obras/mini/bal.webp" width="360" height="270" loading="lazy" alt="Balconera o puerta de terraza"><span>Balconera o puerta de terraza</span><small>90 × 220 cm</small><em>≈ 171 € de ayuda</em></a>
+</div>
+<p style="margin: 0; font-size: 15px; color: #4A5A68">Ayuda aproximada por ventana, con el vidrio estimado como el 72 % de la ventana. El mínimo de 2 m² y el tope de 3.000 € se aplican al conjunto de la actuación, no a cada ventana.</p>
+<div><a class="pr-btn" href="/ventanas-ayuda-madrid#ayuda">Calcular mi ayuda en un minuto</a></div>
+
 
 <h2 style="margin: 16px 0 0; font-size: clamp(24px, 5.5vw, 30px); font-weight: 800; line-height: 1.2">Cómo se pide</h2>
-<ol style="margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px">
-<li><strong>Una empresa instaladora adherida al plan.</strong> AMS lo es: estamos inscritos en Fenercom como instaladora y tienda.</li>
-<li><strong>Medición y presupuesto, con y sin ayuda.</strong> Vamos a medir gratis y te damos las dos cifras, para que sepas lo que pagas de verdad.</li>
-<li><strong>Solicitud en Fenercom.</strong> Nos encargamos de los trámites como instalador adherido. Como se concede por orden de presentación, cuanto antes esté preparada, mejor.</li>
-<li><strong>Concesión por la Comunidad.</strong> La concede la Comunidad después y según los fondos disponibles.</li>
+<ol class="pr-pasos">
+<li data-n="1"><strong>Una empresa instaladora adherida al plan.</strong> AMS lo es: estamos inscritos en Fenercom como instaladora y tienda.</li>
+<li data-n="2"><strong>Medición y presupuesto, con y sin ayuda.</strong> Vamos a medir gratis y te damos las dos cifras, para que sepas lo que pagas de verdad.</li>
+<li data-n="3"><strong>Solicitud en Fenercom.</strong> Nos encargamos de los trámites como instalador adherido. Como se concede por orden de presentación, cuanto antes esté preparada, mejor.</li>
+<li data-n="4"><strong>Concesión por la Comunidad.</strong> La concede la Comunidad después y según los fondos disponibles.</li>
 </ol>
 
+<h2 style="margin: 16px 0 0; font-size: clamp(24px, 5.5vw, 30px); font-weight: 800; line-height: 1.2">Lo que lleva por dentro tu ventana nueva</h2>
+<div class="pr-rx" id="pr-rx">
+<div class="pr-rx-tabs" role="tablist" aria-label="Partes de la ventana">
+<button type="button" role="tab" class="on" data-p="perfil" aria-selected="true">1 · Perfil</button>
+<button type="button" role="tab" data-p="cristal" aria-selected="false">2 · Cristal</button>
+<button type="button" role="tab" data-p="persiana" aria-selected="false">3 · Persiana</button>
+</div>
+<div class="pr-rx-body">
+<div class="pr-rx-img"><img id="pr-i-perfil" class="on" src="/img/web-antigua/28-kommerling-76-ad-xtrem.webp" width="1000" height="1000" loading="lazy" alt="Sección de un perfil Kömmerling 76 AD Xtrem"><img id="pr-i-cristal" src="/img/cfg/vidrio-triple.webp" width="274" height="274" loading="lazy" alt="Corte de un cristal con cámaras de aire"><img id="pr-i-persiana" src="/img/cfg/persiana-motor.webp" width="432" height="256" loading="lazy" alt="Persiana con mando eléctrico"></div>
+<div><h3 id="pr-t">El perfil: la estructura</h3><p id="pr-p">Este es un corte real del perfil Kömmerling 76 AD Xtrem que montamos. Por dentro tiene varias cámaras y aloja el cristal triple que ves en la imagen. La ayuda no se calcula por el perfil, pero es lo que sostiene todo lo demás.</p></div>
+</div>
+</div>
+<script>(function(){var r=document.getElementById("pr-rx");if(!r)return;var T={perfil:["El perfil: la estructura","Este es un corte real del perfil Kömmerling 76 AD Xtrem que montamos. Por dentro tiene varias cámaras y aloja el cristal triple que ves en la imagen. La ayuda no se calcula por el perfil, pero es lo que sostiene todo lo demás."],cristal:["El cristal: lo que mide la ayuda","La ayuda se calcula por metros cuadrados de cristal: 120 € por m². Un cristal con cámara y capa de bajo emisivo hace de barrera entre el interior y la calle. Es una ilustración genérica de cómo es por dentro."],persiana:["La persiana: 40 € más por motor","Si tu persiana lleva motor eléctrico, cada motor suma 40 € a la ayuda. Márcalo en el cálculo, en cada ventana que lleve motor, y se suma solo."]};var bs=r.querySelectorAll("button");function go(k){bs.forEach(function(b){var on=b.getAttribute("data-p")===k;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});r.querySelectorAll(".pr-rx-img img").forEach(function(i){i.classList.toggle("on",i.id==="pr-i-"+k)});document.getElementById("pr-t").textContent=T[k][0];document.getElementById("pr-p").textContent=T[k][1]}bs.forEach(function(b){b.addEventListener("click",function(){go(b.getAttribute("data-p"))})})})();</script>
+<h2 style="margin: 16px 0 0; font-size: clamp(24px, 5.5vw, 30px); font-weight: 800; line-height: 1.2">Así quedan instaladas</h2>
+<div class="pr-gal">
+<figure><img src="/img/obras/ventana-03.webp" width="1400" height="1050" loading="lazy" alt="Tres hojas blancas oscilobatientes instaladas por AMS"><figcaption>Tres hojas oscilobatientes, PVC blanco</figcaption></figure>
+<figure><img src="/img/obras/ventana-05.webp" width="788" height="1400" loading="lazy" alt="Ventana de dos hojas en acabado madera y cajón a juego"><figcaption>Acabado madera, con persiana</figcaption></figure>
+<figure><img src="/img/obras/ventana-07.webp" width="1400" height="787" loading="lazy" alt="Dos hojas con persiana recién montadas por AMS"><figcaption>Dos hojas con persiana, recién montadas</figcaption></figure>
+</div>
+<div><a class="pr-btn" href="/ventanas-ayuda-madrid">Ver cuánto me darían</a></div>
 <h2 style="margin: 16px 0 0; font-size: clamp(24px, 5.5vw, 30px); font-weight: 800; line-height: 1.2">Lo que aún estamos confirmando</h2>
 <p style="margin: 0">La nota oficial dice que se puede solicitar «desde mañana», es decir, desde el 9 de diciembre de 2026, pero no da fecha de cierre ni explica todos los requisitos técnicos de las ventanas ni desde qué fecha cuentan las obras. Lo estamos confirmando en Fenercom y lo pondremos aquí en cuanto lo tengamos. Si alguien te asegura ya una fecha exacta, pídele la fuente.</p>
 
@@ -223,7 +297,7 @@ window.addEventListener("load",function(){if(S.z>0){done=-1;scaleText()}if(S.c)c
 <p data-ext="1" style="margin: 0"><span style="color:#4A5A68">Fuentes y más información: <a href="https://www.idae.es" target="_blank" rel="noopener">IDAE (Instituto para la Diversificación y Ahorro de la Energía)</a>, <a href="https://www.comunidad.madrid/notas-prensa/2026/12/08/comunidad-madrid-abre-nueva-convocatoria-ayudas-plan-renove-ventanas-dotada-3-millones-euros" target="_blank" rel="noopener">Comunidad de Madrid, nota de prensa del 8 de diciembre de 2026</a>, <a href="https://www.fenercom.com" target="_blank" rel="noopener">Fenercom</a>.</span></p><div style="margin-top: 16px; padding: 32px; background: #12202B; color: #FFFFFF; border-radius: 10px; display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-size: 26px; font-weight: 800; color: #FFFFFF">¿Quieres saber cuánto te darían a ti?</h2>
 <p style="margin: 0; font-size: 16px; color: #D3DBE2">Primero ves tu precio, con y sin la ayuda. Si te encaja, vamos a medir gratis y preparamos la solicitud. Con la deducción del IRPF, ten presente que para las obras de 2026 hay que terminarlas antes de que acabe diciembre, y las ventanas se hacen a medida: escríbenos y te decimos con sinceridad si se llega.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="https://wa.me/34639788220?text=Hola%2C%20AMS%20Cerramientos.%20He%20visto%20vuestra%20web%20y%20quiero%20pedir%20presupuesto%20para%3A%20" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 6px; background: #C2410C; color: #FFFFFF; text-decoration: none; font-weight: 700">Pedir presupuesto por WhatsApp</a><a href="tel:+34639788220" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 6px; border: 1px solid #5B6B78; color: #FFFFFF; text-decoration: none; font-weight: 600">639 78 82 20</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="/ventanas-ayuda-madrid" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 6px; background: #FFFFFF; color: #12202B; text-decoration: none; font-weight: 800">Calcular mi ayuda</a><a href="https://wa.me/34639788220?text=Hola%2C%20AMS%20Cerramientos.%20He%20visto%20vuestra%20web%20y%20quiero%20pedir%20presupuesto%20para%3A%20" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 6px; background: #C2410C; color: #FFFFFF; text-decoration: none; font-weight: 700">Pedir presupuesto por WhatsApp</a><a href="tel:+34639788220" style="display: inline-flex; align-items: center; min-height: 50px; padding: 0 22px; border-radius: 6px; border: 1px solid #5B6B78; color: #FFFFFF; text-decoration: none; font-weight: 600">639 78 82 20</a></div>
 </div>
 
 <h2 style="margin: 16px 0 0; font-size: clamp(24px, 5.5vw, 30px); font-weight: 800; line-height: 1.2">Preguntas frecuentes</h2>
