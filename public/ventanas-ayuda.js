@@ -11,6 +11,7 @@
   ];
   var CRISTAL = 0.72, EUR_M2 = 120, EUR_MOTOR = 40, TOPE = 3000, MIN_M2 = 2;
   var filas = [{ tipo: 'dos', n: 3, ancho: 120, alto: 120, motor: false }];
+  var dentro = false;
   var cont = document.getElementById('filas');
   var euros = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' });
   var dec = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
@@ -19,6 +20,11 @@
   function tipo(id) { for (var i = 0; i < TIPOS.length; i++) if (TIPOS[i].id === id) return TIPOS[i]; return TIPOS[2]; }
   function medidas(f) { var t = tipo(f.tipo); return t.id === 'med' ? { w: f.ancho, h: f.alto } : { w: t.w, h: t.h }; }
 
+  function ayudaUna(t) {
+    if (!t.w) return '';
+    var m2 = t.w * t.h / 10000 * CRISTAL, e = Math.round(m2 * EUR_M2);
+    return '<em class="ayu"><i>' + dec.format(Math.round(m2 * 100) / 100) + ' m² de cristal</i><strong>≈ ' + euros.format(e) + '</strong></em>';
+  }
   function icono(id) {
     var d = { peq: [20, 14, 24, 20, 1], una: [22, 8, 20, 32, 1], dos: [12, 10, 40, 28, 2], gra: [8, 8, 48, 32, 2], tre: [4, 10, 56, 28, 3], bal: [18, 2, 28, 44, 1], med: [10, 10, 44, 28, 1] }[id];
     var x = d[0], y = d[1], w = d[2], h = d[3], n = d[4], g = '';
@@ -31,9 +37,9 @@
     cont.innerHTML = '';
     filas.forEach(function (f, i) {
       var d = document.createElement('div'); d.className = 'fila';
-      var cards = TIPOS.map(function (t) { return '<button type="button" class="tipo' + (t.id === f.tipo ? ' on' : '') + '" data-i="' + i + '" data-t="' + t.id + '" aria-pressed="' + (t.id === f.tipo) + '">' + '<img src="/img/obras/mini/' + t.id + '.webp" alt="' + t.nombre + '" width="360" height="270" loading="lazy">' + '<b>' + t.nombre + '</b><small>' + t.med + '</small></button>'; }).join('');
+      var cards = TIPOS.map(function (t) { return '<button type="button" class="tipo' + (t.id === f.tipo ? ' on' : '') + '" data-i="' + i + '" data-t="' + t.id + '" aria-pressed="' + (t.id === f.tipo) + '">' + '<span class="ph"><img class="fuera" src="/img/obras/mini/' + t.id + '.webp" alt="' + t.nombre + '" width="360" height="270" loading="lazy"><img class="dentro" src="/img/cfg/perfil-pvc-confort.webp" alt="" width="274" height="274" loading="lazy">' + ayudaUna(t) + '</span>' + '<b>' + t.nombre + '</b><small>' + t.med + '</small></button>'; }).join('');
       d.innerHTML =
-        '<div class="f-tipo"><span>Tipo de ventana</span><div class="tipos">' + cards + '</div></div>' +
+        '<div class="f-tipo"><span>Tipo de ventana</span><div class="vista" role="group" aria-label="Cómo ver las ventanas"><button type="button" data-v="fuera" aria-pressed="' + (!dentro) + '">Por fuera</button><button type="button" data-v="dentro" aria-pressed="' + dentro + '">Por dentro</button></div><div class="tipos' + (dentro ? ' dentro' : '') + '">' + cards + '</div></div>' +
         '<div class="f-n"><span>Cuántas</span><div class="step"><button type="button" data-i="' + i + '" data-a="menos" aria-label="Quitar una">−</button><output>' + f.n + '</output><button type="button" data-i="' + i + '" data-a="mas" aria-label="Añadir una">+</button></div></div>' +
         (f.tipo === 'med' ? '<div class="f-med"><label><span>Ancho (cm)</span><input type="number" inputmode="numeric" min="30" max="400" value="' + f.ancho + '" data-i="' + i + '" data-k="ancho"></label><label><span>Alto (cm)</span><input type="number" inputmode="numeric" min="30" max="300" value="' + f.alto + '" data-i="' + i + '" data-k="alto"></label></div>' : '') +
         '<label class="f-motor"><input type="checkbox" data-i="' + i + '" data-k="motor"' + (f.motor ? ' checked' : '') + '> Con persiana motorizada <small>(+40 € por ventana)</small></label>' +
@@ -68,6 +74,8 @@
   }
 
   cont.addEventListener('click', function (e) {
+    var v = e.target.closest('button[data-v]');
+    if (v) { dentro = v.getAttribute('data-v') === 'dentro'; cont.querySelectorAll('.tipos').forEach(function (g) { g.classList.toggle('dentro', dentro); }); cont.querySelectorAll('button[data-v]').forEach(function (b) { b.setAttribute('aria-pressed', String((b.getAttribute('data-v') === 'dentro') === dentro)); }); return; }
     var c = e.target.closest('button[data-t]');
     if (c) { filas[+c.getAttribute('data-i')].tipo = c.getAttribute('data-t'); pintar(); calcular(); return; }
     var b = e.target.closest('button[data-a]'); if (!b) return;
