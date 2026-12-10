@@ -146,7 +146,14 @@ window.addEventListener("load",function(){if(S.z>0){done=-1;scaleText()}if(S.c)c
 .pr-tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .pr-tipos a{display:block;background:#fff;border:1px solid #DCE2E7;border-radius:10px;overflow:hidden;text-decoration:none;color:#12202B;transition:transform .2s,box-shadow .2s}
 .pr-tipos a:hover,.pr-tipos a:focus{transform:translateY(-3px);box-shadow:0 10px 24px rgba(18,32,43,.14)}
-.pr-tipos img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+
+.pr-ph{position:relative;aspect-ratio:4/3;background:#fff}
+.pr-ph img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;display:block}
+.pr-ph .pr-dentro{position:absolute;inset:0;object-fit:contain;padding:8px;background:#fff;opacity:0;transition:opacity .6s ease}
+.pr-tipos.dentro .pr-dentro{opacity:1}
+.pr-vista{display:inline-flex;gap:0;border:2px solid #12202B;border-radius:999px;overflow:hidden;align-self:flex-start}
+.pr-vista button{border:0;background:#fff;color:#12202B;font:700 15px/1 Inter,system-ui,sans-serif;padding:0 20px;min-height:44px;cursor:pointer}
+.pr-vista button.on{background:#12202B;color:#fff}
 .pr-tipos span{display:block;padding:10px 12px 0;font-size:15px;font-weight:700;line-height:1.25}
 .pr-tipos small{display:block;padding:2px 12px 0;font-size:13px;color:#4A5A68}
 .pr-tipos em{display:block;font-style:normal;padding:6px 12px 12px;font-size:15px;font-weight:800;color:#C2410C}
@@ -170,7 +177,7 @@ window.addEventListener("load",function(){if(S.z>0){done=-1;scaleText()}if(S.c)c
 .pr-gal figcaption{font-size:13px;color:#4A5A68;margin-top:6px;line-height:1.35}
 .pr-btn{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:6px;background:#C2410C;color:#fff;text-decoration:none;font-weight:700}
 @media(max-width:720px){.pr-cifras{grid-template-columns:repeat(2,1fr)}.pr-tipos{grid-template-columns:repeat(2,1fr)}.pr-pasos{grid-template-columns:1fr}.pr-rx-body{grid-template-columns:1fr}.pr-rx-img{aspect-ratio:4/3}.pr-gal{grid-template-columns:1fr 1fr}.pr-gal figure:last-child{grid-column:1/-1}.pr-gal figure:last-child img{aspect-ratio:16/9}}
-@media(prefers-reduced-motion:reduce){.pr-rx-img img,.pr-tipos a{transition:none}}
+@media(prefers-reduced-motion:reduce){.pr-rx-img img,.pr-tipos a,.pr-ph .pr-dentro{transition:none}}
 </style>
 <article style="max-width: 760px; margin: 0 auto; padding: 48px 24px 72px; display: flex; flex-direction: column; gap: 22px; font-size: 18px; line-height: 1.7">
 <div style="font-size: 14px; color: #4A5A68"><a href="/">Inicio</a> / <a href="/blog">Blog</a> / Ayudas para cambiar ventanas</div>
@@ -213,14 +220,16 @@ window.addEventListener("load",function(){if(S.z>0){done=-1;scaleText()}if(S.c)c
 <p style="margin: 0">Para ver tu caso, usa nuestra <a href="/ventanas-ayuda-madrid">calculadora de la ayuda</a> o el <a href="/configurador?ayuda=1">configurador con la ayuda</a>, que te enseña el precio con y sin ella.</p>
 <h2 style="margin: 16px 0 0; font-size: clamp(24px, 5.5vw, 30px); font-weight: 800; line-height: 1.2">Elige tu tipo de ventana y mira cuánto suma</h2>
 <p style="margin: 0">Cada tarjeta lleva la ayuda aproximada <strong>por ventana</strong>. Pulsa la tuya y sigue en la calculadora: ahí sumas varias, añades las persianas con motor y ves el total.</p>
+<div class="pr-vista" role="group" aria-label="Ver por fuera o por dentro"><button type="button" class="on" data-v="fuera" aria-pressed="true">Por fuera</button><button type="button" data-v="dentro" aria-pressed="false">Por dentro</button></div>
 <div class="pr-tipos">
-<a href="/ventanas-ayuda-madrid#ayuda"><img src="/img/obras/mini/peq.webp" width="360" height="270" loading="lazy" alt="Baño o cocina pequeña"><span>Baño o cocina pequeña</span><small>60 × 90 cm</small><em>≈ 47 € de ayuda</em></a>
-<a href="/ventanas-ayuda-madrid#ayuda"><img src="/img/obras/mini/una.webp" width="360" height="270" loading="lazy" alt="Ventana de 1 hoja"><span>Ventana de 1 hoja</span><small>80 × 120 cm</small><em>≈ 83 € de ayuda</em></a>
-<a href="/ventanas-ayuda-madrid#ayuda"><img src="/img/obras/mini/dos.webp" width="360" height="270" loading="lazy" alt="Ventana de 2 hojas"><span>Ventana de 2 hojas</span><small>120 × 120 cm</small><em>≈ 124 € de ayuda</em></a>
-<a href="/ventanas-ayuda-madrid#ayuda"><img src="/img/obras/mini/gra.webp" width="360" height="270" loading="lazy" alt="Ventana grande de 2 hojas"><span>Ventana grande de 2 hojas</span><small>150 × 130 cm</small><em>≈ 168 € de ayuda</em></a>
-<a href="/ventanas-ayuda-madrid#ayuda"><img src="/img/obras/mini/tre.webp" width="360" height="270" loading="lazy" alt="Ventanal de 3 hojas"><span>Ventanal de 3 hojas</span><small>200 × 130 cm</small><em>≈ 225 € de ayuda</em></a>
-<a href="/ventanas-ayuda-madrid#ayuda"><img src="/img/obras/mini/bal.webp" width="360" height="270" loading="lazy" alt="Balconera o puerta de terraza"><span>Balconera o puerta de terraza</span><small>90 × 220 cm</small><em>≈ 171 € de ayuda</em></a>
-</div>
+<a href="/ventanas-ayuda-madrid#ayuda"><div class="pr-ph"><img src="/img/obras/mini/peq.webp" width="360" height="270" loading="lazy" alt="Baño o cocina pequeña"><img class="pr-dentro" src="/img/cfg/perfil-pvc-confort.webp" width="360" height="270" loading="lazy" alt="Corte del perfil de PVC por dentro" aria-hidden="true"></div><span>Baño o cocina pequeña</span><small>60 × 90 cm</small><em>≈ 47 € de ayuda</em></a>
+<a href="/ventanas-ayuda-madrid#ayuda"><div class="pr-ph"><img src="/img/obras/mini/una.webp" width="360" height="270" loading="lazy" alt="Ventana de 1 hoja"><img class="pr-dentro" src="/img/cfg/perfil-pvc-confort.webp" width="360" height="270" loading="lazy" alt="Corte del perfil de PVC por dentro" aria-hidden="true"></div><span>Ventana de 1 hoja</span><small>80 × 120 cm</small><em>≈ 83 € de ayuda</em></a>
+<a href="/ventanas-ayuda-madrid#ayuda"><div class="pr-ph"><img src="/img/obras/mini/dos.webp" width="360" height="270" loading="lazy" alt="Ventana de 2 hojas"><img class="pr-dentro" src="/img/cfg/perfil-pvc-confort.webp" width="360" height="270" loading="lazy" alt="Corte del perfil de PVC por dentro" aria-hidden="true"></div><span>Ventana de 2 hojas</span><small>120 × 120 cm</small><em>≈ 124 € de ayuda</em></a>
+<a href="/ventanas-ayuda-madrid#ayuda"><div class="pr-ph"><img src="/img/obras/mini/gra.webp" width="360" height="270" loading="lazy" alt="Ventana grande de 2 hojas"><img class="pr-dentro" src="/img/cfg/perfil-pvc-confort.webp" width="360" height="270" loading="lazy" alt="Corte del perfil de PVC por dentro" aria-hidden="true"></div><span>Ventana grande de 2 hojas</span><small>150 × 130 cm</small><em>≈ 168 € de ayuda</em></a>
+<a href="/ventanas-ayuda-madrid#ayuda"><div class="pr-ph"><img src="/img/obras/mini/tre.webp" width="360" height="270" loading="lazy" alt="Ventanal de 3 hojas"><img class="pr-dentro" src="/img/cfg/perfil-pvc-confort.webp" width="360" height="270" loading="lazy" alt="Corte del perfil de PVC por dentro" aria-hidden="true"></div><span>Ventanal de 3 hojas</span><small>200 × 130 cm</small><em>≈ 225 € de ayuda</em></a>
+<a href="/ventanas-ayuda-madrid#ayuda"><div class="pr-ph"><img src="/img/obras/mini/bal.webp" width="360" height="270" loading="lazy" alt="Balconera o puerta de terraza"><img class="pr-dentro" src="/img/cfg/perfil-pvc-confort.webp" width="360" height="270" loading="lazy" alt="Corte del perfil de PVC por dentro" aria-hidden="true"></div><span>Balconera o puerta de terraza</span><small>90 × 220 cm</small><em>≈ 171 € de ayuda</em></a>
+</div><script>(function(){var g=document.querySelector(".pr-tipos"),bs=document.querySelectorAll(".pr-vista button");if(!g||!bs.length)return;var auto=true,d=false,rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;function set(x){d=x;g.classList.toggle("dentro",d);bs.forEach(function(b){var on=(b.getAttribute("data-v")==="dentro")===d;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}bs.forEach(function(b){b.addEventListener("click",function(){auto=false;set(b.getAttribute("data-v")==="dentro")})});if(!rm)setInterval(function(){if(auto&&!document.hidden)set(!d)},3000)})();</script>
+
 <p style="margin: 0; font-size: 15px; color: #4A5A68">Ayuda aproximada por ventana, con el vidrio estimado como el 72 % de la ventana. El mínimo de 2 m² y el tope de 3.000 € se aplican al conjunto de la actuación, no a cada ventana.</p>
 <div><a class="pr-btn" href="/ventanas-ayuda-madrid#ayuda">Calcular mi ayuda en un minuto</a></div>
 
