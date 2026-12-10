@@ -31,7 +31,7 @@
     cont.innerHTML = '';
     filas.forEach(function (f, i) {
       var d = document.createElement('div'); d.className = 'fila';
-      var cards = TIPOS.map(function (t) { return '<button type="button" class="tipo' + (t.id === f.tipo ? ' on' : '') + '" data-i="' + i + '" data-t="' + t.id + '" aria-pressed="' + (t.id === f.tipo) + '">' + icono(t.id) + '<b>' + t.nombre + '</b><small>' + t.med + '</small></button>'; }).join('');
+      var cards = TIPOS.map(function (t) { return '<button type="button" class="tipo' + (t.id === f.tipo ? ' on' : '') + '" data-i="' + i + '" data-t="' + t.id + '" aria-pressed="' + (t.id === f.tipo) + '">' + '<img src="/img/obras/mini/' + t.id + '.webp" alt="' + t.nombre + '" width="360" height="270" loading="lazy">' + '<b>' + t.nombre + '</b><small>' + t.med + '</small></button>'; }).join('');
       d.innerHTML =
         '<div class="f-tipo"><span>Tipo de ventana</span><div class="tipos">' + cards + '</div></div>' +
         '<div class="f-n"><span>Cuántas</span><div class="step"><button type="button" data-i="' + i + '" data-a="menos" aria-label="Quitar una">−</button><output>' + f.n + '</output><button type="button" data-i="' + i + '" data-a="mas" aria-label="Añadir una">+</button></div></div>' +

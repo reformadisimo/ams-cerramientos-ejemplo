@@ -72,3 +72,9 @@
 .calc .tipo small{font-size:.72rem;color:#52616a}
 .calc .tipo.on{border-color:#c8410f;background:#fff4ec;color:#c8410f}
 .calc .tipo.on small{color:#c8410f}
+
+/* Fotos reales en las tarjetas (ams·v239) */
+.calc .tipos{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.calc .tipo{padding:6px 6px 10px;min-height:0;gap:6px}
+.calc .tipo img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:7px;display:block}
+@media(max-width:720px){.calc .tipos{grid-template-columns:repeat(2,1fr)}}
