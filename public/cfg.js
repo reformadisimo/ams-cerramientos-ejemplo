@@ -35,7 +35,28 @@ var FIJO=[['no','Sin fijo'],['sup','Con fijo arriba'],['inf','Con fijo abajo']];
 var TECHO_ROOM=[[7,'55x98'],[10,'78x98'],[13,'78x118'],[18,'114x118'],[999,'114x140']];
 
 /* ---------- Estado ---------- */
-var S={mode:'rapido',items:[],cur:null,curIdx:-1,res:null,cuota:12,busy:0};
+var S={mode:'rapido',items:[],cur:null,curIdx:-1,res:null,cuota:12,busy:0,ayuda:/[?&]ayuda=1/.test(location.search)};
+
+/* ---------- Ayuda Plan Renove (ams·v244): 120 EUR/m2 de cristal (72 % de la ventana) + 40 EUR/motor, tope 3.000, minimo 2 m2 por actuacion. Solo ventanas y balconeras de PVC. ---------- */
+function ayudaPR(){
+ var m2=0,mot=0,fuera=0;
+ S.items.forEach(function(it){
+  if((it.tipo==='ventana'||it.tipo==='balconera')&&it.mat==='pvc'&&it.w>0&&it.h>0){m2+=it.n*(it.w/100)*(it.h/100)*0.72;if(it.pers==='motor'||it.pers==='radio'||it.pers==='solar')mot+=it.n;}
+  else fuera+=it.n;
+ });
+ var bruto=m2*120+mot*40,ay=Math.min(3000,bruto);
+ return {m2:m2,mot:mot,fuera:fuera,ayuda:Math.round(ay),ok:m2>=2,tope:bruto>3000};
+}
+function ayudaRender(r){
+ var box=$('cfAyuBox'),chk=$('cfAyuOn');if(!box||!chk)return;
+ chk.checked=!!S.ayuda;box.hidden=!S.ayuda;if(!S.ayuda||!r)return;
+ var a=ayudaPR(),v=$('cfAyuVal'),f=$('cfAyuFin'),n=$('cfAyuNota');
+ var nota='';
+ if(a.fuera)nota+=a.fuera+' elemento'+(a.fuera===1?'':'s')+' (aluminio, correderas, fijos, techos u otros) no entra'+(a.fuera===1?'':'n')+' en la cuenta; lo vemos en la medición. ';
+ if(!a.ok){v.textContent='—';f.textContent=eur(r.total);n.textContent='La ayuda pide al menos 2 m² de cristal en ventanas y balconeras de PVC. Ahora llevas '+(Math.round(a.m2*10)/10).toString().replace('.',',')+' m². '+nota;return;}
+ v.textContent='−'+eur(a.ayuda);f.textContent=eur(Math.max(0,r.total-a.ayuda));
+ n.textContent='Estimada: '+(Math.round(a.m2*10)/10).toString().replace('.',',')+' m² de cristal × 120 €'+(a.mot?' + '+a.mot+' motor'+(a.mot===1?'':'es')+' × 40 €':'')+(a.tope?', con el tope de 3.000 €':'')+'. La ayuda la concede la Comunidad de Madrid después y depende de los fondos. '+nota;
+}
 
 function defItem(tipo){
  var t=TT[tipo],it={tipo:tipo,n:1,hab:''};
@@ -373,7 +394,7 @@ function renderSummary(){
  $('cfTot').hidden=!list.length;$('cfMbar').classList.toggle('empty',!list.length);
  if(ok){
   $('cfBase').textContent=eur2(r.base);$('cfIvaL').textContent='IVA ('+r.iva_pct+' %)';$('cfIva').textContent=eur2(r.iva);$('cfTotal').textContent=eur(r.total);
-  $('cfCuota').textContent=eur(r.total/S.cuota)+' al mes';$('cfMTotal').textContent=eur(r.total);
+  $('cfCuota').textContent=eur(r.total/S.cuota)+' al mes';$('cfMTotal').textContent=eur(r.total);ayudaRender(r);
   var c=r.comparar,cm=$('cfCmp');
   if(c&&Math.abs(c.pvc-c.alu)>=5){var alt=list.some(function(x){return x.it.mat==='alu';})&&!list.some(function(x){return x.it.mat==='pvc';})?'pvc':'alu';
    var mine=alt==='alu'?'pvc':'alu',d=c[alt]-c[mine];
@@ -458,7 +479,7 @@ function valid(){
 }
 function resumen(){
  var r=S.res,L=S.items.map(function(it,i){return '- '+(it.n>1?it.n+' × ':'')+(it.hab?it.hab+': ':'')+nombre(it)+', '+detalle(it)+(r&&r.lineas[i]?(r.lineas[i].presupuestar?' (a presupuestar)':' ('+eur(r.lineas[i].total)+' + IVA'+(r.lineas[i].vidrio_aparte?', vidrio especial aparte':'')+')'):'');});
- if(r)L.push('','Total: '+eur(r.total)+' con IVA'+(r.hay_presupuestar?' (sin contar lo que va a presupuestar)':''));return L.join('\n');
+ if(r)L.push('','Total: '+eur(r.total)+' con IVA'+(r.hay_presupuestar?' (sin contar lo que va a presupuestar)':''));if(r&&S.ayuda){var ay=ayudaPR();if(ay.ok)L.push('Ayuda Plan Renove estimada: '+eur(ay.ayuda)+' (orientativa, la concede la Comunidad de Madrid). Con la ayuda: '+eur(Math.max(0,r.total-ay.ayuda)));}return L.join('\n');
 }
 /* Para AMS (aviso a Javi): lo orientativo va delante para que vea de un vistazo si le interesa; el cliente no lo ve. */
 function resumenLead(){
@@ -480,7 +501,7 @@ $('cfPdf').addEventListener('click',function(){
  var base=location.origin;
  $('cfPrint').innerHTML='<div class="pr-head"><img src="/img/logo-ams-color.svg" alt="AMS Cerramientos" class="pr-logo"><div class="pr-title"><h1>Presupuesto orientativo</h1><div>Referencia '+ref+' · '+hoy.toLocaleDateString('es-ES')+' · válido 30 días</div></div></div>'+
   '<div class="pr-for"><span>Para</span><b>'+esc(C.nombre)+'</b> · '+esc(C.tel)+' · '+esc(C.email)+' · Obra en '+esc(C.loc)+'</div>'+
-  '<table><thead><tr><th></th><th>Concepto</th><th class="r">Uds.</th><th class="r">Precio</th><th class="r">Importe</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr class="tot"><td></td><td>Base imponible</td><td></td><td></td><td class="r">'+eur2(r.base)+'</td></tr><tr class="tot"><td></td><td>IVA ('+r.iva_pct+' %)</td><td></td><td></td><td class="r">'+eur2(r.iva)+'</td></tr><tr class="tot gt"><td></td><td>Total</td><td></td><td></td><td class="r">'+eur2(r.total)+'</td></tr></tfoot></table>'+
+  '<table><thead><tr><th></th><th>Concepto</th><th class="r">Uds.</th><th class="r">Precio</th><th class="r">Importe</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr class="tot"><td></td><td>Base imponible</td><td></td><td></td><td class="r">'+eur2(r.base)+'</td></tr><tr class="tot"><td></td><td>IVA ('+r.iva_pct+' %)</td><td></td><td></td><td class="r">'+eur2(r.iva)+'</td></tr><tr class="tot gt"><td></td><td>Total</td><td></td><td></td><td class="r">'+eur2(r.total)+'</td></tr>'+(S.ayuda&&ayudaPR().ok?'<tr class="tot"><td></td><td>Ayuda Plan Renove estimada (la concede la Comunidad de Madrid, orientativa)</td><td></td><td></td><td class="r">−'+eur2(ayudaPR().ayuda)+'</td></tr><tr class="tot gt"><td></td><td>Con la ayuda</td><td></td><td></td><td class="r">'+eur2(Math.max(0,r.total-ayudaPR().ayuda))+'</td></tr>':'')+'</tfoot></table>'+
   '<div class="pr-inc"><b>Qué incluye</b><ul><li>Medición en tu casa</li><li>Fabricación a medida en nuestro taller</li><li>Instalación con nuestro equipo</li><li>Retirada de lo viejo y escombros</li><li>Remates con tapajuntas o yeso, y sellado</li><li>2 años de garantía de instalación</li></ul><p style="font-size:13px;opacity:.85">No incluye pintura, alicatado, alféizar ni obras de albañilería.</p><p>Financiación disponible, con intereses y sujeta a aprobación (a 12 meses, unos '+eur(r.total/12)+' al mes sin contar intereses).</p></div>'+
   '<p class="note">Presupuesto orientativo calculado con la información facilitada. El precio definitivo se cierra por escrito después de medir. Instalamos en la Comunidad de Madrid y en Guadalajara.</p>'+
   '<div class="pr-foot"><b>AMS Cerramientos y Servicios S.L.</b> · C/ Siete Picos 28, 28810 Villalbilla (Madrid) · 639 78 82 20 · info@amscerramientos.es<br>Tus datos se usan solo para este presupuesto. Política de privacidad: '+base+'/privacidad</div>';
@@ -495,5 +516,6 @@ function fetchFrom(){
   TYPES.forEach(function(t,i){var el=$('cfFrom_'+t.id);if(el&&j.lineas&&j.lineas[i])el.textContent='Instalada desde '+eur(j.lineas[i].unidad);});FROM=j;}).catch(function(){});
 }
 var FROM=null,_rt=renderTypes;renderTypes=function(){_rt();if(FROM)TYPES.forEach(function(t,i){var el=$('cfFrom_'+t.id);if(el&&FROM.lineas[i])el.textContent='Instalada desde '+eur(FROM.lineas[i].unidad);});};
+document.addEventListener('change',function(e){if(e.target&&e.target.id==='cfAyuOn'){S.ayuda=e.target.checked;ayudaRender(S.res);}});
 loadHash();setMode(S.mode);renderTypes();schedule();fetchFrom();
 })();

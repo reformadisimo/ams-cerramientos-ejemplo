@@ -130,7 +130,7 @@ window.addEventListener("load",function(){if(S.z>0){done=-1;scaleText()}if(S.c)c
 <div id="hprog" aria-hidden="true"><i></i></div><script>(function(){var b=document.querySelector("#hprog i");if(!b)return;function f(){var h=document.documentElement,m=h.scrollHeight-innerHeight;b.style.width=(m>0?Math.min(100,Math.max(0,scrollY/m*100)):0)+"%"}addEventListener("scroll",f,{passive:true});addEventListener("resize",f);f()})();</script>
 </header>
 <main>
-<link rel="stylesheet" href="/cfg.css">
+<link rel="stylesheet" href="/cfg.css?v=1408">
 <div class="cf">
 
 <section class="cf-hero">
@@ -197,6 +197,8 @@ window.addEventListener("load",function(){if(S.z>0){done=-1;scaleText()}if(S.c)c
 <div><span>Base</span><span id="cfBase"></span></div>
 <div><span id="cfIvaL">IVA</span><span id="cfIva"></span></div>
 <div class="big"><span>Total</span><span id="cfTotal"></span></div>
+<label class="cf-ayu-sw"><input type="checkbox" id="cfAyuOn"> <span>Ver el precio con la ayuda del Plan Renove</span></label>
+<div class="cf-ayu" id="cfAyuBox" hidden><div><span>Ayuda Plan Renove (estimada)</span><span id="cfAyuVal"></span></div><div class="big"><span>Con la ayuda</span><span id="cfAyuFin"></span></div><small id="cfAyuNota"></small></div>
 <div class="cf-cuota"><span>Págalo en</span><div class="cf-seg" id="cfCuotaSeg"><button type="button" data-m="3">3</button><button type="button" data-m="6">6</button><button type="button" data-m="12" class="on">12</button></div><span>meses, sin contar intereses</span></div>
 <div class="cf-cuota-val" id="cfCuota"></div>
 <div class="cf-cmp" id="cfCmp" hidden></div>
@@ -230,7 +232,7 @@ window.addEventListener("load",function(){if(S.z>0){done=-1;scaleText()}if(S.c)c
 <div class="cf-print" id="cfPrint" aria-hidden="true"></div>
 </div>
 <script src="/cfg-render.js"></script>
-<script src="/cfg.js?v=1407"></script>
+<script src="/cfg.js?v=1408"></script>
 <script src="/cfg-ia.js"></script>
 
 
