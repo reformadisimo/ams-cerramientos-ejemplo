@@ -1,8 +1,12 @@
 {
- "version": "2026-12-09T16:10",
- "fecha": "9 de diciembre de 2026",
- "aviso": "Gracias por avisarnos de la subvención de ventanas. Tienes una propuesta nuestra en «Lo que te toca a ti».",
+ "version": "2026-12-10T18:30",
+ "fecha": "10 de diciembre de 2026",
+ "aviso": "Gracias por revisar todo el Plan Renove. Tienes dos cosas nuevas en «Lo que te toca a ti».",
  "ultimo": [
+  {
+   "f": "10 dic",
+   "t": "Plan Renove: revisado, y gracias por todo\n- **Fenercom:** gracias por comprobar que AMS está dada de alta como instaladora y como tienda instaladora. Con eso seguimos adelante con la ayuda\n- **Landing, artículo y vídeo:** nos dices que está todo bien y que la medición es gratis. Perfecto\n- **Aluminio:** entendido que la ayuda también vale para aluminio, pero tú solo haces PVC. La calculadora sigue con PVC\n- **Cristal:** tenías razón, la web enseñaba triple y tus ventanas llevan doble. Ya está corregido\n- **Anuncios de Google:** ya están con el Plan Renove. Gracias por arreglar lo del pago. El lunes miramos cómo van"
+  },
   {
    "f": "9 dic",
    "t": "Subvención de ventanas de la Comunidad de Madrid: gracias por el aviso\n- **Lo que nos contaste:** ha salido una ayuda para ventanas de la Comunidad de Madrid. Gracias por avisarnos; nosotros también lo escuchamos en la radio\n- **Nuestra propuesta:** como la ayuda es para viviendas de la Comunidad de Madrid, dejar Guadalajara fuera de la campaña de ventanas durante la prueba y concentrar el mismo presupuesto en la zona madrileña, donde ya hay interés (Alcalá y Torrejón: 39 clics del 1 al 8 de diciembre)\n- **El anuncio:** lo adaptaríamos al Plan Renove. Tienes una muestra en la web de AMS, para abrir desde el móvil\n- **No cambiamos nada** hasta que tú nos digas que sí",
@@ -23,14 +27,10 @@
   {
    "f": "7 dic",
    "t": "Hecho: cancelas sin el texto de seguridad\n- **Tu corrección, aplicada:** tenías razón, el texto de «Seguridad» con cerradura multipunto y bulones antipalanca era de las ventanas de PVC y se había colado en las cancelas\n- **Lo hemos quitado** de la página de cancelas y puertas, del artículo del blog sobre cancelas de aluminio soldado y de las respuestas del asistente de la web\n- **Se queda la garantía de 2 años** en las cancelas, como pediste. Ahora el apartado se llama «Garantía»\n- En la ficha de la cancela ya no dice «herrajes de seguridad»: dice «herrajes de acero inoxidable»\n- La multipunto sigue explicada solo donde toca: en las ventanas de PVC\n- Si ves algo más que no encaje con vuestras cancelas, dínoslo"
-  },
-  {
-   "f": "7 dic",
-   "t": "Radio de los anuncios: vuelve a 25 km\n- **Tenías razón:** llegar un poco más lejos llega a más gente. Lo hemos dejado en **25 km** alrededor de Alcalá, como estaba\n- Se queda el reparto de lunes a jueves, de 8:00 a 22:00, con los mismos 500 € al mes\n- Gracias por contestar «Ok a todo»: no tienes que hacer nada más"
   }
  ],
  "cuentas": {
-  "ads": "Tu cuenta de Google Ads (con tu Gmail amscerramientos@gmail.com) está conectada con Casiopea 360 y la sigues controlando tú. Desde el 1 de diciembre están en marcha los anuncios de ventanas, con unos 500 € al mes repartidos de lunes a jueves, de 8:00 a 22:00; las cancelas están en pausa. Quien paga ya es AMS CERRAMIENTOS Y SERVICIOS, S.L., con tu tarjeta de siempre. Google nos pide verificar al anunciante antes del 5 de enero: te avisamos cuando te toque subir tus documentos. Facebook e Instagram: la página de Facebook nueva la creas tú (la de Raúl se elimina) y luego nos das acceso como socio.",
+  "ads": "Tu cuenta de Google Ads (con tu Gmail amscerramientos@gmail.com) está conectada con Casiopea 360 y la sigues controlando tú. Desde el 1 de diciembre están en marcha los anuncios de ventanas, con unos 500 € al mes repartidos de lunes a jueves, de 8:00 a 22:00; desde el 10 de diciembre llevan el Plan Renove como gancho y apuntan a la página de la ayuda. Las cancelas están en pausa. Quien paga ya es AMS CERRAMIENTOS Y SERVICIOS, S.L., con tu tarjeta de siempre. Google nos pide verificar al anunciante antes del 5 de enero: te avisamos cuando te toque subir tus documentos. Facebook e Instagram: la página de Facebook nueva la creas tú (la de Raúl se elimina) y luego nos das acceso como socio.",
   "analytics": "Ya tienes tu propia cuenta de Google Analytics, creada por ti con tu correo de Gmail de empresa, y nos has dado acceso de administrador. Nos has pasado el código de medición para conectarla con la web nueva.",
   "dominio": "Tuyo, en DonDominio, a tu nombre, y se renueva solo. Tu web nueva está en amscerramientos.es desde el 2 de noviembre. Tu correo info@amscerramientos.es también está ya en DonDominio (desde el 3 de noviembre), a tu nombre, y desde el 11 de noviembre lo recibes bien en tu Outlook.",
   "search": "Search Console: ya eres propietario con amscerramientos@gmail.com. Le hemos enviado a Google el mapa de tu web nueva (70 páginas). Clarity (cómo se mueve la gente por la web): ya estás dentro como administrador. Bing: entra una vez en bing.com/webmasters con tu Gmail y pulsa «Importar».",
@@ -78,10 +78,20 @@
    "prio": "Antes del 5 de enero"
   },
   {
-   "t": "Decide tú: ¿probamos los anuncios con el Plan Renove?\n- Ha salido una ayuda para ventanas de la Comunidad de Madrid, y gracias por avisarnos\n- Proponemos dejar **Guadalajara fuera** de la campaña de ventanas durante la prueba y adaptar el anuncio al Plan Renove, con **el mismo presupuesto**\n1. Abre la muestra desde el móvil: mueve la barra para ver la ayuda orientativa y, al final, verás el anuncio con foto\n2. Dinos si te parece bien probar este enfoque\n> No cambiamos nada hasta que nos contestes. Respóndenos por correo o con «Escribir una respuesta».",
+   "t": "Decide tú: ¿probamos los anuncios con el Plan Renove?\n- Dijiste que sí y ya están en marcha\n- Gracias por avisarnos de la ayuda y por comprobar lo de Fenercom",
    "prio": "Muy importante",
-   "u": "https://www.amscerramientos.es/propuestas/plan-renove",
-   "b": "Ver la muestra"
+   "hecho": true
+  },
+  {
+   "t": "Plan Renove: cuando te escriban por WhatsApp\n- Contesta rápido, mejor el mismo día: la ayuda se da por orden de presentación y los fondos son limitados\n- Aclara que la cifra de la página es orientativa y que la afinas al medir\n- Recuerda que la factura la hace AMS como instaladora adherida, a nombre del propietario",
+   "prio": "Muy importante"
+  },
+  {
+   "t": "Dinos una cosa del cristal de las ventanas con ayuda\n- Las que presupuestas con ayuda, ¿llevan siempre cristal doble 4/16/4? ¿O puede haber triple si el cliente lo pide?\n- Con tu respuesta dejamos el texto exacto, sin prometer nada que no sea\n> Respóndenos por correo con un par de palabras.",
+   "prio": "Importante"
+  },
+  {
+   "t": "Plan Renove: revisa que tu material esté dado de alta en la plataforma\n- Por si hay que registrar algo nuevo para la convocatoria de este año\n- Si ves algo distinto a lo del año pasado, dínoslo\n> Sin prisa, pero antes de cerrar la primera obra con ayuda."
   },
   {
    "t": "Cambiar quién paga en Google Ads\n- Ya está hecho: el pagador sale a nombre de tu empresa, con la tarjeta de siempre\n- Gracias, lo has hecho bien",
