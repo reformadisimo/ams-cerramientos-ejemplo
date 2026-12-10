@@ -19,13 +19,21 @@
   function tipo(id) { for (var i = 0; i < TIPOS.length; i++) if (TIPOS[i].id === id) return TIPOS[i]; return TIPOS[2]; }
   function medidas(f) { var t = tipo(f.tipo); return t.id === 'med' ? { w: f.ancho, h: f.alto } : { w: t.w, h: t.h }; }
 
+  function icono(id) {
+    var d = { peq: [20, 14, 24, 20, 1], una: [22, 8, 20, 32, 1], dos: [12, 10, 40, 28, 2], gra: [8, 8, 48, 32, 2], tre: [4, 10, 56, 28, 3], bal: [18, 2, 28, 44, 1], med: [10, 10, 44, 28, 1] }[id];
+    var x = d[0], y = d[1], w = d[2], h = d[3], n = d[4], g = '';
+    for (var k = 1; k < n; k++) g += '<line x1="' + (x + w * k / n) + '" y1="' + y + '" x2="' + (x + w * k / n) + '" y2="' + (y + h) + '"/>';
+    var ex = id === 'med' ? '<path d="M10 6h44M10 4v4M54 4v4M6 10v28M4 10h4M4 38h4" />' : '';
+    return '<svg viewBox="0 0 64 48" width="64" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1.5"/>' + g + ex + '</svg>';
+  }
+
   function pintar() {
     cont.innerHTML = '';
     filas.forEach(function (f, i) {
       var d = document.createElement('div'); d.className = 'fila';
-      var opts = TIPOS.map(function (t) { return '<option value="' + t.id + '"' + (t.id === f.tipo ? ' selected' : '') + '>' + t.nombre + (t.w ? ' · ' + t.med : '') + '</option>'; }).join('');
+      var cards = TIPOS.map(function (t) { return '<button type="button" class="tipo' + (t.id === f.tipo ? ' on' : '') + '" data-i="' + i + '" data-t="' + t.id + '" aria-pressed="' + (t.id === f.tipo) + '">' + icono(t.id) + '<b>' + t.nombre + '</b><small>' + t.med + '</small></button>'; }).join('');
       d.innerHTML =
-        '<label class="f-tipo"><span>Tipo de ventana</span><select data-i="' + i + '" data-k="tipo">' + opts + '</select></label>' +
+        '<div class="f-tipo"><span>Tipo de ventana</span><div class="tipos">' + cards + '</div></div>' +
         '<div class="f-n"><span>Cuántas</span><div class="step"><button type="button" data-i="' + i + '" data-a="menos" aria-label="Quitar una">−</button><output>' + f.n + '</output><button type="button" data-i="' + i + '" data-a="mas" aria-label="Añadir una">+</button></div></div>' +
         (f.tipo === 'med' ? '<div class="f-med"><label><span>Ancho (cm)</span><input type="number" inputmode="numeric" min="30" max="400" value="' + f.ancho + '" data-i="' + i + '" data-k="ancho"></label><label><span>Alto (cm)</span><input type="number" inputmode="numeric" min="30" max="300" value="' + f.alto + '" data-i="' + i + '" data-k="alto"></label></div>' : '') +
         '<label class="f-motor"><input type="checkbox" data-i="' + i + '" data-k="motor"' + (f.motor ? ' checked' : '') + '> Con persiana motorizada <small>(+40 € por ventana)</small></label>' +
@@ -60,6 +68,8 @@
   }
 
   cont.addEventListener('click', function (e) {
+    var c = e.target.closest('button[data-t]');
+    if (c) { filas[+c.getAttribute('data-i')].tipo = c.getAttribute('data-t'); pintar(); calcular(); return; }
     var b = e.target.closest('button[data-a]'); if (!b) return;
     var i = +b.getAttribute('data-i'), a = b.getAttribute('data-a');
     if (a === 'mas') filas[i].n = Math.min(30, filas[i].n + 1);

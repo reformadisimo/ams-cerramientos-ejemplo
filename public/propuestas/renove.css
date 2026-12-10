@@ -63,3 +63,12 @@
 .calc .receipt-foot .action{display:block;text-align:center;margin:14px 0 10px}
 .calc .receipt-foot a:not(.action){display:inline-block;margin-top:4px}
 @media(max-width:720px){.calc .fila{grid-template-columns:1fr}.calc .f-n{display:flex;align-items:center;justify-content:space-between}.calc .f-n>span{margin:0}}
+
+/* Tarjetas de tipo de ventana (ams·v238) */
+.calc .f-tipo{grid-column:1/-1}
+.calc .tipos{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.calc .tipo{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border:2px solid #d9d4c7;border-radius:10px;background:#fff;color:var(--navy);cursor:pointer;text-align:center;min-height:112px}
+.calc .tipo b{font:700 .8rem/1.2 Archivo,sans-serif}
+.calc .tipo small{font-size:.72rem;color:#52616a}
+.calc .tipo.on{border-color:#c8410f;background:#fff4ec;color:#c8410f}
+.calc .tipo.on small{color:#c8410f}
