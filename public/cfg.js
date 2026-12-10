@@ -49,7 +49,7 @@ function ayudaPR(){
 }
 function ayudaRender(r){
  var box=$('cfAyuBox'),chk=$('cfAyuOn');if(!box||!chk)return;
- chk.checked=!!S.ayuda;box.hidden=!S.ayuda;if(!S.ayuda||!r)return;
+ ayudaSync();box.hidden=!S.ayuda;if(!S.ayuda||!r)return;
  var a=ayudaPR(),v=$('cfAyuVal'),f=$('cfAyuFin'),n=$('cfAyuNota');
  var nota='';
  if(a.fuera)nota+=a.fuera+' elemento'+(a.fuera===1?'':'s')+' (aluminio, correderas, fijos, techos u otros) no entra'+(a.fuera===1?'':'n')+' en la cuenta; lo vemos en la medición. ';
@@ -516,6 +516,7 @@ function fetchFrom(){
   TYPES.forEach(function(t,i){var el=$('cfFrom_'+t.id);if(el&&j.lineas&&j.lineas[i])el.textContent='Instalada desde '+eur(j.lineas[i].unidad);});FROM=j;}).catch(function(){});
 }
 var FROM=null,_rt=renderTypes;renderTypes=function(){_rt();if(FROM)TYPES.forEach(function(t,i){var el=$('cfFrom_'+t.id);if(el&&FROM.lineas[i])el.textContent='Instalada desde '+eur(FROM.lineas[i].unidad);});};
-document.addEventListener('change',function(e){if(e.target&&e.target.id==='cfAyuOn'){S.ayuda=e.target.checked;ayudaRender(S.res);}});
-loadHash();setMode(S.mode);renderTypes();schedule();fetchFrom();
+function ayudaSync(){var a=$('cfAyuOn'),t=$('cfAyuTop'),l=$('cfAyuTopL');if(a)a.checked=!!S.ayuda;if(t)t.checked=!!S.ayuda;if(l)l.classList.toggle('on',!!S.ayuda);}
+document.addEventListener('change',function(e){if(e.target&&(e.target.id==='cfAyuOn'||e.target.id==='cfAyuTop')){S.ayuda=e.target.checked;ayudaSync();ayudaRender(S.res);}});
+loadHash();ayudaSync();setMode(S.mode);renderTypes();schedule();fetchFrom();
 })();
