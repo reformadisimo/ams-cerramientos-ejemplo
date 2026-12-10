@@ -297,7 +297,7 @@ def p_ayudas():
 </div>
 <div id="ao-out" style="display:flex;flex-direction:column;gap:16px" aria-live="polite"></div>
 <div class="card"><h2 style="margin:0;font-size:20px">Lo que conviene saber</h2><ul style="margin:0;padding-left:20px;line-height:1.7;font-size:15px;color:#2B3A47">
-<li>A octubre de 2026 <b>no hay subvención abierta</b> para cambiar ventanas en la Comunidad de Madrid: el Plan Renove de Ventanas está cerrado y las ayudas Next Generation para viviendas, finalizadas. Si una web te dice «solicita ya el Plan Renove 2026», no cuentes con ello.</li>
+<li>Desde el 8 de diciembre de 2026 hay una <b>nueva convocatoria del Plan Renove de Ventanas</b> de la Comunidad de Madrid: 120 € por m² de vidrio, 40 € por motor de persiana y hasta 3.000 € por actuación, por orden de presentación. Las ayudas Next Generation para viviendas siguen finalizadas. <a href="/ventanas-ayuda-madrid">Calcula tu ayuda</a>.</li>
 <li>Lo que sí existe es la <b>deducción en el IRPF</b>, que exige certificado energético antes y después de la obra, pago por banco (nunca en efectivo) y que la obra reduzca la demanda de energía lo suficiente.</li>
 <li>Los cálculos son orientativos y no somos asesores fiscales: confírmalo con tu asesor o con la Agencia Tributaria. Más detalle en la <a class="l" href="/blog/ayudas-cambiar-ventanas-madrid">guía de ayudas para cambiar ventanas</a>.</li>
 <li>Esta herramienta se revisa cada vez que cambian las ayudas. Última revisión: octubre de 2026.</li>
