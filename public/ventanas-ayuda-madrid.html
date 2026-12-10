@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://www.amscerramientos.es/ventanas-ayuda-madrid">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/estilos.css">
-  <link rel="stylesheet" href="/propuestas/renove.css?v=241">
+  <link rel="stylesheet" href="/propuestas/renove.css?v=242">
 </head>
 <body class="renove">
   <a class="skip" href="#ayuda">Ir al cálculo de la ayuda</a>
@@ -56,10 +56,21 @@
       </section>
       <section id="tecnico" class="tec" aria-labelledby="tec-title">
         <div class="work-heading"><div><p class="eyebrow">Lo que no se ve</p><h2 id="tec-title">Lo que lleva por dentro tu ventana nueva.</h2></div></div>
-        <div class="tec-grid">
-          <figure><img src="/img/cfg/perfil-pvc-confort.webp" width="274" height="274" loading="lazy" alt="Corte de un perfil de PVC con varias cámaras y cristal triple"><figcaption>Perfil de PVC con varias cámaras <small>Cada cámara frena el frío y el ruido</small></figcaption></figure>
-          <figure><img src="/img/cfg/vidrio-triple.webp" width="274" height="274" loading="lazy" alt="Corte de un cristal triple con cámaras de aire"><figcaption>Cristal con cámara y bajo emisivo <small>El cristal es lo que mide la ayuda: 120 € por m²</small></figcaption></figure>
-          <figure><img src="/img/cfg/persiana-motor.webp" width="432" height="256" loading="lazy" alt="Persiana de aluminio con mando eléctrico en la pared"><figcaption>Persiana con motor <small>Cada motor suma 40 € a tu ayuda</small></figcaption></figure>
+        <div class="rayos" id="rayos">
+          <div class="rx-tabs" role="tablist" aria-label="Partes de la ventana">
+            <button type="button" role="tab" class="on" data-p="perfil" aria-selected="true">1 · Perfil</button>
+            <button type="button" role="tab" data-p="cristal" aria-selected="false">2 · Cristal</button>
+            <button type="button" role="tab" data-p="persiana" aria-selected="false">3 · Persiana</button>
+          </div>
+          <div class="rx-body">
+            <div class="rx-img"><img id="rx-perfil" class="on" src="/img/web-antigua/28-kommerling-76-ad-xtrem.webp" width="1000" height="1000" loading="lazy" alt="Sección de un perfil Kömmerling 76 AD Xtrem"><img id="rx-cristal" src="/img/cfg/vidrio-triple.webp" width="274" height="274" loading="lazy" alt="Corte de un cristal con cámaras de aire"><img id="rx-persiana" src="/img/cfg/persiana-motor.webp" width="432" height="256" loading="lazy" alt="Persiana con mando eléctrico"></div>
+            <div class="rx-txt">
+              <h3 id="rx-t">El perfil: la estructura</h3>
+              <p id="rx-p">Este es un corte real del perfil Kömmerling 76 AD Xtrem que montamos. Por dentro tiene varias cámaras y aloja el cristal triple que ves en la imagen. La ayuda no se calcula por el perfil, pero es lo que sostiene todo lo demás.</p>
+              <p class="rx-vivo" id="rx-v">Tu cálculo: añade ventanas arriba y verás aquí tus cifras.</p>
+              <a class="rx-cta" href="#ayuda">Volver a mi cálculo</a>
+            </div>
+          </div>
         </div>
       </section>
       <section id="obras" class="work" aria-labelledby="obras-title">
@@ -84,7 +95,7 @@
       </div></div></section>
   </main>
   <footer class="shell renove-foot"><div><strong>Condiciones de la ayuda</strong><p>La cuantía general es de 120 €/m² de vidrio instalado, con un máximo de 3.000 € por actuación. Se añaden 40 € por motor de persiana. En los municipios de la Sierra Oeste afectados por el incendio de julio, 180 €/m². Para propietarios empadronados en la Comunidad de Madrid. El importe que ves es orientativo: la concesión depende de que se cumplan los requisitos y de los fondos disponibles, y la decide la Comunidad de Madrid.</p><a href="https://www.comunidad.madrid/noticias/2026/12/08/comunidad-madrid-abre-nueva-convocatoria-ayudas-plan-renove-ventanas-dotada-3-millones-euros">Consultar la convocatoria de la Comunidad de Madrid ↗︎</a></div><p class="signature">AMS Cerramientos<br>Villalbilla · Corredor del Henares</p></footer>
-  <script src="/ventanas-ayuda.js?v=241" defer></script>
+  <script src="/ventanas-ayuda.js?v=242" defer></script>
   <script src="/contador.js?v=c219" defer></script>
   <script src="/origen.js?v=1407" defer></script>
   <script src="/barra.js" defer></script>

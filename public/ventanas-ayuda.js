@@ -11,7 +11,7 @@
   ];
   var CRISTAL = 0.72, EUR_M2 = 120, EUR_MOTOR = 40, TOPE = 3000, MIN_M2 = 2;
   var filas = [{ tipo: 'dos', n: 3, ancho: 120, alto: 120, motor: false }];
-  var dentro = false;
+  var dentro = false, vivo = { m2: 0, motores: 0, uds: 0, ayuda: 0, ok: false }, parte = 'perfil';
   var cont = document.getElementById('filas');
   var euros = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, useGrouping: 'always' });
   var dec = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
@@ -48,6 +48,30 @@
     });
   }
 
+  var RX = {
+    perfil: ['El perfil: la estructura', 'Este es un corte real del perfil Kömmerling 76 AD Xtrem que montamos. Por dentro tiene varias cámaras y aloja el cristal triple que ves en la imagen. La ayuda no se calcula por el perfil, pero es lo que sostiene todo lo demás.'],
+    cristal: ['El cristal: lo que mide la ayuda', 'La ayuda se calcula por metros cuadrados de cristal: 120 € por m². Un cristal con cámara y capa de bajo emisivo hace de barrera entre el interior y la calle. Es una ilustración genérica de cómo es por dentro.'],
+    persiana: ['La persiana: 40 € más por motor', 'Si tu persiana lleva motor eléctrico, cada motor suma 40 € a la ayuda. Márcalo en el cálculo, en cada ventana que lo lleve, y se suma solo.']
+  };
+  function rayos() {
+    var v = document.getElementById('rx-v'); if (!v) return;
+    var t;
+    if (!vivo.uds) t = 'Tu cálculo: añade ventanas arriba y verás aquí tus cifras.';
+    else if (parte === 'cristal') t = 'Tu cálculo: ' + dec.format(Math.round(vivo.m2 * 10) / 10) + ' m² de cristal × ' + EUR_M2 + ' € = ' + euros.format(Math.round(vivo.m2 * EUR_M2)) + (vivo.ok ? '' : ' (aún por debajo del mínimo de ' + MIN_M2 + ' m²)') + '.';
+    else if (parte === 'persiana') t = vivo.motores ? 'Tu cálculo: ' + vivo.motores + ' motor' + (vivo.motores === 1 ? '' : 'es') + ' × ' + EUR_MOTOR + ' € = ' + euros.format(vivo.motores * EUR_MOTOR) + '.' : 'Tu cálculo: ninguna persiana con motor. Si alguna lo lleva, márcalo y suma 40 € por unidad.';
+    else t = 'Tu cálculo: ' + vivo.uds + ' ventana' + (vivo.uds === 1 ? '' : 's') + ' con ' + dec.format(Math.round(vivo.m2 * 10) / 10) + ' m² de cristal en total.';
+    v.textContent = t;
+  }
+  var rx = document.getElementById('rayos');
+  if (rx) rx.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-p]'); if (!b) return;
+    parte = b.getAttribute('data-p');
+    rx.querySelectorAll('button[data-p]').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); });
+    ['perfil', 'cristal', 'persiana'].forEach(function (k) { document.getElementById('rx-' + k).classList.toggle('on', k === parte); });
+    document.getElementById('rx-t').textContent = RX[parte][0]; document.getElementById('rx-p').textContent = RX[parte][1];
+    rayos();
+  });
+
   function calcular() {
     var m2 = 0, motores = 0, uds = 0;
     filas.forEach(function (f) {
@@ -56,6 +80,7 @@
       if (f.motor) motores += f.n; uds += f.n;
     });
     var bruto = m2 * EUR_M2 + motores * EUR_MOTOR, ayuda = Math.min(TOPE, bruto);
+    vivo = { m2: m2, motores: motores, uds: uds, ayuda: ayuda, ok: m2 >= MIN_M2 }; rayos();
     var out = document.getElementById('importe'), frm = document.getElementById('formula'), av = document.getElementById('aviso');
     av.hidden = true; av.textContent = '';
     if (m2 < MIN_M2) {
