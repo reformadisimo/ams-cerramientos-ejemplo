@@ -5,6 +5,9 @@
   var K = 'ams-salida';
   try { if (sessionStorage.getItem(K)) return; var _n = +localStorage.getItem('ams-salida-no') || 0; if (_n && Date.now() < _n) return; } catch (e) {}
   var enCalc = /^\/(calculadora|configurador)/.test(p), enContacto = /^\/contacto/.test(p);
+  var enLanding = /^\/ventanas-ayuda-madrid/.test(p);
+  /* Pop-up de la subvencion en todo lo que sea ventanas; se queda el de siempre en terrazas, cancelas, rejas y demas, donde la ayuda no aplica. */
+  var sub = !/^\/(cerramientos-terrazas|techos|pergolas|cortinas-de-cristal|persianas-cristales|cancelas-puertas|rejas|automatismos|reparaciones|comunidades|glosario)/.test(p) && !/cerrar-terraza/.test(p);
   if (enContacto) return;
   var t0 = Date.now(), hecho = false, ultimoY = window.scrollY, maxY = 0;
   var css = '#sx{position:fixed;inset:0;z-index:2147482990;background:rgba(18,32,43,.66);display:flex;align-items:center;justify-content:center;padding:16px;font:16px/1.5 Inter,system-ui,sans-serif;animation:sxf .25s ease-out}' +
@@ -39,12 +42,27 @@
     var II = {
       doc: '<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',
       calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/>',
-      home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>'
+      home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+      euro: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4.5 4.5 0 1 0 0 7M7 11h6M7 13.5h6"/>'
     };
     var OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     var FL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     var WS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/></svg>';
-    if (enCalc) {
+    var b2 = '<a class="s" href="' + wa + '">' + WS + 'Prefiero preguntar por WhatsApp</a>', pie = 'Visita y medición gratis · Presupuesto cerrado por escrito';
+    if (sub) {
+      var waA = 'https://wa.me/34639788220?text=' + encodeURIComponent('Hola, AMS Cerramientos. Quiero saber cuánta ayuda del Plan Renove me corresponde por mis ventanas y pedir la medición gratis.');
+      tag = 'Plan Renove Ventanas 2026'; ico = 'euro'; wa = waA; b2 = '<a class="s" href="' + waA + '">' + WS + 'Prefiero preguntar por WhatsApp</a>';
+      tit = 'Hasta <mark>3.000 €</mark> de ayuda para cambiar tus ventanas';
+      txt = 'La Comunidad de Madrid paga 120 € por m² de cristal. Calcula en un minuto cuánto te darían a ti.';
+      it = ['120 € por m² de cristal y 40 € más por persiana con motor', 'Nos encargamos de los trámites como instalador adherido', 'Las solicitudes abren el 13 de enero: ten la medición lista'];
+      pie = '* Ayuda no garantizada: se concede por orden de solicitud, hasta agotar los 3,2 M€.';
+      if (enLanding) {
+        b1 = '<a class="p" href="' + waA + '">' + WS + 'Pedir mi medición gratis</a>';
+        b2 = '<a class="s" href="#ayuda">Volver a calcular mi ayuda</a>';
+      } else {
+        b1 = '<a class="p" href="/ventanas-ayuda-madrid#ayuda">Calcular mi ayuda ' + FL + '</a>';
+      }
+    } else if (enCalc) {
       tit = '¿Quieres que te lo <mark>afinemos</mark>?'; txt = 'Este precio es orientativo. El equipo de AMS te prepara el presupuesto cerrado, por escrito.';
       it = ['Visita y medición gratis', 'Precio cerrado, sin sorpresas', 'Sin compromiso']; ico = 'calc';
       b1 = '<a class="p" href="/contacto">Pedir presupuesto gratis ' + FL + '</a>';
@@ -75,13 +93,14 @@
     }
     d.innerHTML = '<div class="c"><div class="t"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + II[ico] + '</svg></span><div><span class="k">' + tag + '</span><small>AMS Cerramientos · Villalbilla</small></div><button class="x" type="button" aria-label="Cerrar">&times;</button></div>' +
       '<div class="b"><h2 id="sx-t">' + tit + '</h2><p>' + txt + '</p><ul>' + it.map(function (x) { return '<li><i>' + OK + '</i>' + x + '</li>'; }).join('') + '</ul>' +
-      '<div class="a">' + b1 + '<a class="s" href="' + wa + '">' + WS + 'Prefiero preguntar por WhatsApp</a></div><button class="n" type="button">Ahora no, gracias</button>' +
-      '<p class="g">Visita y medición gratis · Presupuesto cerrado por escrito</p></div></div>';
+      '<div class="a">' + b1 + b2 + '</div><button class="n" type="button">Ahora no, gracias</button>' +
+      '<p class="g">' + pie + '</p></div></div>';
     document.body.appendChild(d);
     d.querySelector('.x').onclick = cerrar; d.querySelector('.n').onclick = cerrar;
     d.onclick = function (e) { if (e.target === d) cerrar(); };
     document.addEventListener('keydown', esc);
     d.querySelector('a.p').focus();
+    [].forEach.call(d.querySelectorAll('a[href^="#"]'), function (x) { x.addEventListener('click', cerrar); });
     [].forEach.call(d.querySelectorAll('a.p,a.s'), function (a) { a.addEventListener('click', function () { try { localStorage.setItem('ams-salida-no', String(Date.now() + 14 * 864e5)); } catch (x) {} }); });
   }
   /* Lector interesado: tras 45 s y mitad de la pagina leida, en vez de esperar a que se vaya. */
