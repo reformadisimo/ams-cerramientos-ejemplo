@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://www.amscerramientos.es/ventanas-ayuda-madrid">
   <link rel="icon" href="/favicon.ico">
   <link rel="stylesheet" href="/estilos.css">
-  <link rel="stylesheet" href="/propuestas/renove.css?v=236">
+  <link rel="stylesheet" href="/propuestas/renove.css?v=237">
 </head>
 <body class="renove">
   <a class="skip" href="#ayuda">Ir al cálculo de la ayuda</a>
@@ -28,32 +28,31 @@
       <div class="hero-shade"></div>
       <div class="shell hero-text">
         <p class="eyebrow warm">Plan Renove Ventanas 2026 · Comunidad de Madrid</p>
-        <h1 id="titular">El invierno,<br><em>al otro lado</em><br>del cristal.</h1>
+        <h1 id="titular">Hasta 3.000&nbsp;€<br><em>de ayuda</em><br>para tus ventanas.</h1>
         <p class="hero-intro">Volver a sentarte junto a la ventana, incluso en enero. El Plan Renove Ventanas de la Comunidad de Madrid ya está abierto. Calcula en un minuto qué ayuda podrías solicitar al cambiar las tuyas.</p>
         <a class="action" href="#ayuda">Calcular mi ayuda <span aria-hidden="true">↓</span></a>
       </div>
     </section>
     <div class="shell">
-      <section id="ayuda" class="estimate" aria-labelledby="calculator-title">
+      <section id="ayuda" class="estimate calc" aria-labelledby="calculator-title">
         <div class="controls">
-          <p class="eyebrow">Simulador del Plan Renove</p>
-          <h2 id="calculator-title">¿Cuánto supondría en tu casa?</h2>
-          <p class="scope">Para viviendas de la <strong>Comunidad de Madrid</strong>. Calcula la ayuda general a razón de 120 € por m² de vidrio instalado. Es una cifra orientativa y solo para propietarios empadronados en la Comunidad de Madrid.</p>
-          <div>
-            <div class="range-title"><label for="metros">Superficie total de vidrio</label><output id="surface" for="metros">8 m²</output></div>
-            <input id="metros" type="range" min="2" max="30" step="0.5" value="8" aria-valuetext="8 metros cuadrados">
-            <div class="ticks" aria-hidden="true"><span>2 m²</span><span>16 m²</span><span>30 m²</span></div>
-            <p class="mobile-result" aria-hidden="true">Ayuda estimada <strong id="importe-movil">960 €</strong></p>
-            <p class="micro">Mueve la barra con la suma de los cristales de todas las ventanas. Mide únicamente el vidrio, sin incluir los marcos.</p>
-          </div>
+          <p class="eyebrow">Calculadora del Plan Renove</p>
+          <h2 id="calculator-title">Cuenta tus ventanas y mira tu ayuda.</h2>
+          <p class="scope">Para viviendas de la <strong>Comunidad de Madrid</strong>. Añade cada tipo de ventana que quieras cambiar. No hace falta medir: elige la más parecida.</p>
+          <div id="filas" class="filas" aria-live="polite"></div>
+          <button type="button" id="anadir" class="add">+ Añadir otra ventana</button>
+          <p class="micro">Calculamos el cristal como un 72&nbsp;% de la ventana, sin marcos. La medición gratis lo afina al detalle.</p>
         </div>
         <div class="receipt">
           <p class="eyebrow warm">Tu ayuda orientativa</p>
-          <output id="importe" for="metros" class="figure">960 €</output>
-          <p id="formula" class="formula">8 m² de vidrio × 120 €/m²</p>
-          <div class="receipt-foot"><p>Ejemplo sin motores de persiana. Máximo de 3.000 € por actuación. La concesión depende de los requisitos y de los fondos disponibles.</p><a href="/configurador">Ver el precio de mis ventanas <span aria-hidden="true">↗︎</span></a></div>
+          <output id="importe" class="figure" aria-live="polite">0 €</output>
+          <p id="formula" class="formula">Añade tus ventanas para calcularla</p>
+          <p id="aviso" class="aviso" hidden></p>
+          <div class="receipt-foot"><p>Máximo de 3.000 € por actuación. Solo para propietarios empadronados en la Comunidad de Madrid. La concesión depende de los requisitos y de los fondos disponibles.</p>
+            <a id="pedir-resultado" class="action" href="#pedir">Pedir mi medición gratis</a>
+            <a href="/configurador">Ver el precio de mis ventanas <span aria-hidden="true">↗︎</span></a></div>
         </div>
-        <noscript>Activa JavaScript para ajustar la superficie de vidrio del ejemplo.</noscript>
+        <noscript>Activa JavaScript para usar la calculadora.</noscript>
       </section>
       <section id="obras" class="work" aria-labelledby="obras-title">
         <div class="work-heading"><div><p class="eyebrow">Del taller a casa</p><h2 id="obras-title">Así quedan instaladas.</h2></div><a class="ink-link" href="/trabajos">Ver los trabajos de AMS <span aria-hidden="true">↗︎</span></a></div>
@@ -77,7 +76,7 @@
       </div></div></section>
   </main>
   <footer class="shell renove-foot"><div><strong>Condiciones de la ayuda</strong><p>La cuantía general es de 120 €/m² de vidrio instalado, con un máximo de 3.000 € por actuación. Se añaden 40 € por motor de persiana. En los municipios de la Sierra Oeste afectados por el incendio de julio, 180 €/m². Para propietarios empadronados en la Comunidad de Madrid. El importe que ves es orientativo: la concesión depende de que se cumplan los requisitos y de los fondos disponibles, y la decide la Comunidad de Madrid.</p><a href="https://www.comunidad.madrid/noticias/2026/12/08/comunidad-madrid-abre-nueva-convocatoria-ayudas-plan-renove-ventanas-dotada-3-millones-euros">Consultar la convocatoria de la Comunidad de Madrid ↗︎</a></div><p class="signature">AMS Cerramientos<br>Villalbilla · Corredor del Henares</p></footer>
-  <script src="/propuestas/renove.js?v=236" defer></script>
+  <script src="/ventanas-ayuda.js?v=237" defer></script>
   <script src="/contador.js?v=c219" defer></script>
   <script src="/origen.js?v=1407" defer></script>
   <script src="/barra.js" defer></script>
