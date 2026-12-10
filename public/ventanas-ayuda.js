@@ -59,7 +59,7 @@
 
   var RX = {
     perfil: ['El perfil: la estructura', 'Este es un corte real del perfil Kömmerling 76 AD Xtrem que montamos. Por dentro tiene varias cámaras y aloja el cristal. La ayuda no se calcula por el perfil, pero es lo que sostiene todo lo demás.'],
-    cristal: ['El cristal: lo que mide la ayuda', 'La ayuda se calcula por metros cuadrados de cristal: 120 € por m². Un cristal con cámara y capa de bajo emisivo hace de barrera entre el interior y la calle. Es una ilustración genérica de cómo es por dentro.'],
+    cristal: ['El cristal: lo que mide la ayuda', 'La ayuda se calcula por metros cuadrados de cristal: 120 € por m². Un cristal con cámara y capa de bajo emisivo hace de barrera entre el interior y la calle. De serie lleva doble cristal 4/16/4; si quieres más aislamiento, se puede pedir. Es una ilustración genérica de cómo es por dentro.'],
     persiana: ['La persiana: 40 € más por motor', 'Si tu persiana lleva motor eléctrico, cada motor suma 40 € a la ayuda. Márcalo en el cálculo, en cada ventana que lo lleve, y se suma solo.']
   };
   function rayos() {
