@@ -31,3 +31,17 @@
 
 .ad-card .ad-photo{display:block;width:100%;height:auto;aspect-ratio:1.91/1;object-fit:cover;object-position:55% 48%;border-radius:8px;margin-top:16px}
 .strategy .ad-note{margin:8px 4px 0;color:#505959;font-size:.75rem;line-height:1.45}
+
+/* Bloque de contacto de la página de la ayuda (ams·v236) */
+.pedir{background:var(--navy2);color:#fff}
+.pedir-inner{padding:clamp(40px,5.5vw,84px) 0;display:grid;grid-template-columns:1.25fr .85fr;gap:clamp(28px,6vw,90px);align-items:center}
+.renove .pedir h2{color:#fff;margin-bottom:16px}
+.pedir p{color:#dfe6ea}
+.pedir-lista{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.pedir-lista li{padding-left:26px;position:relative;color:#fff}
+.pedir-lista li:before{content:"";position:absolute;left:0;top:.5em;width:12px;height:7px;border-left:3px solid #e87736;border-bottom:3px solid #e87736;transform:rotate(-45deg)}
+.pedir-botones{display:grid;gap:12px}
+.pedir-botones .action{display:block;text-align:center}
+.pedir-botones .action-2{background:transparent;border:2px solid #ffffff99;color:#fff}
+.pedir-botones .micro{color:#cdd6db;text-align:center}.pedir-botones .micro a{color:#fff}
+@media(max-width:720px){.pedir-inner{grid-template-columns:1fr}}
