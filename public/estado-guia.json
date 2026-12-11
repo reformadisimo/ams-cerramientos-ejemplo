@@ -1,8 +1,12 @@
 {
- "version": "2026-12-11T09:30",
+ "version": "2026-12-11T13:00",
  "fecha": "11 de diciembre de 2026",
- "aviso": "Gracias por contestar lo del cristal. Tienes una tarea nueva: apuntar los contactos del Plan Renove.",
+ "aviso": "Tienes una tarea nueva: poner el logo de AMS en tu WhatsApp (10 minutos).",
  "ultimo": [
+  {
+   "f": "11 dic",
+   "t": "Tu WhatsApp de empresa\n- Te mandamos el logo de AMS para cambiar la foto de perfil, y te proponemos WhatsApp Business\n- Nos dices que lo harás. Gracias; dinos qué opción prefieres y lo dejamos listo"
+  },
   {
    "f": "11 dic",
    "t": "Plan Renove: primeros contactos y cristal\n- **Contactos:** ayer te entraron 2 por WhatsApp y 1 por correo. Gracias por contarlo y por apuntarlos desde hoy\n- **Cristal:** de serie doble 4/16/4, y si el cliente quiere más aislamiento lo pide. Así lo dice ya la web\n- **Anuncios:** el pago está hecho y vuelven a salir. El lunes miramos cómo van"
@@ -23,10 +27,6 @@
   {
    "f": "8 dic",
    "t": "Gracias por las correderas y por tus respuestas\n- **Días de anuncios:** de acuerdo, quitamos solo los jueves 24 y 31 de diciembre. Los demás días se quedan. Lo cambiamos nosotros\n- **Correderas:** ya tenemos tu tabla de ventanas y puertas. Entendido: precios sin IVA, en blanco, con cristal Guardian Sun 4/16/4, y el mínimo que cobráis es 350 € (700 x 700)\n- **Lo que nos cuentas:** se piden poco, aíslan poco y no valen para subvenciones; lo normal son abatibles. Por eso no las promocionamos en los anuncios ni en la calculadora principal"
-  },
-  {
-   "f": "7 dic",
-   "t": "Hecho: titular de la portada sin repetir «nosotros»\n- **Tu corrección, aplicada:** el titular de «Conócenos en 30 segundos» pasa de «Ventanas de PVC instaladas por nosotros y cancelas hechas en nuestro taller» a **«Ventanas de PVC y cancelas, fabricadas e instaladas por nosotros»**\n- Ya se ve en la portada\n- **Campañas:** las campañas necesitan al menos 2 semanas para aprender; lo revisamos juntos hacia el 15 de diciembre. Los 400 € de crédito de Google siguen activos hasta el 19 de enero (llevamos 92,74 € de 400 €)"
   }
  ],
  "cuentas": {
@@ -89,6 +89,10 @@
   {
    "t": "Plan Renove: apunta cada contacto que te entre\n- Dijiste que desde hoy lo vas a apuntar: perfecto\n- Anota por dónde llegó (WhatsApp, llamada o correo), si es de tu zona y si tiene ventanas que cambiar\n- El lunes te preguntamos cuántos han sido y cuáles eran buenos; con eso afinamos los anuncios\n- Si algún precio de la calculadora no te cuadra, dínoslo y lo ajustamos",
    "prio": "Muy importante"
+  },
+  {
+   "t": "Tu WhatsApp de empresa: logo de AMS y, mejor, WhatsApp Business (10 minutos)\n- Todos los contactos de los anuncios te escriben al número de la web y ahora ven una foto de luces de Navidad. Con el logo de AMS dan más confianza\n- **1.** Cambia la foto de perfil por el logo de AMS: te lo mandamos ya preparado por correo (archivo ams-logo-whatsapp.png)\n- **2.** Mejor aún, instala WhatsApp Business: es gratis, va sobre el mismo número y no pierdes tus chats. Permite poner nombre de empresa, dirección, horario, web y mensaje de bienvenida\n- Si no te convence, otra opción es una eSIM nueva solo para la empresa: tienes dos números en el mismo móvil y, si lo haces, nosotros cambiamos el número en la web y en los anuncios\n- Dijiste que lo harás: dinos cuál de las dos prefieres y lo dejamos listo",
+   "prio": "Importante"
   },
   {
    "t": "Dinos una cosa del cristal de las ventanas con ayuda\n- Respondiste: de serie lleva doble 4/16/4 y, si el cliente quiere más aislamiento, lo pide\n- Gracias, ya lo hemos dejado así en la web",
