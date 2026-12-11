@@ -57,8 +57,15 @@
       it = ['3.152 viviendas la recibieron el año pasado, con 898 € de media', 'Nos encargamos de los trámites como instalador adherido', 'Las solicitudes abren el 13 de enero: pide entre los primeros'];
       pie = '* Ayuda no garantizada: se concede por orden de solicitud, hasta agotar los 3,2 M€.';
       if (enLanding) {
-        b1 = '<a class="p" href="' + waA + '">' + WS + 'Pedir mi medición gratis</a>';
-        b2 = '<a class="s" href="#ayuda">Volver a calcular mi ayuda</a>';
+        // Si ya calculó, el WhatsApp lleva su cálculo (ventanas, m2 y ayuda); si no, primero que calcule: así a Javi llegan contactos con datos.
+        var pr = document.getElementById('pedir-resultado'), hc = pr ? (pr.getAttribute('href') || '') : '';
+        if (hc.indexOf('wa.me') === 0) {
+          b1 = '<a class="p" href="' + hc + '" target="_blank" rel="noopener">' + WS + 'Pedir mi medición gratis</a>';
+          b2 = '<a class="s" href="#ayuda">Volver a calcular mi ayuda</a>';
+        } else {
+          b1 = '<a class="p" href="#ayuda">Calcular mi ayuda ' + FL + '</a>';
+          b2 = '<a class="s" href="' + waA + '">' + WS + 'Prefiero preguntar por WhatsApp</a>';
+        }
       } else {
         b1 = '<a class="p" href="/ventanas-ayuda-madrid#ayuda">Calcular mi ayuda ' + FL + '</a>';
       }
