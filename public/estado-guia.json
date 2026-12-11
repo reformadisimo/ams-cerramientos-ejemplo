@@ -1,8 +1,12 @@
 {
- "version": "2026-12-10T18:30",
- "fecha": "10 de diciembre de 2026",
- "aviso": "Gracias por revisar todo el Plan Renove. Tienes dos cosas nuevas en «Lo que te toca a ti».",
+ "version": "2026-12-11T09:30",
+ "fecha": "11 de diciembre de 2026",
+ "aviso": "Gracias por contestar lo del cristal. Tienes una tarea nueva: apuntar los contactos del Plan Renove.",
  "ultimo": [
+  {
+   "f": "11 dic",
+   "t": "Plan Renove: primeros contactos y cristal\n- **Contactos:** ayer te entraron 2 por WhatsApp y 1 por correo. Gracias por contarlo y por apuntarlos desde hoy\n- **Cristal:** de serie doble 4/16/4, y si el cliente quiere más aislamiento lo pide. Así lo dice ya la web\n- **Anuncios:** el pago está hecho y vuelven a salir. El lunes miramos cómo van"
+  },
   {
    "f": "10 dic",
    "t": "Plan Renove: revisado, y gracias por todo\n- **Fenercom:** gracias por comprobar que AMS está dada de alta como instaladora y como tienda instaladora. Con eso seguimos adelante con la ayuda\n- **Landing, artículo y vídeo:** nos dices que está todo bien y que la medición es gratis. Perfecto\n- **Aluminio:** entendido que la ayuda también vale para aluminio, pero tú solo haces PVC. La calculadora sigue con PVC\n- **Cristal:** tenías razón, la web enseñaba triple y tus ventanas llevan doble. Ya está corregido\n- **Anuncios de Google:** ya están con el Plan Renove. Gracias por arreglar lo del pago. El lunes miramos cómo van"
@@ -23,10 +27,6 @@
   {
    "f": "7 dic",
    "t": "Hecho: titular de la portada sin repetir «nosotros»\n- **Tu corrección, aplicada:** el titular de «Conócenos en 30 segundos» pasa de «Ventanas de PVC instaladas por nosotros y cancelas hechas en nuestro taller» a **«Ventanas de PVC y cancelas, fabricadas e instaladas por nosotros»**\n- Ya se ve en la portada\n- **Campañas:** las campañas necesitan al menos 2 semanas para aprender; lo revisamos juntos hacia el 15 de diciembre. Los 400 € de crédito de Google siguen activos hasta el 19 de enero (llevamos 92,74 € de 400 €)"
-  },
-  {
-   "f": "7 dic",
-   "t": "Hecho: cancelas sin el texto de seguridad\n- **Tu corrección, aplicada:** tenías razón, el texto de «Seguridad» con cerradura multipunto y bulones antipalanca era de las ventanas de PVC y se había colado en las cancelas\n- **Lo hemos quitado** de la página de cancelas y puertas, del artículo del blog sobre cancelas de aluminio soldado y de las respuestas del asistente de la web\n- **Se queda la garantía de 2 años** en las cancelas, como pediste. Ahora el apartado se llama «Garantía»\n- En la ficha de la cancela ya no dice «herrajes de seguridad»: dice «herrajes de acero inoxidable»\n- La multipunto sigue explicada solo donde toca: en las ventanas de PVC\n- Si ves algo más que no encaje con vuestras cancelas, dínoslo"
   }
  ],
  "cuentas": {
@@ -87,8 +87,13 @@
    "prio": "Muy importante"
   },
   {
-   "t": "Dinos una cosa del cristal de las ventanas con ayuda\n- Las que presupuestas con ayuda, ¿llevan siempre cristal doble 4/16/4? ¿O puede haber triple si el cliente lo pide?\n- Con tu respuesta dejamos el texto exacto, sin prometer nada que no sea\n> Respóndenos por correo con un par de palabras.",
-   "prio": "Importante"
+   "t": "Plan Renove: apunta cada contacto que te entre\n- Dijiste que desde hoy lo vas a apuntar: perfecto\n- Anota por dónde llegó (WhatsApp, llamada o correo), si es de tu zona y si tiene ventanas que cambiar\n- El lunes te preguntamos cuántos han sido y cuáles eran buenos; con eso afinamos los anuncios\n- Si algún precio de la calculadora no te cuadra, dínoslo y lo ajustamos",
+   "prio": "Muy importante"
+  },
+  {
+   "t": "Dinos una cosa del cristal de las ventanas con ayuda\n- Respondiste: de serie lleva doble 4/16/4 y, si el cliente quiere más aislamiento, lo pide\n- Gracias, ya lo hemos dejado así en la web",
+   "prio": "Importante",
+   "hecho": true
   },
   {
    "t": "Plan Renove: revisa que tu material esté dado de alta en la plataforma\n- Por si hay que registrar algo nuevo para la convocatoria de este año\n- Si ves algo distinto a lo del año pasado, dínoslo\n> Sin prisa, pero antes de cerrar la primera obra con ayuda."
