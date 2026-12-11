@@ -86,6 +86,26 @@ export async function middleware(req: NextRequest) {
   }
   const pv = await privadas(req);
   if (pv) return pv;
+  /* A/B de la landing del Plan Renove (11-dic-2026). Apagado salvo que Vercel tenga AB_RENOVE=on. Solo tráfico de anuncios
+     (gclid o utm_medium=cpc) que llega a /ventanas-ayuda-madrid: la mitad pasa a /ventanas-ayuda-madrid-b con la misma
+     cadena de consulta. Reparto 50/50 sin cookies: huella de IP + navegador, así cada persona ve siempre la misma. Sin
+     robots. Los anuncios, palabras clave, segmentación y presupuesto no cambian: el anuncio sigue apuntando a la A. */
+  if (process.env.AB_RENOVE === "on" && req.nextUrl.pathname.replace(/\/+$/, "") === "/ventanas-ayuda-madrid") {
+    const q = req.nextUrl.searchParams;
+    const ua = req.headers.get("user-agent") ?? "";
+    const deAnuncio = q.has("gclid") || q.get("utm_medium") === "cpc";
+    if (deAnuncio && ua && !/bot|crawl|spider|headless|lighthouse|pagespeed/i.test(ua)) {
+      const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim();
+      const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`ams-ab:${ip}|${ua}`));
+      if (new Uint8Array(d)[0] % 2 === 1) {
+        const u = req.nextUrl.clone();
+        u.pathname = "/ventanas-ayuda-madrid-b";
+        const r = NextResponse.redirect(u, 307);
+        r.headers.set("Cache-Control", "no-store");
+        return r;
+      }
+    }
+  }
   /* Dirección secreta, como la de Reformadísimo: /mesa-<MESA_RUTA> abre la mesa sin pedir nada.
      MESA_RUTA vive solo en Vercel (el repositorio es público: nunca escribirla en el código). */
   const ruta = (process.env.MESA_RUTA ?? "").trim();
@@ -126,4 +146,4 @@ export async function middleware(req: NextRequest) {
   return new NextResponse("Clave necesaria.", { status: 401, headers: { "WWW-Authenticate": 'Basic realm="Mesa de AMS Cerramientos", charset="UTF-8"', "content-type": "text/plain; charset=utf-8" } });
 }
 
-export const config = { matcher: ["/", "/mesa", "/mesa/:path*", "/mesa-:ruta", "/ir/:n", "/guia-javi", "/guia-javi.html", "/guia-javi/:path*", "/(todo-es-tuyo|conoce-tu-cliente|correos-ejemplo|linkedin-ams|fotos-web-antigua|conversaciones|mapa-de-obras|descargar-web)(.*)"] };
+export const config = { matcher: ["/", "/ventanas-ayuda-madrid", "/mesa", "/mesa/:path*", "/mesa-:ruta", "/ir/:n", "/guia-javi", "/guia-javi.html", "/guia-javi/:path*", "/(todo-es-tuyo|conoce-tu-cliente|correos-ejemplo|linkedin-ams|fotos-web-antigua|conversaciones|mapa-de-obras|descargar-web)(.*)"] };
