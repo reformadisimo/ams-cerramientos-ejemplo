@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
    una vez por visita (public/contador.js). Tabla propia `pasos_visita`: tipo, página, fuente, dispositivo y fecha.
    Ni IP guardada, ni cookies, ni robots. Sin base de datos, no hace nada. */
 
-const TIPOS = new Set(["contacto_wa", "contacto_tel"]);
+const TIPOS = new Set(["contacto_wa", "contacto_tel", "vh_scroll25", "vh_scroll50", "vh_scroll90", "vh_calc"]);
 const limpio = (v: unknown, n: number) => (typeof v === "string" ? v.replace(/[^\p{L}\p{N}/._:-]/gu, "").slice(0, n) : "");
 
 export async function POST(req: NextRequest) {

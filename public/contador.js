@@ -99,6 +99,18 @@
     try { if (sessionStorage.getItem(marca)) return; sessionStorage.setItem(marca, '1'); } catch (er) {}
     manda('/api/evento', { tipo: tipo, pagina: ruta, fuente: fuente, disp: disp });
   }, true);
+  // Pasos propios de la landing del Plan Renove (sin cookies, una vez por visita cada uno): hasta donde baja y si toca la calculadora.
+  if (/ventanas-ayuda/.test(ruta)) {
+    var paso = function (t) { try { if (sessionStorage.getItem('ams-' + t)) return; sessionStorage.setItem('ams-' + t, '1'); } catch (er) {} manda('/api/evento', { tipo: t, pagina: ruta, fuente: fuente, disp: disp }); };
+    var prof = function () {
+      var h = document.documentElement.scrollHeight - window.innerHeight; if (h < 200) return;
+      var r = (window.pageYOffset || document.documentElement.scrollTop) / h;
+      if (r > 0.25) paso('vh_scroll25'); if (r > 0.5) paso('vh_scroll50'); if (r > 0.9) paso('vh_scroll90');
+    };
+    window.addEventListener('scroll', prof, { passive: true });
+    document.addEventListener('input', function (e) { if (e.target && e.target.closest && e.target.closest('#ayuda')) paso('vh_calc'); }, true);
+    document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('#ayuda button, #ayuda .mas, #ayuda .menos')) paso('vh_calc'); }, true);
+  }
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') { if (!desde) desde = Date.now(); } else mandar();
   });
