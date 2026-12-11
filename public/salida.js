@@ -52,9 +52,9 @@
     if (sub) {
       var waA = 'https://wa.me/34639788220?text=' + encodeURIComponent('Hola, AMS Cerramientos. Quiero saber cuánta ayuda del Plan Renove me corresponde por mis ventanas y pedir la medición gratis.');
       tag = 'Plan Renove Ventanas 2026'; ico = 'euro'; wa = waA; b2 = '<a class="s" href="' + waA + '">' + WS + 'Prefiero preguntar por WhatsApp</a>';
-      tit = 'Hasta <mark>3.000 €</mark> de ayuda para cambiar tus ventanas';
-      txt = 'La Comunidad de Madrid paga 120 € por m² de cristal. Calcula en un minuto cuánto te darían a ti.';
-      it = ['120 € por m² de cristal y 40 € más por persiana con motor', 'Nos encargamos de los trámites como instalador adherido', 'Las solicitudes abren el 13 de enero: ten la medición lista'];
+      tit = 'El año pasado la ayuda se agotó en <mark>100 días</mark>';
+      txt = 'Este año puede agotarse antes. Calcula en un minuto cuánto te darían, hasta 3.000 €, y ten la medición lista.';
+      it = ['3.152 viviendas la recibieron el año pasado, con 898 € de media', 'Nos encargamos de los trámites como instalador adherido', 'Las solicitudes abren el 13 de enero: pide entre los primeros'];
       pie = '* Ayuda no garantizada: se concede por orden de solicitud, hasta agotar los 3,2 M€.';
       if (enLanding) {
         b1 = '<a class="p" href="' + waA + '">' + WS + 'Pedir mi medición gratis</a>';
