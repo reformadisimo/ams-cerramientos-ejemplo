@@ -69,7 +69,7 @@
   // Pasar a otra página de la web no es rebote (la web es de varias páginas, no una sola).
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-    if (a && a.host === location.host) navega = true;
+    if (a && a.host === location.host && (a.pathname !== location.pathname || a.search !== location.search)) navega = true;
   }, true);
   function esRebote() {
     try {
@@ -101,7 +101,7 @@
   }, true);
   // Pasos propios de la landing del Plan Renove (sin cookies, una vez por visita cada uno): hasta donde baja y si toca la calculadora.
   if (/ventanas-ayuda/.test(ruta)) {
-    var paso = function (t) { try { if (sessionStorage.getItem('ams-' + t)) return; sessionStorage.setItem('ams-' + t, '1'); } catch (er) {} manda('/api/evento', { tipo: t, pagina: ruta, fuente: fuente, disp: disp }); };
+    var paso = function (t) { try { if (sessionStorage.getItem('ams-' + ruta + ':' + t)) return; sessionStorage.setItem('ams-' + ruta + ':' + t, '1'); } catch (er) {} manda('/api/evento', { tipo: t, pagina: ruta, fuente: fuente, disp: disp }); };
     var prof = function () {
       var h = document.documentElement.scrollHeight - window.innerHeight; if (h < 200) return;
       var r = (window.pageYOffset || document.documentElement.scrollTop) / h;

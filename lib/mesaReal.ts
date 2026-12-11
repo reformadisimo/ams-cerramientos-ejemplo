@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { asegurarTablas, sql } from "@/lib/db";
+import { gaConfigured, gaSeries, gaDetalle, clarityConfigured, clarityDetalle } from "@/lib/mesaAnalitica";
 const INICIO_TOQUES = "2026-10-31";
 
 /* Datos REALES de la mesa de AMS (31-oct-2026), con la misma forma que la mesa de Reformadísimo y Casiopea.
@@ -66,13 +67,14 @@ export async function datosReales() {
   const q = sql();
   const hoy = hoyMadrid();
   const desde = suma(hoy, -400);
-  const [vistas, tiempos, crm] = await Promise.all([
+  const [vistas, tiempos, crm, analitica] = await Promise.all([
     q`SELECT to_char((creado AT TIME ZONE 'Europe/Madrid')::date, 'YYYY-MM-DD') AS dia, count(*)::int AS n,
              count(*) FILTER (WHERE entrada)::int AS e, count(*) FILTER (WHERE nuevo)::int AS u
       FROM vistas WHERE (creado AT TIME ZONE 'Europe/Madrid')::date >= ${desde}::date GROUP BY 1`,
     q`SELECT to_char((creado AT TIME ZONE 'Europe/Madrid')::date, 'YYYY-MM-DD') AS dia, sum(segundos)::int AS s
       FROM tiempos WHERE (creado AT TIME ZONE 'Europe/Madrid')::date >= ${desde}::date GROUP BY 1`,
     delCrm(desde, hoy),
+    gaConfigured() ? gaSeries(desde,hoy).catch(()=>null) : Promise.resolve(null),
   ]);
   const web: Record<string, DiaWeb> = {};
   const dia = (d: string) => (web[d] ??= { peticiones: 0, visitas: 0, calculos: 0, porCanal: {}, whatsapp: 0, llamadas: 0, clicsPorFuente: {}, vistas: 0, entradas: 0, personas: 0, segundos: 0 });
@@ -86,9 +88,9 @@ export async function datosReales() {
   }
   for (const r of crm?.clics ?? []) { const w = dia(r.dia); if (r.tipo === "whatsapp") w.whatsapp += Number(r.n); else if (r.tipo === "llamada") w.llamadas += Number(r.n); }
   return {
-    hoy, web, ga: [], gsc: [],
+    hoy, web, ga: analitica?.ga ?? [], gaTotal: analitica?.gaTotal ?? [], gsc: [],
     anuncios: { actualizado: "", diario: [], mensual: [] },
-    redes: null, google: false,
+    redes: null, google: analitica !== null, fallos: gaConfigured() && !analitica ? ["analytics"] : [],
     nombre: "AMS Cerramientos",
     // Primer día con el contador en marcha: el primer día con alguna visita apuntada (o hoy, si aún no hay ninguna).
     inicioVisitas: Object.keys(web).filter((d) => web[d].vistas > 0).sort()[0] ?? hoy,
@@ -109,7 +111,7 @@ export async function detalleReal(desde: string, hasta: string, soloCrm = false)
 
   await asegurarTablas();
   const q = sql();
-  const [pags, ori, pers, tf, pv] = await Promise.all([
+  const [pags, ori, pers, tf, pv, clics, abVistas, abTiempos, abPasos, ga, clarity] = await Promise.all([
     q`SELECT pagina, count(*)::int AS n, count(*) FILTER (WHERE disp = 'movil')::int AS movil FROM vistas
       WHERE (creado AT TIME ZONE 'Europe/Madrid')::date BETWEEN ${desde}::date AND ${hasta}::date
       GROUP BY pagina ORDER BY n DESC LIMIT 30`,
@@ -120,6 +122,12 @@ export async function detalleReal(desde: string, hasta: string, soloCrm = false)
       WHERE (creado AT TIME ZONE 'Europe/Madrid')::date BETWEEN ${desde}::date AND ${hasta}::date GROUP BY fuente`,
     q`SELECT fuente, count(*) FILTER (WHERE tipo = 'contacto_wa')::int AS cw, count(*) FILTER (WHERE tipo = 'contacto_tel')::int AS ct FROM pasos_visita WHERE tipo IN ('contacto_wa', 'contacto_tel')
       AND (creado AT TIME ZONE 'Europe/Madrid')::date BETWEEN ${desde}::date AND ${hasta}::date GROUP BY fuente`,
+    q`SELECT pagina, tipo, count(*)::int AS n FROM pasos_visita WHERE tipo IN ('contacto_wa','contacto_tel') AND (creado AT TIME ZONE 'Europe/Madrid')::date BETWEEN ${desde}::date AND ${hasta}::date GROUP BY pagina,tipo ORDER BY n DESC`,
+    q`SELECT pagina, count(*)::int AS n, count(*) FILTER(WHERE entrada)::int AS entradas, count(*) FILTER(WHERE disp='movil')::int AS movil FROM vistas WHERE pagina IN ('/ventanas-ayuda-madrid','/ventanas-ayuda-madrid-b') AND (creado AT TIME ZONE 'Europe/Madrid')::date BETWEEN ${desde}::date AND ${hasta}::date GROUP BY pagina`,
+    q`SELECT pagina, sum(segundos)::int AS s, count(*) FILTER(WHERE rebote)::int AS r FROM tiempos WHERE pagina IN ('/ventanas-ayuda-madrid','/ventanas-ayuda-madrid-b') AND (creado AT TIME ZONE 'Europe/Madrid')::date BETWEEN ${desde}::date AND ${hasta}::date GROUP BY pagina`,
+    q`SELECT pagina,tipo,count(*)::int AS n FROM pasos_visita WHERE pagina IN ('/ventanas-ayuda-madrid','/ventanas-ayuda-madrid-b') AND (creado AT TIME ZONE 'Europe/Madrid')::date BETWEEN ${desde}::date AND ${hasta}::date GROUP BY pagina,tipo`,
+    gaConfigured() ? gaDetalle(desde,hasta).catch(()=>null) : Promise.resolve(null),
+    clarityConfigured() ? clarityDetalle(desde,hasta).catch(()=>null) : Promise.resolve(null),
   ]);
   // WhatsApp y llamadas: se cuentan desde el 31-oct-2026; antes, sin dato ("-")
   const conToques = desde >= INICIO_TOQUES;
@@ -134,14 +142,31 @@ export async function detalleReal(desde: string, hasta: string, soloCrm = false)
     x.n += Number(r.n); x.visitas += Number(r.e); x.personas += Number(r.u);
     if (r.disp === "movil") x.movil += Number(r.n);
   }
+  const renoveAB = ["/ventanas-ayuda-madrid","/ventanas-ayuda-madrid-b"].map((pagina,i)=>{
+    const v=abVistas.find(r=>r.pagina===pagina), t=abTiempos.find(r=>r.pagina===pagina);
+    const paso=(tipo:string)=>Number(abPasos.find(r=>r.pagina===pagina&&r.tipo===tipo)?.n??0);
+    const vistas=Number(v?.n??0),entradas=Number(v?.entradas??0), segundos=Number(t?.s??0);
+    const g=ga?.rebote.paginas.find(x=>x.clave===pagina);
+    const cl=clarity?.paginas.find(x=>x.clave===pagina);
+    return {variante:i?"B":"A",pagina,vistas,entradas,movil:Number(v?.movil??0),
+      tiempo_medio:vistas&&t?segundos/vistas:null,rebote:entradas&&t?100*Number(t.r??0)/entradas:null,
+      calculadora:paso("vh_calc"),scroll25:paso("vh_scroll25"),scroll50:paso("vh_scroll50"),scroll90:paso("vh_scroll90"),
+      whatsapp:paso("contacto_wa"),llamadas:paso("contacto_tel"),
+      ga_sesiones:ga?(g?.sesiones??0):null,ga_rebote:g?.sesiones?100*(1-g.interes/g.sesiones):null,solicitudes:ga?.contactos?.[pagina]??null,
+      clarity_sesiones:clarity?.dias?(cl?.sesiones??0):null,clarity_scroll:cl?.scroll??null,clarity_activo:cl?.activo??null,clarity_clics_fallidos:cl?.muertos_pct??null};
+  });
   return {
+    renoveAB, estadoMedicion:{ga:!gaConfigured()?"sin credencial":ga?"conectado":"error de lectura",clarity:!clarityConfigured()?"sin credencial":clarity?.dias?"datos guardados":clarity?"sin datos guardados":"error de lectura"},
     paginas: pags.map((r) => ({ pagina: String(r.pagina), n: Number(r.n), movil: Number(r.movil) })),
-    clicsPagina: [],
+    clicsPagina: clics.filter(r=>r.pagina).map(r=>({pagina:String(r.pagina),canal:r.tipo==="contacto_wa"?"whatsapp":"llamada",n:Number(r.n)})),
     lupa: [],
     gsc: null,
-    entradas: [],
+    entradas: ga?.entradas ?? [],
+    rebote: ga?.rebote ?? null,
+    clarity,
     personas: Number(pers[0]?.u ?? 0),
     origenes: Object.entries(o).map(([origen, x]) => ({ origen, ...x, segundos: seg[origen] ?? 0, rebotes: reb[origen] ?? 0, ...(conToques ? { contactos: toqWa[origen] ?? 0, llamadas: toqTel[origen] ?? 0 } : {}) })).sort((a, b) => b.n - a.n),
     crm,
   };
 }
+

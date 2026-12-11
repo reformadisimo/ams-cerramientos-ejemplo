@@ -1,7 +1,7 @@
 "use client";
 import type { Modulo, Reloj, Tarea, Resumen } from "@/lib/mesaTipos";
 import { LUZ, TEMAS_RESUMEN, primeraFrase, frasesDe, fechaEnPalabras, type Luz } from "@/lib/mesaTextos";
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Ludoteca } from "@/components/mesa/Suenos";
 import type { CifrasBase } from "@/components/mesa/Suenos";
 import { Plegable, Apartados, GuiaDeUso, LogoMarca, iconoDeTitulo, Que, QueTexto, EXPLICA, GLOSARIO, terminosEn, C as PALETA_ALEGRIA, Loseta, Icono, ICONO_AREA, ICONO_CIFRA, ICONO_BARRA, FranjaConectado, Despedida, MarcaTitulo, ICONO_MEDIDA, tinte, LogoCanal, LogoFila, useSaludo, elige, CHISPA_TODO_BIEN, CHISPA_HECHO, CHISPA_SIN_TAREAS, CHISPA_TODO_REVISADO } from "@/components/mesa/Alegria";
@@ -43,7 +43,10 @@ type Redes = {
 };
 type FilaClarity = { clave: string; sesiones: number; rabia_pct: number | null; muertos_pct: number | null; vuelven_pct: number | null; vaiven_pct: number | null; scroll: number | null; activo: number | null };
 type FilaRebote = { clave: string; sesiones: number; interes: number; eventos: number; segundos: number };
+type RenoveAB = { variante:string; pagina:string; vistas:number; entradas:number; movil:number; tiempo_medio:number|null; rebote:number|null; calculadora:number; scroll25:number; scroll50:number; scroll90:number; whatsapp:number; llamadas:number; ga_sesiones:number|null; ga_rebote:number|null; solicitudes:number|null; clarity_sesiones:number|null; clarity_scroll:number|null; clarity_activo:number|null; clarity_clics_fallidos:number|null };
 type Detalle = {
+  renoveAB?: RenoveAB[];
+  estadoMedicion?: { ga:string; clarity:string };
   paginas: { pagina: string; n: number; movil: number }[];
   clicsPagina: { pagina: string; canal: string; n: number }[];
   lupa: { pagina: string; visitas: number; movil: number; pc: number; scroll_mediano: number; llegan_al_final_pct: number; segundos_activos_mediana: number; se_van_en_menos_de_10s_pct: number; toques_sin_respuesta: [string, number][] }[];
@@ -1009,6 +1012,7 @@ export default function Mesa({ datos, temas, resumenHoy, tareas, relojes, base }
           <>
             <BloqueRebote T={T} C={C} rebote={detalle?.rebote ?? null} cargando={cargando} conectado={datos.google} />
             <BloqueClarity c={detalle?.clarity ?? null} cargando={cargando} />
+            <ComparativaRenove filas={detalle?.renoveAB ?? []} estado={detalle?.estadoMedicion} cargando={cargando} />
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
               {[
                 ["Visitas (Analytics)", T.ga.sesiones, C?.ga.sesiones],
@@ -2301,3 +2305,33 @@ function Resumenes({ clave }: { clave: string }) {
   );
 }
 
+
+function ComparativaRenove({filas,estado,cargando}:{filas:RenoveAB[];estado?:{ga:string;clarity:string};cargando:boolean}) {
+  const fmt=(n:number|null|undefined,sufijo="")=> n==null?"—":new Intl.NumberFormat("es-ES",{maximumFractionDigits:1}).format(n)+sufijo;
+  const items:{label:string;key:keyof RenoveAB;suffix?:string;group:string}[]=[
+    {label:"Páginas vistas",key:"vistas",group:"Contador propio"},
+    {label:"Visitas que entraron por esta URL",key:"entradas",group:"Contador propio"},
+    {label:"Vistas desde móvil",key:"movil",group:"Contador propio"},
+    {label:"Tiempo visible medio por página vista",key:"tiempo_medio",suffix:" s",group:"Contador propio"},
+    {label:"Rebote de entradas (<10 s)",key:"rebote",suffix:" %",group:"Contador propio"},
+    {label:"Inician calculadora",key:"calculadora",group:"Contador propio"},
+    {label:"Alcanzan el 25 %",key:"scroll25",group:"Contador propio"},
+    {label:"Alcanzan el 50 %",key:"scroll50",group:"Contador propio"},
+    {label:"Alcanzan el 90 %",key:"scroll90",group:"Contador propio"},
+    {label:"Pulsaciones de WhatsApp",key:"whatsapp",group:"Contador propio"},
+    {label:"Pulsaciones de llamar",key:"llamadas",group:"Contador propio"},
+    {label:"Sesiones",key:"ga_sesiones",group:"GA4 (con permiso)"},
+    {label:"Rebote GA4",key:"ga_rebote",suffix:" %",group:"GA4 (con permiso)"},
+    {label:"Solicitudes recibidas (evento confirmado)",key:"solicitudes",group:"GA4 (con permiso)"},
+    {label:"Sesiones registradas por URL",key:"clarity_sesiones",group:"Clarity (con permiso)"},
+    {label:"Profundidad media",key:"clarity_scroll",suffix:" %",group:"Clarity (con permiso)"},
+    {label:"Tiempo activo medio de las capturas",key:"clarity_activo",suffix:" s",group:"Clarity (con permiso)"},
+    {label:"Clics sin respuesta",key:"clarity_clics_fallidos",suffix:" %",group:"Clarity (con permiso)"},
+  ];
+  return <Caja titulo="Plan Renove · Comparativa A/B" fuente={cargando?"Cargando…":"Periodo seleccionado · datos reales"}>
+    <div className="flex flex-wrap gap-2 text-sm"><span className="rounded-full bg-gray-100 px-3 py-1">GA4: {estado?.ga??"sin verificar"}</span><span className="rounded-full bg-gray-100 px-3 py-1">Clarity: {estado?.clarity??"sin verificar"}</span></div>
+    <p className="mt-3 text-[13px] text-ink/70">La comparación se muestra aunque el experimento no esté activo. No son resultados de un reparto aleatorio hasta iniciarlo. — indica dato no disponible. WhatsApp y llamadas son intención de contacto, no un lead confirmado.</p>
+    {filas.length===2?<div className="mt-3 overflow-x-auto"><table className="w-full min-w-[450px] text-sm"><thead><tr className="border-b border-line"><th className="p-2 text-left">Indicador</th>{filas.map(f=><th key={f.variante} className="p-2 text-right"><a href={f.pagina} target="_blank" rel="noopener" className="underline">Versión {f.variante}</a></th>)}</tr></thead><tbody>{items.map((m,i)=><Fragment key={m.key}>{(i===0||items[i-1].group!==m.group)&&<tr><th colSpan={3} className="bg-slate-100 p-2 text-left text-xs">{m.group}</th></tr>}<tr className="border-b border-line"><td className="p-2">{m.label}</td>{filas.map(f=><td key={f.variante} className="p-2 text-right tabular-nums">{fmt(f[m.key] as number|null,m.suffix)}</td>)}</tr></Fragment>)}</tbody></table></div>:<p className="mt-3 text-sm text-ink/50">{cargando?"Cargando…":"Sin datos disponibles para este periodo."}</p>}
+    <p className="mt-3 text-[12px] text-ink/50">El contador recoge interacciones de la web; GA4 y Clarity solo con consentimiento. Las capturas de Clarity son ventanas móviles de 24 h almacenadas diariamente; sus medias son descriptivas y sus sesiones por URL no representan usuarios únicos del periodo.</p>
+  </Caja>;
+}

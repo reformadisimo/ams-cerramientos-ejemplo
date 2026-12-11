@@ -28,6 +28,7 @@ module.exports = async (req, res) => {
   const sec = process.env.CRM_ADMIN_SECRET;
   if (!sec || !require('../../lib/remitente').CLAVE) return res.status(503).json({ ok: false, motivo: 'faltan claves' });
   const out = {};
+  const capturaClarity = import('../../lib/mesaAnalitica').then(m=>m.importarClarity()).catch(()=>false);
   try {
     // Avisos de pendientes: se pueden apagar con el enlace «No recibir este aviso» del pie (25-nov-2026, ams·v220).
     // Cada persona sale como mucho dos mañanas seguidas (a las 20 h y al día siguiente); después no se repite.
@@ -85,6 +86,7 @@ module.exports = async (req, res) => {
           (fm.length ? '<p style="font-weight:700;margin-bottom:0">Por qué no salen</p>' + t(['Motivo', 'Cuántos'], fm) : '') +
           '<p style="color:#5B6B79;font-size:13px">Valor: lo que facturan los trabajos contratados frente a la media de Javi (100 = trabajo medio). Las cifras en euros no salen de su móvil.</p>'));
     }
+    out.clarity = await capturaClarity;
     return res.json({ ok: true, out });
   } catch (e) {
     return res.status(502).json({ ok: false });
