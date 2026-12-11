@@ -55,7 +55,7 @@ function ayudaRender(r){
  if(a.fuera)nota+=a.fuera+' elemento'+(a.fuera===1?'':'s')+' (aluminio, correderas, fijos, techos u otros) no entra'+(a.fuera===1?'':'n')+' en la cuenta; lo vemos en la medición. ';
  if(!a.ok){v.textContent='—';f.textContent=eur(r.total);n.textContent='La ayuda pide al menos 2 m² de cristal en ventanas y balconeras de PVC. Ahora llevas '+(Math.round(a.m2*10)/10).toString().replace('.',',')+' m². '+nota;return;}
  v.textContent='−'+eur(a.ayuda);f.textContent=eur(Math.max(0,r.total-a.ayuda));
- n.textContent='Estimada: '+(Math.round(a.m2*10)/10).toString().replace('.',',')+' m² de cristal × 120 €'+(a.mot?' + '+a.mot+' motor'+(a.mot===1?'':'es')+' × 40 €':'')+(a.tope?', con el tope de 3.000 €':'')+'. La ayuda la concede la Comunidad de Madrid después y depende de los fondos. '+nota;
+ n.textContent=(r.total>0?'Ahorras ≈ '+Math.round(Math.min(a.ayuda,r.total)/r.total*100)+' % sobre el total. ':'')+'Estimada: '+(Math.round(a.m2*10)/10).toString().replace('.',',')+' m² de cristal × 120 €'+(a.mot?' + '+a.mot+' motor'+(a.mot===1?'':'es')+' × 40 €':'')+(a.tope?', con el tope de 3.000 €':'')+'. La ayuda la concede la Comunidad de Madrid después y depende de los fondos. '+nota;
 }
 
 function defItem(tipo){
