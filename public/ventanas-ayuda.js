@@ -81,29 +81,12 @@
     rayos();
   });
 
-  /* Ahorro en %: precio orientativo del configurador (PVC blanco, doble cristal, con IVA) frente a la ayuda. */
-  var ahT = 0, ahN = 0;
+  var cotizar = window.amsPrecioRenove ? window.amsPrecioRenove(document.getElementById('ahorro')) : function(){};
   function ahorro(ayuda) {
-    var el = document.getElementById('ahorro'); if (!el) return;
-    clearTimeout(ahT); var mi = ++ahN;
-    var items = [];
-    filas.forEach(function (f) {
-      var m = medidas(f); if (!(m.w > 0 && m.h > 0) || !(f.n > 0)) return;
-      var bal = f.tipo === 'bal';
-      items.push({ tipo: bal ? 'balconera' : 'ventana', n: f.n, hab: '', w: Math.round(m.w), h: Math.round(m.h), hojas: bal || m.w <= 100 ? 1 : (m.w <= 170 ? 2 : 3), mat: 'pvc', gama: 'confort', col: 'blanco', vid: 'doble', pers: f.motor ? 'motor' : 'no', mosq: 'no', fijo: 'no', umbral: false, elev: false, aper: [] });
-    });
-    if (!items.length) { el.hidden = true; return; }
-    ahT = setTimeout(function () {
-      fetch('/api/configurador', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ items: items }) })
-        .then(function (r) { return r.json(); })
-        .then(function (j) {
-          if (mi !== ahN) return;
-          if (!j || !(j.total > 0) || j.hay_presupuestar) { el.hidden = true; return; }
-          var pct = Math.round(Math.min(ayuda, j.total) / j.total * 100), paga = Math.max(0, Math.round(j.total - ayuda));
-          el.innerHTML = '<strong>Ahorras ≈ ' + pct + ' %</strong> sobre el precio de tus ventanas: costarían unos ' + euros.format(Math.round(j.total)) + ' y pagarías unos ' + euros.format(paga) + '. <small>Precio orientativo con IVA, PVC blanco con doble cristal, instalado. La ayuda cubre 120 € por m² de cristal, así que siempre pones la mayor parte.</small>';
-          el.hidden = false;
-        }).catch(function () { if (mi === ahN) el.hidden = true; });
-    }, 350);
+    cotizar(filas.map(function(f) {
+      var m = medidas(f);
+      return {width:m.w,height:m.h,count:f.n,door:f.tipo==='bal',motor:f.motor};
+    }), ayuda);
   }
   function calcular() {
     var m2 = 0, motores = 0, uds = 0;
@@ -117,7 +100,8 @@
     var out = document.getElementById('importe'), frm = document.getElementById('formula'), av = document.getElementById('aviso');
     av.hidden = true; av.textContent = '';
     if (m2 < MIN_M2) {
-      var ah0 = document.getElementById('ahorro'); if (ah0) ah0.hidden = true; ahN++;
+      cotizar([],0);
+      document.getElementById('pedir-resultado').href = WA + encodeURIComponent('Hola, AMS. Quiero pedir presupuesto y una medición gratuita para comprobar si puedo optar al Plan Renove.');
       out.textContent = '—';
       frm.textContent = dec.format(m2) + ' m² de cristal en ' + uds + ' ventana' + (uds === 1 ? '' : 's');
       av.textContent = 'La ayuda pide un mínimo de ' + MIN_M2 + ' m² de cristal en total. Añade alguna ventana más.'; av.hidden = false;
@@ -127,12 +111,20 @@
     frm.textContent = uds + ' ventana' + (uds === 1 ? '' : 's') + ' · ' + dec.format(m2) + ' m² de cristal × ' + EUR_M2 + ' €/m²' + (motores ? ' + ' + motores + ' motor' + (motores === 1 ? '' : 'es') + ' × ' + EUR_MOTOR + ' €' : '');
     if (bruto > TOPE) { av.textContent = 'Con esas ventanas llegarías al tope de ' + euros.format(TOPE) + ' por actuación.'; av.hidden = false; }
     ahorro(ayuda);
-    var txt = 'Hola, AMS Cerramientos. He calculado en vuestra web la ayuda del Plan Renove: ' + uds + ' ventana' + (uds === 1 ? '' : 's') + ', unos ' + dec.format(m2) + ' m² de cristal, ayuda orientativa de ' + euros.format(ayuda) + '. Quiero pedir la medición gratis.';
+    var txt = 'Hola, AMS Cerramientos. He calculado en vuestra web la ayuda del Plan Renove: ' + uds + ' ventana' + (uds === 1 ? '' : 's') + ', unos ' + dec.format(m2) + ' m² de cristal, ayuda orientativa de ' + euros.format(ayuda) + '. Quiero pedir presupuesto y una medición gratuita.';
     document.getElementById('pedir-resultado').setAttribute('href', WA + encodeURIComponent(txt));
     document.getElementById('pedir-resultado').setAttribute('target', '_blank');
     document.getElementById('pedir-resultado').setAttribute('rel', 'noopener');
   }
 
+  document.querySelectorAll('[data-example]').forEach(function(button){
+    button.addEventListener('click',function(){
+      filas=[{tipo:'dos',n:Number(button.dataset.example),ancho:120,alto:120,motor:button.dataset.motor==='1'}];
+      pintar(); calcular();
+      var out=document.getElementById('importe');
+      out.tabIndex=-1; out.focus({preventScroll:true}); out.scrollIntoView({block:'center'});
+    });
+  });
   cont.addEventListener('click', function (e) {
     var v = e.target.closest('button[data-v]');
     if (v) { auto = false; vista(v.getAttribute('data-v') === 'dentro'); return; }

@@ -13,6 +13,23 @@
 @media(max-width:850px){.hero-grid{gap:24px}.calc-layout{grid-template-columns:1fr}.result{position:static}.contact-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.wrap{padding-inline:17px}.header{min-height:58px}.logo img{width:122px}.phone{font-size:13px}.urgent{font-size:12px;padding:8px 12px}.hero{padding:21px 0 24px}.hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:16px}.hero h1{font-size:clamp(2.08rem,9vw,2.8rem);line-height:1.08}.hero p{font-size:16px;margin:12px 0 17px}.hero .btn{width:100%;font-size:16px;min-height:54px;padding:13px 8px}.hero .micro{text-align:center}.hero-photo{min-height:155px;border-radius:15px}.photo-copy{font-size:17px;left:14px;bottom:13px}.proof-grid{font-size:11px;gap:4px}.proof-grid span{font-size:17px}.proof-strip{padding:12px 0}.section{padding:33px 0}.section .intro{margin-bottom:17px}.pain-card{padding:13px 9px}.pain-card h3{font-size:14px;letter-spacing:-.015em}.pain-card p{display:none}.pain-card .symbol{font-size:23px;margin-bottom:5px}.pain-grid{gap:6px}.panel{padding:15px;border-radius:16px}.calc-layout{gap:12px}.window-row{padding:12px}.window-options{grid-template-columns:1fr}.qty-control{max-width:154px;grid-template-columns:44px 1fr 44px}.history-grid{gap:5px}.stat{padding:12px 5px}.stat strong{font-size:1.55rem}.stat span{font-size:12px;line-height:1.25}.timeline{grid-template-columns:1fr;gap:12px}.gallery{gap:7px}.gallery img{aspect-ratio:1/1}.contact-grid{grid-template-columns:1fr;gap:18px}.contact-box{padding:16px}.foot{padding-bottom:125px}.mobile-cta{display:flex;position:fixed;z-index:30;bottom:0;left:0;right:0;gap:8px;align-items:center;padding:9px 12px max(9px,env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -5px 20px #10293b12}.mobile-cta .btn{flex:1;min-height:49px;padding:9px 8px;font-size:14px}.mobile-cta .dial{flex:0 0 47px;border:1px solid #b7cad1;padding:0;border-radius:12px;text-align:center;font-size:12px;font-weight:700;color:inherit;display:flex;align-items:center;justify-content:center;width:56px;flex-basis:56px;min-height:49px;text-decoration:none}.desktop-only{display:none}.hero .eyebrow{font-size:10px;margin-bottom:8px} }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+#precio{font-size:15px;line-height:1.45;margin:0 0 15px}
+#precio span:last-of-type{border-top:1px solid #d5e0dc;padding-top:7px;margin:6px 0;color:#145639;font-weight:750}
+#precio small{display:block;color:#506170}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 16px}
+.choices button{border:1px solid #bacbd3;border-radius:10px;background:white;color:#193c50;padding:8px 2px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1.3}
+.choices button[aria-pressed=true]{background:#e8f3f6;box-shadow:inset 0 0 0 2px #1c5269;border-color:#1c5269}
+.choices svg{display:block;margin:0 auto 5px;width:52px;height:39px}
+.choices small{display:block;font-size:12px;font-weight:500}
+.choices button:last-child{grid-column:1/-1}
+.choices button:last-child svg{display:none}
+.window-options{display:block}.window-options .field{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.qty-control{width:140px}
+@media(max-width:375px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.proof-works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;align-items:center;margin:24px 0}
+.proof-works img{width:100%;height:auto;border-radius:14px;display:block}
+.proof-works blockquote{margin:0 0 16px;padding:20px;background:#f1f5f6;border-radius:14px;font-size:17px}
+.proof-works cite{display:block;margin-top:12px;font-size:14px;font-style:normal;font-weight:750}
 </style>
 </head>
 <body>
@@ -23,8 +40,8 @@
 <section class="hero">
  <div class="wrap hero-grid">
   <div><span class="eyebrow">Plan Renove Ventanas 2026 · Comunidad de Madrid</span>
-   <h1>Este invierno, que el frío se quede fuera. <strong>Hasta 3.000 € de ayuda.</strong></h1>
-   <p>Renueva tus ventanas y vuelve a disfrutar de un hogar más cálido, silencioso y confortable. Descubre cuánto podrías recibir.</p>
+   <h1><strong>Hasta 3.000 € de ayuda</strong> para cambiar tus ventanas.</h1>
+   <p>Este invierno, que el frío se quede fuera. Calcula cuánto podrías recibir por renovar tus ventanas en Madrid.</p>
    <a class="btn primary" href="#ayuda" data-event="calculator_cta" data-location="hero">Calcular cuánto puedo ahorrar <span aria-hidden="true">→</span></a>
    <span class="micro">Gratis · En menos de un minuto · Sin datos personales</span>
   </div>
@@ -51,14 +68,15 @@
   <aside class="panel result" id="resultado" aria-labelledby="resultado-title">
    <p class="result-head" id="resultado-title">Tu ayuda orientativa</p>
    <div class="amount-card" aria-live="polite" aria-atomic="true"><output id="amount">—</output><p id="amount-copy">Añade tus ventanas para calcularla.</p></div>
-   <a class="btn whatsapp wa-link" href="https://wa.me/34639788220" target="_blank" rel="noopener" data-event="whatsapp_click" data-location="calculator">Recibe tu presupuesto por WhatsApp, sin compromiso</a>
-   <p class="cta-sub" style="margin:0 0 12px;font-size:13px;color:#52606d;text-align:center">Se abre WhatsApp con tu cálculo ya escrito: solo tienes que enviarlo.</p>
+   <p class="micro" id="price-note" hidden>Para calcular el precio necesitamos el ancho y el alto. Con los m² de vidrio solo podemos estimar la ayuda.</p><div id="precio" aria-live="polite" hidden></div>
+   <a class="btn whatsapp wa-link" href="https://wa.me/34639788220" target="_blank" rel="noopener" data-event="whatsapp_click" data-location="calculator">Quiero mi presupuesto y medición gratis</a>
+   <p class="cta-sub" style="margin:0 0 12px;font-size:13px;color:#52606d;text-align:center">Por WhatsApp, sin compromiso. Revisa el mensaje antes de enviarlo.</p>
    <div class="summary"><div class="line"><span>Ventanas seleccionadas</span><b id="count">0</b></div><div class="line"><span>Vidrio estimado</span><b id="area">0 m²</b></div><div class="line"><span>Motores de persiana</span><b id="motors">0</b></div></div>
    <div class="warning" id="eligibility" role="status">Para acceder al Plan Renove debes cumplir los requisitos, incluido un mínimo de 2 m² de vidrio sustituido.</div>
    <a class="btn primary" href="#medicion" id="result-cta" data-event="measurement_cta" data-location="calculator">Quiero mi medición gratuita →</a>
    <p style="margin:8px 0"><a href="/configurador?ayuda=1" data-event="price_cta" data-location="calculator" style="font-size:14px;font-weight:700;color:#214f67">Consultar precio orientativo de mis ventanas →</a></p><p class="micro">No es un presupuesto ni una concesión garantizada. La ayuda se abona al beneficiario tras su aprobación. Sujeta a requisitos, coste subvencionable y disponibilidad de fondos.</p>
   </aside>
- </div><details class="panel" style="margin-top:15px;box-shadow:none"><summary style="cursor:pointer;font-weight:750">Ejemplo realista: 3 ventanas de 120 × 120 cm</summary><div class="summary" style="margin-top:15px"><div class="line"><span>Precio orientativo con instalación</span><b>1.851 €</b></div><div class="line"><span>Ayuda estimada</span><b style="color:#196342">−373 €</b></div><div class="line" style="border-top:1px solid #dce3e4;padding-top:10px"><span>Coste estimado tras recibir la ayuda</span><b>1.478 €</b></div></div><p class="micro">Ejemplo orientativo de AMS: PVC blanco, doble cristal, instalación e IVA. No es una oferta comercial ni descuento inmediato; requiere medición y aprobación de la ayuda.</p></details></div>
+ </div></div>
 </section>
 <section class="section"><div class="wrap"><h2>¿Reconoces alguno de estos problemas?</h2><p class="intro">Cambiar las ventanas no es solo una mejora estética. Es recuperar el confort de tu vivienda.</p>
  <div class="pain-grid"><article class="pain-card"><span class="symbol" aria-hidden="true">1</span><h3>Entra frío</h3><p>Corrientes de aire y sensación de frío incluso con la calefacción encendida.</p></article><article class="pain-card"><span class="symbol" aria-hidden="true">2</span><h3>Escuchas la calle</h3><p>Una vivienda más tranquila y confortable con un buen aislamiento acústico.</p></article><article class="pain-card"><span class="symbol" aria-hidden="true">3</span><h3>Pagas calefacción</h3><p>Las ventanas eficientes pueden reducir las pérdidas de calor del hogar.</p></article></div>
@@ -69,7 +87,11 @@
  <a class="btn primary" href="#medicion" data-event="measurement_cta" data-location="urgency">Preparar mi medición gratuita →</a>
  <p class="micro" style="margin-top:12px">Plazo oficial: 13/01/2027–31/08/2027, salvo agotamiento de fondos o modificaciones. <a href="https://www.fenercom.com/actuacion/plan-renove-de-ventanas-2026/" target="_blank" rel="noopener">Consultar convocatoria oficial</a>.</p>
 </div></section>
-<section class="section"><div class="wrap"><h2>Así quedan las ventanas de AMS</h2><p class="intro">Fabricación a medida, instalación profesional y soluciones pensadas para tu vivienda.</p><div class="gallery"><img src="/img/obras/ventana-03.webp" alt="Instalación de ventana AMS, ejemplo 1" loading="lazy" width="400" height="300"><img src="/img/obras/ventana-05.webp" alt="Instalación de ventana AMS, ejemplo 2" loading="lazy" width="400" height="300"><img src="/img/obras/ventana-07.webp" alt="Instalación de ventana AMS, ejemplo 3" loading="lazy" width="400" height="300"></div><a class="btn outline" href="/trabajos" data-event="works_click" data-location="gallery">Ver más trabajos reales →</a></div></section>
+<section class="section"><div class="wrap"><h2>Así quedan las ventanas de AMS</h2><p class="intro">Fabricación a medida, instalación profesional y soluciones pensadas para tu vivienda.</p><div class="proof-works">
+<img src="/img/antes-despues-ventana.webp" alt="Antes y después de renovar una ventana" width="448" height="481" loading="lazy">
+<div><blockquote>“Encantados con su trabajo. El mejor presupuesto con diferencia, muy profesionales, cumplieron con los tiempos y en la instalación se fijaron en cada detalle para que quedara como queríamos. Gracias!!”<cite>Laura D. · Google · 5/5</cite></blockquote>
+<blockquote>“Excelente trabajo, materiales y acabados, muy profesionales, sin duda los mejores de toda la zona y con precios muy competitivos. Lo recomiendo al 100%”<cite>Rafael O. · Google · 5/5</cite></blockquote></div></div>
+<div class="gallery"><img src="/img/obras/ventana-03.webp" alt="Instalación de ventana AMS, ejemplo 1" loading="lazy" width="400" height="300"><img src="/img/obras/ventana-05.webp" alt="Instalación de ventana AMS, ejemplo 2" loading="lazy" width="400" height="300"><img src="/img/obras/ventana-07.webp" alt="Instalación de ventana AMS, ejemplo 3" loading="lazy" width="400" height="300"></div><a class="btn outline" href="/trabajos" data-event="works_click" data-location="gallery">Ver más trabajos reales →</a></div></section>
 <section class="section contact" id="medicion"><div class="wrap contact-grid"><div><span class="eyebrow">EL SIGUIENTE PASO, SIN COMPROMISO</span><h2>Quiero saber cuánto me costaría de verdad.</h2><p class="intro">Te ayudamos a comprobar si tu vivienda y tus ventanas pueden cumplir los requisitos del Plan Renove.</p><ul class="contact-list"><li>Medición gratuita y sin compromiso</li><li>Presupuesto personalizado por escrito</li><li>Fabricación e instalación propias</li><li>Información para preparar tu expediente</li></ul></div><div class="contact-box"><h3>Pide tu medición gratuita</h3><p>Elige cómo prefieres hablar con nosotros. Si has calculado la ayuda, WhatsApp incluirá tu estimación.</p><a class="btn primary wa-link" href="https://wa.me/34639788220" target="_blank" rel="noopener" data-event="whatsapp_click" data-location="contact">Pedir mi medición por WhatsApp →</a><a class="btn outline" href="tel:+34918833512" data-event="phone_click" data-location="contact">Llamar al 91 883 35 12</a><a class="btn outline" href="/contacto" data-event="contact_form_click" data-location="contact">Prefiero que me llaméis</a><p class="micro" style="margin:3px 0 0">Contactar no reserva ni garantiza una subvención.</p></div></div></section>
 <section class="section"><div class="wrap faq"><h2>Resolvemos tus dudas</h2><p class="intro">La información esencial del nuevo Plan Renove de Ventanas de Madrid.</p>
 <details><summary>¿Quién puede solicitar la ayuda?</summary><p>Entre los posibles beneficiarios están los propietarios de viviendas empadronados en la Comunidad de Madrid y las comunidades de propietarios, siempre que cumplan las condiciones oficiales.</p></details>
@@ -82,7 +104,8 @@
 </main>
 <footer class="foot"><div class="wrap"><p><strong>AMS Cerramientos</strong> · Villalbilla, Madrid · 91 883 35 12</p><p style="margin-top:8px"><a href="https://www.amscerramientos.es/">Página principal</a><a href="/contacto">Contacto</a><a href="/cookies">Cookies</a><a href="/cookies" data-ck-open>Configurar cookies</a><a href="https://www.fenercom.com/actuacion/plan-renove-de-ventanas-2026/" target="_blank" rel="noopener">Fuente oficial FENERCOM</a></p><p style="margin-top:8px">Simulador informativo. Calcula una estimación, no sustituye la medición profesional ni acredita el derecho a la ayuda.</p></div></footer>
 <nav class="mobile-cta" aria-label="Acciones rápidas"><a id="sticky-cta" class="btn primary" href="#ayuda" data-event="calculator_cta" data-location="sticky">Calcular mi ayuda →</a><a class="dial" href="tel:+34918833512" aria-label="Llamar a AMS Cerramientos" data-event="phone_click" data-location="sticky">Llamar</a></nav>
-<template id="row-template"><article class="window-row"><div class="row-heading"><h3 class="row-title">Ventana</h3><button type="button" class="remove" hidden>Eliminar</button></div><div class="window-options"><label class="field">Tipo aproximado<select class="type"><option value="small">Baño / cocina · 60 × 90 cm</option><option value="one">1 hoja · 80 × 120 cm</option><option value="two" selected>2 hojas · 120 × 120 cm</option><option value="large">2 hojas grande · 150 × 130 cm</option><option value="three">Ventanal · 200 × 130 cm</option><option value="door">Balconera · 90 × 220 cm</option><option value="exact">Conozco los m² de vidrio</option></select></label><label class="field">Cantidad<div class="qty-control"><button type="button" class="minus" aria-label="Quitar una ventana">−</button><input type="number" class="quantity" value="1" min="1" max="100" step="1" inputmode="numeric" aria-label="Cantidad de ventanas"><button type="button" class="plus" aria-label="Añadir una ventana">+</button></div></label></div><label class="field exact-field" hidden>m² de vidrio por ventana<input type="number" class="exact" min="0.01" max="100" step="0.01" value="1" inputmode="decimal"></label><label class="checkrow"><input type="checkbox" class="motor">Persiana motorizada en cada ventana (+40 € por motor elegible)</label></article></template>
+<template id="row-template"><article class="window-row"><div class="row-heading"><h3 class="row-title">Ventana</h3><button type="button" class="remove" hidden>Eliminar</button></div><div class="choices" role="group" aria-label="Tipo de ventana"></div><select hidden aria-label="Tipo aproximado" class="type"><option value="small">Baño / cocina · 60 × 90 cm</option><option value="one">1 hoja · 80 × 120 cm</option><option value="two" selected>2 hojas · 120 × 120 cm</option><option value="large">2 hojas grandes · 150 × 130 cm</option><option value="three">Ventanal · 200 × 130 cm</option><option value="door">Balconera · 90 × 220 cm</option><option value="exact">Conozco los m² de vidrio</option></select><div class="window-options"><label class="field">Cantidad<div class="qty-control"><button type="button" class="minus" aria-label="Quitar una ventana">−</button><input type="number" class="quantity" value="1" min="1" max="100" step="1" inputmode="numeric" aria-label="Cantidad de ventanas"><button type="button" class="plus" aria-label="Añadir una ventana">+</button></div></label></div><label class="field exact-field" hidden>m² de vidrio por ventana<input type="number" class="exact" min="0.01" max="100" step="0.01" value="1" inputmode="decimal"></label><label class="checkrow"><input type="checkbox" class="motor">Persiana motorizada en cada ventana (+40 € por motor elegible)</label></article></template>
+<script src="/precio-renove.js?v=277"></script>
 <script>
 (() => {
 'use strict';
@@ -104,6 +127,17 @@ function mark(){if(!started){started=true;track('calculator_start','calculator')
 function normalQty(el){return Math.min(100,Math.max(1,Math.floor(Number(el.value)||1)));}
 function glassFor(row){const type=row.querySelector('.type').value;const exact=Number(row.querySelector('.exact').value);return type==='exact'?Math.min(100,Math.max(0,Number.isFinite(exact)?exact:0)):types[type];}
 function updateLabels(){const list=[...rows.children];list.forEach((row,i)=>{row.querySelector('.row-title').textContent='Tipo de ventana '+(i+1);row.querySelector('.remove').hidden=list.length===1;});}
+  function icono(id) {
+    var d = { peq: [20, 14, 24, 20, 1], una: [22, 8, 20, 32, 1], dos: [12, 10, 40, 28, 2], gra: [8, 8, 48, 32, 2], tre: [4, 10, 56, 28, 3], bal: [18, 2, 28, 44, 1], med: [10, 10, 44, 28, 1] }[id];
+    var x = d[0], y = d[1], w = d[2], h = d[3], n = d[4], g = '';
+    for (var k = 1; k < n; k++) g += '<line x1="' + (x + w * k / n) + '" y1="' + y + '" x2="' + (x + w * k / n) + '" y2="' + (y + h) + '"/>';
+    var ex = id === 'med' ? '<path d="M10 6h44M10 4v4M54 4v4M6 10v28M4 10h4M4 38h4" />' : '';
+    return '<svg viewBox="0 0 64 48" width="64" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1.5"/>' + g + ex + '</svg>';
+  }
+
+  var auto = true;
+const sizes={small:[60,90,'peq'],one:[80,120,'una'],two:[120,120,'dos'],large:[150,130,'gra'],three:[200,130,'tre'],door:[90,220,'bal'],exact:[0,0,'med']};
+const quote=window.amsPrecioRenove ? window.amsPrecioRenove(document.getElementById('precio')) : () => {};
 function update(){
  let count=0,area=0,motors=0;
  [...rows.children].forEach(row=>{const qty=normalQty(row.querySelector('.quantity'));const selected=row.querySelector('.type').value;row.querySelector('.exact-field').hidden=selected!=='exact';count+=qty;area+=qty*glassFor(row);if(row.querySelector('.motor').checked)motors+=qty;});
@@ -117,7 +151,14 @@ function update(){
  document.getElementById('amount').textContent=valid?formatter.format(amount):'—';
  document.getElementById('amount-copy').textContent=valid?'Que podrías recibir tras la concesión.':'Todavía no podemos estimar una ayuda.';
  document.getElementById('eligibility').textContent=outside?'Esta convocatoria corresponde a la Comunidad de Madrid. Puedes pedir presupuesto igualmente.':!valid?'El mínimo es 2 m² de vidrio sustituido. Añade más ventanas o introduce las medidas reales.':special?'Cuantía especial estimada: confirmaremos que tu zona y actuación sean elegibles.':'Solicita una medición para preparar tu expediente. La ayuda se concede por orden de registro y hasta agotar fondos.';
- const msg='Hola, AMS Cerramientos. Quiero solicitar una medición gratuita del Plan Renove. '+(touched?'Mi simulación: '+count+' ventana(s), '+decimal.format(area)+' m² estimados de vidrio, '+motors+' motor(es)'+(valid?', ayuda orientativa de '+formatter.format(amount):'')+'.':'Me gustaría que me ayudéis a comprobar si cumplo los requisitos.');
+ const items=[...rows.children].map(row=>{
+   const type=row.querySelector('.type').value;
+   const [width,height]=sizes[type];
+   return {width,height,count:normalQty(row.querySelector('.quantity')),door:type==='door',motor:row.querySelector('.motor').checked};
+ });
+ quote(valid?items:[],amount);
+ document.getElementById('price-note').hidden=!valid||items.every(item=>item.width);
+ const msg='Hola, AMS Cerramientos. Quiero pedir presupuesto y una medición gratuita. '+(touched||valid?'Mi simulación: '+count+(count===1?' ventana, ':' ventanas, ')+decimal.format(area)+' m² estimados de vidrio, '+motors+(motors===1?' motor':' motores')+(valid?', ayuda orientativa de '+formatter.format(amount):'')+'.':'Me gustaría que me ayudéis a comprobar si cumplo los requisitos.');
  document.querySelectorAll('.wa-link').forEach(a=>a.href='https://wa.me/34639788220?text='+encodeURIComponent(msg));
  if(touched&&valid&&!completed){completed=true;track('calculator_valid_result','calculator');}
  const sticky=document.getElementById('sticky-cta');
@@ -126,6 +167,21 @@ function update(){
 function addRow(markInteraction=true){
  if(markInteraction)mark();
  const row=document.getElementById('row-template').content.firstElementChild.cloneNode(true),qty=row.querySelector('.quantity');
+ if(!markInteraction)qty.value=3;
+ const select=row.querySelector('.type'), choices=row.querySelector('.choices');
+ for(const option of select.options){
+   const button=document.createElement('button');
+   button.type='button';
+   const [title,measure]=option.text.split(' · ');
+   button.innerHTML=icono(sizes[option.value][2])+title+(measure?'<small>'+measure+'</small>':'');
+   button.setAttribute('aria-pressed',String(option.selected));
+   button.addEventListener('click',()=>{
+     select.value=option.value;
+     for(const other of choices.children)other.setAttribute('aria-pressed',String(other===button));
+     mark();update();
+   });
+   choices.append(button);
+ }
  row.querySelector('.minus').addEventListener('click',()=>{mark();qty.value=Math.max(1,normalQty(qty)-1);update();});
  row.querySelector('.plus').addEventListener('click',()=>{mark();qty.value=Math.min(100,normalQty(qty)+1);update();});
  row.querySelector('.remove').addEventListener('click',()=>{mark();row.remove();updateLabels();update();});
@@ -134,7 +190,7 @@ function addRow(markInteraction=true){
  rows.append(row);updateLabels();update();
 }
 zone.addEventListener('change',()=>{mark();update();});
- document.getElementById('add').addEventListener('click',()=>{if(rows.children.length<40){addRow(true);rows.lastElementChild.querySelector('.type').focus();}});
+ document.getElementById('add').addEventListener('click',()=>{if(rows.children.length<40){addRow(true);rows.lastElementChild.querySelector('[aria-pressed=true]').focus();}});
 // A los clics de contacto se les considera intención, no lead confirmado.
 document.addEventListener('click',e=>{const link=e.target.closest('[data-event]');if(link)track(link.dataset.event,link.dataset.location||'unknown');});
 function updateCountdown(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));const today=Date.UTC(+p.year,+p.month-1,+p.day),open=Date.UTC(2027,0,13),end=Date.UTC(2027,7,31);const d=document.getElementById('days'),l=document.getElementById('days-label');if(today<open){d.textContent=Math.ceil((open-today)/86400000);l.textContent='Días hasta la apertura de solicitudes';}else if(today<=end){document.getElementById('urgency-banner').textContent='Plazo de solicitudes iniciado · Sujeto a fondos disponibles';d.textContent='En plazo';l.textContent='Sujeto a fondos disponibles';}else{document.getElementById('urgency-banner').textContent='Consulta el estado del Plan Renove con AMS';d.textContent='31/08/27';l.textContent='Fin previsto del plazo: consulta actualizaciones';}}
@@ -163,4 +219,3 @@ addRow(false);updateCountdown();
 <script src="/origen.js?v=1407" defer></script>
 </body>
 </html>
-
