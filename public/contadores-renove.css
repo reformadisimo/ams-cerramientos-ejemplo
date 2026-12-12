@@ -83,10 +83,21 @@ body:has(.rc-viewer[open]){overflow:hidden}
 @media(min-width:641px) and (max-width:850px){
   .mobile-cta{display:flex;align-items:stretch;position:fixed;bottom:0;left:0;right:0;z-index:30;background:white;box-shadow:0 -4px 22px #10293b20;padding:8px 20px;gap:10px}
   .mobile-cta .btn{flex:1}
-  .mobile-cta .dial{display:grid;align-content:center;padding:0 15px}
   .foot{padding-bottom:86px}
 }
+.rc-header-whatsapp{display:none}
 @media(max-width:859px){
+  .header .phone,.mast .rc-header-measure{display:none}
+  .header .rc-header-whatsapp,.mast .rc-header-whatsapp,.mobile-cta .sticky-whatsapp,.renove #pbar .pb2{
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto;width:auto;
+    padding:0 10px;min-height:44px;background:#157347;color:white;border-radius:10px;
+    font:700 14px/1.2 system-ui,sans-serif;text-decoration:none;white-space:nowrap
+  }
+  .rc-header-whatsapp::before,.sticky-whatsapp::before{content:"";width:20px;height:20px;background:url('/img/whatsapp-blanco.svg') center/contain no-repeat}
+  .mobile-cta .sticky-whatsapp,.renove #pbar .pb2{min-height:49px}
+  .renove #pbar .pb2 svg{width:20px;height:20px}
+  .renove #pbar .pbt{display:inline}
+
   .rc .rc-buttons{grid-template-columns:44px minmax(0,1fr) 44px}
   @container(max-width:278px){.rc .rc-grid{grid-template-columns:1fr}}
   #pbar a.pb1,#sticky-cta{font-size:clamp(13px,3.8vw,16px);text-align:center;line-height:1.25;padding-inline:6px}
