@@ -117,6 +117,31 @@
     } catch (e2) {}
   }, true);
 
+  // Código de referencia al final del mensaje de WhatsApp: "(ref A-g)" = página (A, B o W de el resto de la web) y origen (g anuncio de Google, m Meta, w el resto).
+  // Así quien lo recibe sabe de dónde viene y que el mensaje sale tal como lo hemos escrito. No lleva datos personales.
+  function codigoRef() {
+    var r = /^\/ventanas-ayuda-madrid(\.html)?\/?$/.test(location.pathname) ? 'A' : /^\/ventanas-ayuda-madrid-b(\.html)?\/?$/.test(location.pathname) ? 'B' : 'W';
+    var fuente = (o.gclid || o.gbraid || o.wbraid || o.utm_medium === 'cpc') ? 'g' : o.fbclid ? 'm' : 'w';
+    return r + '-' + fuente;
+  }
+  function conRef(h) {
+    if (!h || h.indexOf('(ref ') !== -1 || (h.indexOf('wa.me') === -1 && h.indexOf('api.whatsapp.com') === -1)) return h;
+    var m = h.match(/([?&])text=([^&#]*)/), t = '';
+    try { t = m ? decodeURIComponent(m[2].replace(/\+/g, ' ')) : ''; } catch (e) { t = ''; }
+    var nuevo = encodeURIComponent((t || 'Hola, AMS Cerramientos.') + ' (ref ' + codigoRef() + ')');
+    if (m) return h.replace(m[0], m[1] + 'text=' + nuevo);
+    var hash = h.indexOf('#'), cola = hash === -1 ? '' : h.slice(hash), cuerpo = hash === -1 ? h : h.slice(0, hash);
+    return cuerpo + (cuerpo.indexOf('?') === -1 ? '?' : '&') + 'text=' + nuevo + cola;
+  }
+  window.amsWaRef = conRef;
+  function marcarWa(e) {
+    var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    var h = a.getAttribute('href') || '', n = conRef(h);
+    if (n !== h) a.setAttribute('href', n);
+  }
+  document.addEventListener('click', marcarWa, true);
+  document.addEventListener('auxclick', marcarWa, true);
+
   // Clics en WhatsApp y llamar (cuántos y de qué anuncio; sin datos personales)
   var ultimo = 0;
   document.addEventListener('click', function (e) {
