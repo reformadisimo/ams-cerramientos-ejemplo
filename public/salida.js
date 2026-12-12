@@ -54,7 +54,7 @@
       tag = 'Plan Renove Ventanas 2026'; ico = 'euro'; wa = waA; b2 = '<a class="s" href="' + waA + '">' + WS + 'Prefiero preguntar por WhatsApp</a>';
       tit = 'El año pasado la ayuda se agotó en <mark>100 días</mark>';
       txt = 'Este año puede agotarse antes. Calcula en un minuto cuánto te darían, hasta 3.000 €, y ten la medición lista.';
-      it = ['3.152 viviendas la recibieron el año pasado, con 898 € de media', 'Nos encargamos de los trámites como instalador adherido', 'Las obras valen desde el 9 de diciembre: empieza ya y pide el 13 de enero'];
+      it = ['3.152 viviendas la recibieron el año pasado, con 898 € de media', 'Nos encargamos de los trámites como instalador adherido', 'Encarga ya, se fabrica en un mes: el 13 de enero presentamos tu solicitud'];
       pie = '* Ayuda no garantizada: se concede por orden de solicitud, hasta agotar los 3,2 M€.';
       if (enLanding) {
         // Si ya calculó, el WhatsApp lleva su cálculo (ventanas, m2 y ayuda); si no, primero que calcule: así a Javi llegan contactos con datos.
