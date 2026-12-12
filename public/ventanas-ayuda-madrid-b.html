@@ -20,12 +20,21 @@
 .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0 16px}
 .choices button{border:1px solid #bacbd3;border-radius:10px;background:white;color:#193c50;padding:8px 2px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;line-height:1.3}
 .choices button[aria-pressed=true]{background:#e8f3f6;box-shadow:inset 0 0 0 2px #1c5269;border-color:#1c5269}
-.choices svg{display:block;margin:0 auto 5px;width:52px;height:39px}
+.choices button:not(:last-child){padding:6px 6px 9px;min-width:0}
+.window-photo{position:relative;display:block;overflow:hidden;aspect-ratio:4/3;background:#f5f7f8;border-radius:6px;margin-bottom:7px}
+.window-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .55s ease,transform .65s ease}
+.window-photo .profile{object-fit:contain;opacity:0;transform:scale(.92);background:white}
+#rows.show-profile .profile{opacity:1;transform:scale(1)}
+#rows.show-profile .exterior{opacity:0;transform:scale(1.07)}
+.view-switch{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0 0}
+.view-switch button{font:inherit;font-weight:700;font-size:13px;border:1px solid #bfd0dc;border-radius:20px;padding:8px 12px;color:#18394c;background:white;cursor:pointer}
+.view-switch button[aria-pressed=true]{color:white;background:#193c50;border-color:#193c50}
+@media(prefers-reduced-motion:reduce){.window-photo img{transition:none}}
 .choices small{display:block;font-size:12px;font-weight:500}
 .choices button:last-child{grid-column:1/-1}
-.choices button:last-child svg{display:none}
+
 .window-options{display:block}.window-options .field{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.qty-control{width:140px}
-@media(max-width:375px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .proof-works{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:24px;align-items:center;margin:24px 0}
 .proof-works img{width:100%;height:auto;border-radius:14px;display:block}
 .proof-works blockquote{margin:0 0 16px;padding:20px;background:#f1f5f6;border-radius:14px;font-size:17px}
@@ -104,7 +113,7 @@
 </main>
 <footer class="foot"><div class="wrap"><p><strong>AMS Cerramientos</strong> · Villalbilla, Madrid · 91 883 35 12</p><p style="margin-top:8px"><a href="https://www.amscerramientos.es/">Página principal</a><a href="/contacto">Contacto</a><a href="/cookies">Cookies</a><a href="/cookies" data-ck-open>Configurar cookies</a><a href="https://www.fenercom.com/actuacion/plan-renove-de-ventanas-2026/" target="_blank" rel="noopener">Fuente oficial FENERCOM</a></p><p style="margin-top:8px">Simulador informativo. Calcula una estimación, no sustituye la medición profesional ni acredita el derecho a la ayuda.</p></div></footer>
 <nav class="mobile-cta" aria-label="Acciones rápidas"><a id="sticky-cta" class="btn primary" href="#ayuda" data-event="calculator_cta" data-location="sticky">Calcular mi ayuda →</a><a class="dial" href="tel:+34918833512" aria-label="Llamar a AMS Cerramientos" data-event="phone_click" data-location="sticky">Llamar</a></nav>
-<template id="row-template"><article class="window-row"><div class="row-heading"><h3 class="row-title">Ventana</h3><button type="button" class="remove" hidden>Eliminar</button></div><div class="choices" role="group" aria-label="Tipo de ventana"></div><select hidden aria-label="Tipo aproximado" class="type"><option value="small">Baño / cocina · 60 × 90 cm</option><option value="one">1 hoja · 80 × 120 cm</option><option value="two" selected>2 hojas · 120 × 120 cm</option><option value="large">2 hojas grandes · 150 × 130 cm</option><option value="three">Ventanal · 200 × 130 cm</option><option value="door">Balconera · 90 × 220 cm</option><option value="exact">Conozco los m² de vidrio</option></select><div class="window-options"><label class="field">Cantidad<div class="qty-control"><button type="button" class="minus" aria-label="Quitar una ventana">−</button><input type="number" class="quantity" value="1" min="1" max="100" step="1" inputmode="numeric" aria-label="Cantidad de ventanas"><button type="button" class="plus" aria-label="Añadir una ventana">+</button></div></label></div><label class="field exact-field" hidden>m² de vidrio por ventana<input type="number" class="exact" min="0.01" max="100" step="0.01" value="1" inputmode="decimal"></label><label class="checkrow"><input type="checkbox" class="motor">Persiana motorizada en cada ventana (+40 € por motor elegible)</label></article></template>
+<template id="row-template"><article class="window-row"><div class="row-heading"><h3 class="row-title">Ventana</h3><button type="button" class="remove" hidden>Eliminar</button></div><div class="view-switch" role="group" aria-label="Vista de las ventanas"><button type="button" data-view="out">Por fuera</button><button type="button" data-view="in">Por dentro</button><button type="button" data-view="auto">Alternar</button></div><div class="choices" role="group" aria-label="Tipo de ventana"></div><select hidden aria-label="Tipo aproximado" class="type"><option value="small">Baño / cocina · 60 × 90 cm</option><option value="one">1 hoja · 80 × 120 cm</option><option value="two" selected>2 hojas · 120 × 120 cm</option><option value="large">2 hojas grandes · 150 × 130 cm</option><option value="three">Ventanal · 200 × 130 cm</option><option value="door">Balconera · 90 × 220 cm</option><option value="exact">Conozco los m² de vidrio</option></select><div class="window-options"><label class="field">Cantidad<div class="qty-control"><button type="button" class="minus" aria-label="Quitar una ventana">−</button><input type="number" class="quantity" value="1" min="1" max="100" step="1" inputmode="numeric" aria-label="Cantidad de ventanas"><button type="button" class="plus" aria-label="Añadir una ventana">+</button></div></label></div><label class="field exact-field" hidden>m² de vidrio por ventana<input type="number" class="exact" min="0.01" max="100" step="0.01" value="1" inputmode="decimal"></label><label class="checkrow"><input type="checkbox" class="motor">Persiana motorizada en cada ventana (+40 € por motor elegible)</label></article></template>
 <script src="/precio-renove.js?v=277"></script>
 <script>
 (() => {
@@ -127,15 +136,35 @@ function mark(){if(!started){started=true;track('calculator_start','calculator')
 function normalQty(el){return Math.min(100,Math.max(1,Math.floor(Number(el.value)||1)));}
 function glassFor(row){const type=row.querySelector('.type').value;const exact=Number(row.querySelector('.exact').value);return type==='exact'?Math.min(100,Math.max(0,Number.isFinite(exact)?exact:0)):types[type];}
 function updateLabels(){const list=[...rows.children];list.forEach((row,i)=>{row.querySelector('.row-title').textContent='Tipo de ventana '+(i+1);row.querySelector('.remove').hidden=list.length===1;});}
-  function icono(id) {
-    var d = { peq: [20, 14, 24, 20, 1], una: [22, 8, 20, 32, 1], dos: [12, 10, 40, 28, 2], gra: [8, 8, 48, 32, 2], tre: [4, 10, 56, 28, 3], bal: [18, 2, 28, 44, 1], med: [10, 10, 44, 28, 1] }[id];
-    var x = d[0], y = d[1], w = d[2], h = d[3], n = d[4], g = '';
-    for (var k = 1; k < n; k++) g += '<line x1="' + (x + w * k / n) + '" y1="' + y + '" x2="' + (x + w * k / n) + '" y2="' + (y + h) + '"/>';
-    var ex = id === 'med' ? '<path d="M10 6h44M10 4v4M54 4v4M6 10v28M4 10h4M4 38h4" />' : '';
-    return '<svg viewBox="0 0 64 48" width="64" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="1.5"/>' + g + ex + '</svg>';
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let viewMode=motion.matches?'out':'auto', inside=false, photoTimer;
+function setPhotoView(mode){
+  viewMode=mode;
+  clearInterval(photoTimer);
+  if(mode!=='auto')inside=mode==='in';
+  rows.classList.toggle('show-profile',inside);
+  rows.querySelectorAll('[data-view]').forEach(button=>{
+    button.setAttribute('aria-pressed',String(button.dataset.view===mode));
+  });
+  if(mode==='auto'&&!document.hidden){
+    photoTimer=setInterval(()=>{
+      inside=!inside;
+      rows.classList.toggle('show-profile',inside);
+    },3000);
   }
-
-  var auto = true;
+}
+rows.addEventListener('click',event=>{
+  const button=event.target.closest('[data-view]');
+  if(button)setPhotoView(button.dataset.view);
+});
+document.addEventListener('visibilitychange',()=>setPhotoView(viewMode));
+motion.addEventListener('change',()=>{if(motion.matches)setPhotoView('out');});
+function windowPhoto(id){
+  if(id==='med')return '';
+  return '<span class="window-photo" aria-hidden="true">'+
+    '<img class="exterior" width="360" height="270" loading="lazy" alt="" src="/img/obras/mini/'+id+'.webp">'+
+    '<img class="profile" width="274" height="274" loading="lazy" alt="" src="/img/cfg/perfil-pvc-confort.webp"></span>';
+}
 const sizes={small:[60,90,'peq'],one:[80,120,'una'],two:[120,120,'dos'],large:[150,130,'gra'],three:[200,130,'tre'],door:[90,220,'bal'],exact:[0,0,'med']};
 const quote=window.amsPrecioRenove ? window.amsPrecioRenove(document.getElementById('precio')) : () => {};
 function update(){
@@ -173,7 +202,7 @@ function addRow(markInteraction=true){
    const button=document.createElement('button');
    button.type='button';
    const [title,measure]=option.text.split(' · ');
-   button.innerHTML=icono(sizes[option.value][2])+title+(measure?'<small>'+measure+'</small>':'');
+   button.innerHTML=windowPhoto(sizes[option.value][2])+title+(measure?'<small>'+measure+'</small>':'');
    button.setAttribute('aria-pressed',String(option.selected));
    button.addEventListener('click',()=>{
      select.value=option.value;
@@ -187,7 +216,7 @@ function addRow(markInteraction=true){
  row.querySelector('.remove').addEventListener('click',()=>{mark();row.remove();updateLabels();update();});
  row.addEventListener('input',()=>{mark();update();});
  row.addEventListener('change',()=>{qty.value=normalQty(qty);mark();update();});
- rows.append(row);updateLabels();update();
+ rows.append(row);setPhotoView(viewMode);updateLabels();update();
 }
 zone.addEventListener('change',()=>{mark();update();});
  document.getElementById('add').addEventListener('click',()=>{if(rows.children.length<40){addRow(true);rows.lastElementChild.querySelector('[aria-pressed=true]').focus();}});
