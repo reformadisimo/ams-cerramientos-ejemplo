@@ -87,6 +87,8 @@ body:has(.rc-viewer[open]){overflow:hidden}
   .foot{padding-bottom:86px}
 }
 @media(max-width:859px){
+  .rc .rc-buttons{grid-template-columns:44px minmax(0,1fr) 44px}
+  @container(max-width:278px){.rc .rc-grid{grid-template-columns:1fr}}
   #pbar a.pb1,#sticky-cta{font-size:clamp(13px,3.8vw,16px);text-align:center;line-height:1.25;padding-inline:6px}
   .renove .hxt-in{justify-content:center;text-align:center;padding:10px 0}
   .renove .hxt p{font-size:14px}
