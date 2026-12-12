@@ -1,14 +1,96 @@
 // Cada modelo mantiene su cantidad. Las dos páginas comparten cálculo y tarifa.
 window.contadoresRenove = function(root, report) {
   const byId=id=>document.getElementById(id);
-  const zone=byId('zone'), variantB=!!zone;
+  const zone=byId('zone'), variantB=root.id==='rows';
   const money=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'});
   const decimal=new Intl.NumberFormat('es-ES',{maximumFractionDigits:2});
+  const precision=new Intl.NumberFormat('es-ES',{maximumFractionDigits:6});
+  const surface=area=>area<2&&area>=1.995?precision.format(area):decimal.format(area);
   const quote=window.amsPrecioRenove?.(byId(variantB?'precio':'ahorro')) || (()=>{});
   const models=[
     ['peq','Baño / cocina',60,90],['una','1 hoja',80,120],['dos','2 hojas',120,120],
     ['gra','2 hojas grandes',150,130],['tre','Ventanal',200,130],['bal','Balconera',90,220]
   ];
+  // Una segunda obra del mismo tipo. La lupa nunca modifica el presupuesto.
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const shots={
+    peq:['10','06-despues'],una:['11','02-despues'],dos:['10-despues','04-despues'],
+    gra:['09-despues','11-despues'],tre:['01','03'],bal:['04','03-despues']
+  };
+  const path=key=>'/img/'+(key.includes('-')?'antes-despues/'+key:'obras/ventana-'+key)+'.webp';
+  const viewer=document.createElement('dialog');
+  viewer.className='rc-viewer';
+  viewer.setAttribute('aria-labelledby','rc-view-title');
+  viewer.innerHTML=`<header><strong id="rc-view-title"></strong><button type="button" class="rc-close" autofocus aria-label="Cerrar foto">×</button></header>
+    <div><img alt=""></div><footer><span aria-live="polite"></span><button type="button" class="rc-next">Ver otra foto →</button></footer>`;
+  document.body.append(viewer);
+  viewer.querySelector('.rc-close').onclick=()=>viewer.close();
+  viewer.onclick=e=>{if(e.target===viewer)viewer.close();};
+  function showPhoto(id,name,w,h,index){
+    const show=()=>{
+      const img=new Image();
+      img.src=path(shots[id][index]);img.alt='Ejemplo instalado de '+name.toLowerCase();
+      viewer.querySelector('div').replaceChildren(img);
+      viewer.querySelector('footer span').textContent='Foto '+(index+1)+' de 2';
+      viewer.querySelector('.rc-next').onclick=()=>{index=1-index;show();};
+    };
+    byId('rc-view-title').textContent=name+' · '+w+' × '+h+' cm aprox.';
+    show();viewer.showModal();
+  }
+  // Una sola transición al entrar en pantalla. Detenerla si se está eligiendo.
+  const reveal='IntersectionObserver' in window && !navigator.connection?.saveData ?
+    new IntersectionObserver(records=>{
+      for(const {target:card,isIntersecting} of records){
+        if(!isIntersecting||reduced.matches)continue;
+        reveal.unobserve(card);
+        const zoom=card.querySelector('.rc-zoom'), frame=card.querySelector('.rc-frame');
+        if(!zoom||card.matches('.rc-active,:focus-within'))continue;
+        const second=new Image();
+        second.alt='';second.src=path(shots[card.dataset.model][1]);
+        frame.classList.add('rc-enter');
+        setTimeout(async()=>{
+          try{await second.decode();}catch{return;}
+          if(reduced.matches||viewer.open||card.matches('.rc-active,:focus-within,:hover'))return;
+          frame.append(second);
+          zoom.href=second.src;zoom.dataset.index='1';
+        },3000);
+      }
+    },{threshold:.4}):null;
+  function picture(card,id,name,w,h){
+    const zoom=card.querySelector('.rc-zoom');
+    card.dataset.model=id;
+    zoom.onclick=event=>{
+      if(!viewer.showModal||event.ctrlKey||event.metaKey||event.shiftKey)return;
+      event.preventDefault();
+      showPhoto(id,name,w,h,Number(zoom.dataset.index));
+    };
+    reveal?.observe(card);
+  }
+  // El valor accesible y los enlaces son definitivos desde el primer instante.
+  const output=byId(variantB?'amount':'importe'), roll=document.createElement('span');
+  roll.className='rc-roll';roll.setAttribute('aria-hidden','true');
+  output.before(roll);
+  let frameId,displayed=0;
+  function showAmount(value){
+    const target=Math.round(value);
+    const final=value===null?'—':money.format(target);
+    if(output.textContent===final)return;
+    cancelAnimationFrame(frameId);
+    output.textContent=final;
+    const finish=()=>{roll.hidden=true;output.style.opacity='';displayed=target;};
+    if(reduced.matches||!target||!output.getClientRects().length)return finish();
+    const start=performance.now(),from=displayed;
+    function tick(now){
+      const t=Math.max(0,Math.min(1,(now-start)/280));
+      if(t===1||reduced.matches)return finish();
+      displayed=from+(target-from)*(1-(1-t)**3);
+      roll.textContent=money.format(Math.round(displayed));
+      roll.hidden=false;output.style.opacity='0';
+      frameId=requestAnimationFrame(tick);
+    }
+    tick(start);
+  }
+  roll.hidden=true;
   root.classList.add('rc');
   root.innerHTML=`<div class="rc-grid"></div>
     <a class="rc-total" href="#resultado" aria-live="polite"></a>
@@ -24,7 +106,8 @@ window.contadoresRenove = function(root, report) {
     const card=document.createElement('div');
     card.className='rc-card';
     card.innerHTML=(manual?(variantB?'<label>m² de vidrio por ventana<input type="number" min="0.01" max="100" step="0.01" value="1"></label>':'<label>Ancho (cm)<input type="number" min="30" max="400" value="120"></label><label>Alto (cm)<input type="number" min="30" max="400" value="120"></label>'):
-      `<button type="button" class="rc-photo" aria-label="Sumar una ventana de ${name}"><img width="360" height="270" loading="lazy" src="/img/obras/mini/${id}.webp" alt=""><b>${name}</b><small>${w} × ${h} cm</small></button>`)+
+      `<button type="button" class="rc-photo" aria-label="Sumar una ventana de ${name}"><span class="rc-frame"><img width="360" height="270" loading="lazy" src="${path(shots[id][0])}" alt=""></span><b>${name}</b><small>${w} × ${h} cm</small></button>
+       <a class="rc-zoom" href="${path(shots[id][0])}" data-index="0" aria-label="Ampliar foto de ${name}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3 -3v6"/></svg></a>`)+
       `<div class="rc-buttons"><button type="button" aria-label="Quitar una de ${name}">−</button><input type="number" inputmode="numeric" min="0" max="100" value="0" aria-label="Cantidad de ${name}"><button type="button" aria-label="Añadir una de ${name}">+</button></div>`;
     (manual?custom.querySelector('div'):grid).append(card);
     const qty=card.querySelector('.rc-buttons input'),[minus,plus]=card.querySelectorAll('.rc-buttons button');
@@ -36,7 +119,7 @@ window.contadoresRenove = function(root, report) {
     entries.push(entry);
     function change(delta){qty.value=Math.min(100,Math.max(0,Math.floor(+qty.value)+delta));update(true);}
     minus.onclick=()=>change(-1);plus.onclick=()=>change(1);
-    if(!manual)card.querySelector('.rc-photo').onclick=()=>change(1);
+    if(!manual){picture(card,id,name,w,h);card.querySelector('.rc-photo').onclick=()=>change(1);}
     qty.onchange=()=>change(0);
     card.oninput=()=>update(true);
     select.onchange=()=>update(true);
@@ -47,6 +130,7 @@ window.contadoresRenove = function(root, report) {
   extra();
   root.querySelector('.rc-new').onclick=()=>{const row=extra();row.card.querySelector('input').focus();update(false);};
   function update(interacted){
+    if(interacted)discardExample();
     let area=0,count=0,motors=0,incomplete=false,glassOnly=false;
     const items=[],lines=[];
     for(const e of entries){
@@ -70,7 +154,7 @@ window.contadoresRenove = function(root, report) {
       }
       e.motor.querySelector('span').textContent=label+' · '+n+' en total';
       count+=n;motors+=m;area+=n*(glass||width*height*.72/10000);
-      lines.push(n+' × '+label+(m?' ('+m+(m===1?' motor':' motores')+')':''));
+      lines.push(n+' × '+label+(e.id?' ('+width+' × '+height+' cm)':'')+(m?' ('+m+(m===1?' motor':' motores')+')':''));
       if(n>m)items.push({width,height,count:n-m,door:e.id==='bal',motor:false});
       if(m)items.push({width,height,count:m,door:e.id==='bal',motor:true});
     }
@@ -79,36 +163,93 @@ window.contadoresRenove = function(root, report) {
     const valid=!outside&&!incomplete&&area>=2;
     const aid=valid?Math.min(3000,area*(special?180:120)+motors*40):0;
     const amount=money.format(aid), units=count+(count===1?' ventana':' ventanas');
-    const hint=!count?'Pulsa + debajo de cada foto para empezar.':incomplete?'Revisa las medidas introducidas.':outside?'Esta ayuda solo se aplica en la Comunidad de Madrid.':!valid?'El mínimo es 2 m² de vidrio. Llevas '+decimal.format(area)+' m².':'';
+    const hint=!count?'Pulsa + en cada modelo que tengas. Aquí verás el precio instalado y la ayuda que podrías recibir.':incomplete?'Revisa las medidas introducidas.':outside?'Esta ayuda solo se aplica en la Comunidad de Madrid.':!valid?'Llevas '+surface(area)+' m² de vidrio. El mínimo para la ayuda es 2 m².':'';
     motorsBox.hidden=!count;
-    motorsBox.querySelector('summary').textContent=motors?'Persianas con motor · '+motors:'¿Quieres persianas con motor?';
-    total.textContent=units+(valid?' · '+amount+' de ayuda estimada':'')+' ↓';
+    motorsBox.querySelector('summary').textContent=motors?'Persianas con motor · '+motors:'Añadir motores de persiana (opcional)';
+    total.textContent=valid?(glassOnly?'Ver ayuda para ':'Ver precio y ayuda para ')+units+' ↓':hint+' ↓';
     total.hidden=!count;
-    byId(variantB?'amount':'importe').textContent=valid||!count?amount:'—';
-    byId(variantB?'amount-copy':'formula').textContent=hint||units+' · '+decimal.format(area)+' m² de vidrio'+(motors?' · '+motors+(motors===1?' motor':' motores'):'');
-    quote(valid&&!glassOnly?items:[],aid);
-    const message='Hola, AMS. Quiero pedir presupuesto y una medición gratuita.'+(count&&!incomplete?' Mi selección: '+lines.join(', ')+'.'+(valid?' Ayuda orientativa: '+amount+'.':''):'');
-    document.querySelectorAll('#pedir-resultado,.wa-link').forEach(link=>link.href='https://wa.me/34639788220?text='+encodeURIComponent(message));
+    output.parentElement.hidden=!valid;
+    showAmount(valid||!count?aid:null);
+    byId(variantB?'amount-copy':'formula').textContent=hint||units+' · '+surface(area)+' m² de vidrio'+(motors?' · '+motors+(motors===1?' motor':' motores'):'');
+    const rate=byId('rc-rate');
+    rate.hidden=!valid;
+    rate.textContent=(special?'180':'120')+' €/m² de vidrio'+(motors?' + 40 € por motor elegible':'')+' · Máx. 3.000 €';
+    // El precio sigue siendo útil aunque no se alcance el mínimo de vidrio.
+    quote(!incomplete&&!glassOnly?items:[],aid);
+    const selection=count&&!incomplete?'\n'+lines.join('\n')+(valid?'\nAyuda orientativa de '+amount+(special?' (zona especial por confirmar)':'')+'.':''):'';
+    const message='Hola, AMS. Quiero pedir presupuesto y una medición gratuita.'+selection;
+    callbackText='Me gustaría que me llamarais para cambiar mis ventanas.'+selection;
+    whatsApp='https://wa.me/34639788220?text='+encodeURIComponent(message);
+    document.querySelectorAll('a[href^="https://wa.me/34639788220"]').forEach(link=>link.href=whatsApp);
+    summary=count?(valid?units+' · '+amount+' de ayuda':!incomplete&&!outside?surface(area)+' m² de vidrio · Mínimo 2 m²':units+' · Ver detalle'):'';
+    updateBar();
+    byId('zone-note').hidden=!special;
     if(variantB){
-      byId('zone-note').hidden=!special;
-      byId('count').textContent=count;byId('area').textContent=decimal.format(area)+' m²';byId('motors').textContent=motors;
-      byId('price-note').hidden=!glassOnly||!valid;
-      byId('eligibility').hidden=!valid;
-      byId('eligibility').textContent=aid===3000?'Has alcanzado el máximo de ayuda por actuación.':'La medición permite confirmar el presupuesto y preparar la solicitud.';
-      const sticky=byId('sticky-cta');
-      sticky.href=count?'#resultado':'#ayuda';
-      sticky.textContent=count?units+(valid?' · '+amount:'')+' · Ver detalle':'Calcular mi ayuda →';
+      byId('count').textContent=count;byId('area').textContent=surface(area)+' m²';byId('motors').textContent=motors;
+      byId('price-note').hidden=!glassOnly||incomplete;
+      byId('eligibility').hidden=aid!==3000;
+      byId('eligibility').textContent='Has alcanzado el máximo de ayuda por beneficiario.';
     }else{
-      byId('aviso').hidden=aid!==3000;byId('aviso').textContent='Has alcanzado el máximo de 3.000 € por actuación.';
+      byId('aviso').hidden=aid!==3000;byId('aviso').textContent='Has alcanzado el máximo de 3.000 € por beneficiario.';
     }
-    report({uds:count,m2:area,motores:motors,ayuda:aid,ok:valid},interacted);
+    report({uds:count,m2:area,motores:motors,ayuda:aid,ok:valid,tarifa:special?180:120,fuera:outside,incompleto:incomplete},interacted);
   }
-  if(zone)zone.onchange=()=>update(true);
+  let whatsApp='',callbackText='',summary='',atResult=false;
+  const mobile=matchMedia('(max-width:859px)');
+  const contact='/contacto#renove';
+  document.querySelectorAll('a[href="/contacto"]').forEach(a=>a.href=contact);
+  // Solo se transfiere el resumen al abrir el formulario en esta pestaña.
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('a[href="/contacto#renove"]'))return;
+    try{sessionStorage.setItem('ams-renove-contacto',callbackText);}catch{}
+  },true);
+  function updateBar(){
+    const a=variantB?byId('sticky-cta'):document.querySelector('#pbar .pb1');
+    if(!a)return;
+    const showDetail=summary&&!atResult&&(variantB||mobile.matches);
+    if(showDetail){
+      a.href='#resultado';a.textContent=summary+' →';
+      a.setAttribute('aria-label',summary+'. Ver mi cálculo');
+    }else{
+      a.removeAttribute('aria-label');
+      if(variantB){
+        a.href='#ayuda';
+        a.textContent=atResult&&summary?'Editar mi selección ↑':'Calcular mi ayuda →';
+      }else{
+        a.href=contact;a.textContent='Pedir presupuesto gratis →';
+      }
+    }
+    if(!variantB){
+      const wa=document.querySelector('#pbar .pb2');
+      if(wa)wa.href=whatsApp;
+    }
+  }
+  document.addEventListener('DOMContentLoaded',updateBar);
+  mobile.addEventListener('change',updateBar);
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(([entry])=>{
+      atResult=entry.isIntersecting;updateBar();
+    },{rootMargin:'0px 0px -80px 0px'}).observe(byId(variantB?'amount-copy':'formula'));
+  }
+  const undo=byId('rc-undo');
+  let saved=null;
+  function discardExample(){saved=null;if(undo)undo.hidden=true;}
+  if(undo)undo.onclick=()=>{
+    if(!saved)return;
+    zone.value=saved.zone;
+    entries.forEach((e,i)=>e.qty.value=saved.rows[i]?.[0]||0);
+    update(false);
+    entries.forEach((e,i)=>e.select.value=saved.rows[i]?.[1]||'0');
+    update(true);byId('resultado').focus();
+  };
+  zone.onchange=()=>update(true);
   document.querySelectorAll('[data-example]').forEach(button=>button.onclick=()=>{
+    if(!saved&&entries.some(e=>+e.qty.value>0))saved={zone:zone.value,rows:entries.map(e=>[e.qty.value,e.select.value])};
+    zone.value='general';
     for(const e of entries){e.qty.value=e.id==='dos'?button.dataset.example:0;e.select.value='0';}
     update(false);
     if(button.dataset.motor==='1')entries[2].select.value=button.dataset.example;
-    update(true);byId('resultado').focus();
+    update(false);undo.hidden=!saved;byId('resultado').focus();
   });
   update(false);
 };

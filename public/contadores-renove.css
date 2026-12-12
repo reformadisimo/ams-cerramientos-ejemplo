@@ -5,7 +5,6 @@
 .rc button,.rc input,.rc select{font:inherit;color:inherit}
 .rc button{cursor:pointer;min-height:0;border:0;padding:0;background:transparent}
 .rc .rc-photo{display:block;width:100%;font-size:14px;line-height:1.3;text-align:center}
-.rc .rc-photo img{display:block;width:100%;height:auto;aspect-ratio:1.8;object-fit:cover;border-radius:8px;margin-bottom:6px}
 .rc .rc-photo small{display:block;font-size:12px;margin:2px 0 6px}
 .rc .rc-buttons{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;margin:auto;max-width:170px}
 .rc .rc-buttons button{font-size:24px;line-height:1;background:#e4edf1;border-radius:10px;height:44px}
@@ -23,3 +22,115 @@
 .rc :focus-visible{outline:3px solid #cf610e;outline-offset:1px}
 @container(max-width:470px){.rc .rc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.rc .rc-photo{font-size:13px}.rc .rc-card{padding:4px}.rc .rc-buttons{grid-template-columns:38px minmax(0,1fr) 38px}}
 @container(max-width:245px){.rc .rc-grid{grid-template-columns:1fr}}
+/* Fotos de instalaciones. El botón suma una unidad, la lupa abre el visor. */
+.rc .rc-card{position:relative}
+.rc .rc-frame{display:block;position:relative;overflow:hidden;isolation:isolate;border-radius:8px;aspect-ratio:1.55;background:#e8eef0;margin-bottom:7px}
+.rc .rc-frame img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(1.13) saturate(.94)}
+.rc [data-model=peq] img{object-position:center 55%}
+.rc [data-model=una] img{object-position:center 43%}
+.rc [data-model=gra] img{object-position:center 52%}
+.rc [data-model=bal] img:first-child{object-position:left 60%}
+.rc [data-model=bal] img+img{object-position:center 67%}
+#ayuda .rc .rc-zoom{position:absolute;top:8px;right:8px;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:white;text-decoration:none}
+.rc-zoom svg{background:#10293be6;width:33px;height:33px;padding:6px;border:1px solid #ffffffab;box-shadow:0 2px 6px #0002;border-radius:50%}
+.rc-zoom:hover svg,.rc-zoom:focus-visible svg{background:#194f68}
+.rc .rc-active .rc-buttons input{color:#0e4b66}
+.rc .rc-active .rc-buttons button:last-child{background:#12633e}
+.rc .rc-buttons button:active:not(:disabled){transform:scale(.94)}
+.rc .rc-buttons button{touch-action:manipulation}
+.rc button.rc-photo{touch-action:manipulation}
+.rc .rc-total{font-size:15px;line-height:1.35}
+.rc .rc-motors summary,.rc .rc-custom summary{padding:5px 0}
+.rc .rc-motors summary{color:#134e67}
+.rc .rc-motors p,.rc .rc-custom p{font-size:14px;line-height:1.5;margin:6px 0}
+.rc-viewer{padding:0;border:0;border-radius:18px;background:#fff;color:#122b3b;width:min(94vw,720px);max-width:96vw;max-height:94vh;max-height:94dvh;margin:auto;overflow:auto;box-shadow:0 16px 70px #0006;font:500 16px/1.35 system-ui,sans-serif}
+.rc-viewer::backdrop{background:#081924d9}
+body:has(.rc-viewer[open]){overflow:hidden}
+.rc-viewer header,.rc-viewer footer{position:static;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px;background:white;color:#112e40}
+.rc-viewer div{background:#112e40}
+.rc-viewer img{display:block;width:100%;height:65vh;height:min(68dvh,94dvh - 136px);object-fit:contain}
+.rc-viewer button{font:inherit;cursor:pointer;background:#11374e;color:white;font-size:15px;border:0;border-radius:12px;min-height:44px;padding:10px 16px}
+.rc-viewer .rc-close{font-size:28px;line-height:1;background:#edf3f6;color:#10293b;min-width:44px;border-radius:50%;padding:0}
+.rc-viewer button:focus-visible,#rc-undo:focus-visible{outline:3px solid #e57124;outline-offset:2px}
+.rc-number{position:relative}
+.rc-number output{display:block}
+#resultado .rc-roll{position:absolute;inset:0;font:inherit;letter-spacing:inherit;line-height:inherit;color:inherit;font-variant-numeric:tabular-nums;pointer-events:none}
+#resultado .rc-roll[hidden]{display:none}
+#resultado .rc-number{font:600 clamp(3.7rem,6.6vw,6.65rem)/1 Archivo,sans-serif;color:#ffd2ac;letter-spacing:-.065em}
+#resultado .amount-card .rc-number{font:inherit;font-size:clamp(2.8rem,6vw,4rem);line-height:1.1;font-weight:850;letter-spacing:-.06em;color:var(--green)}
+#resultado #rc-rate{font-size:13px;font-weight:500;line-height:1.45;margin:4px 0 0}
+#resultado #rc-undo{font:inherit;font-weight:600;font-size:14px;color:inherit;padding:12px 0 0;border:none;text-decoration:underline;cursor:pointer;background:none}
+#ayuda .rc-zone{margin-bottom:10px;font-size:14px;font-weight:650}
+#ayuda .rc-zone select{display:block;max-width:100%;width:100%;font-size:16px;min-height:46px;color:#163649;background:white;border:1px solid #afbec4;border-radius:10px;margin-top:5px;padding:8px}
+#ayuda #zone-note{margin-top:5px!important}
+#ayuda #zone-note a{color:inherit;text-decoration:underline}
+#ayuda #resultado .rc-callback{display:block;text-align:center;padding:9px 0;text-decoration:underline}
+.renove #ayuda #pedir-resultado{background:#19804e;color:white;border:1px solid #71c598;border-radius:11px;font-size:16px}
+.renove #ayuda #pedir-resultado:hover{background:#12633e}
+.renove #ayuda .receipt-in{top:22px}
+.renove #ayuda .receipt-foot{margin-top:14px;padding-top:12px}
+.renove .hxt{background:#ffbf91;color:#122b3b}
+.renove .hxt-in{padding-block:8px}
+.renove .hxt p{font-size:16px}
+.renove .hxt a{color:#122b3b;background:transparent;text-decoration:underline;padding:7px 0}
+.renove .renove-hero .action{background:#ffad66;color:#142c3c;font-size:17px;min-height:50px;border-radius:10px}
+.renove .hero-intro{max-width:460px}
+.renove #ayuda .controls{min-width:0;padding:clamp(18px,2.4vw,36px)}
+.renove #ayuda .receipt{min-width:0;padding:clamp(21px,2.5vw,36px)}
+.renove .controls .scope{margin:12px 0 16px}
+#ayuda .result #result-cta{margin:0 0 8px;padding:8px 0;min-height:44px}
+.header .rc-nav{font-size:14px;margin-left:auto;font-weight:700;color:#ffc27d;text-underline-offset:4px}
+@media(min-width:641px) and (max-width:850px){
+  .mobile-cta{display:flex;align-items:stretch;position:fixed;bottom:0;left:0;right:0;z-index:30;background:white;box-shadow:0 -4px 22px #10293b20;padding:8px 20px;gap:10px}
+  .mobile-cta .btn{flex:1}
+  .mobile-cta .dial{display:grid;align-content:center;padding:0 15px}
+  .foot{padding-bottom:86px}
+}
+@media(max-width:859px){
+  #pbar a.pb1,#sticky-cta{font-size:clamp(13px,3.8vw,16px);text-align:center;line-height:1.25;padding-inline:6px}
+  .renove .hxt-in{justify-content:center;text-align:center;padding:10px 0}
+  .renove .hxt p{font-size:14px}
+  .renove .hxt a{display:none}
+  .renove .hero-intro{margin:12px 0 16px}
+  .renove #ayuda .receipt-in{position:static}
+  #ayuda .rc-card,#resultado{scroll-margin-bottom:82px}
+}
+@media(max-width:640px){
+  .header .rc-nav{display:none}
+  .renove .renove-hero h1{font-size:clamp(2.25rem,10vw,3rem)}
+  .renove .renove-hero{padding-top:clamp(124px,38vw,198px)}
+  .renove .hero-film,.renove .hero-shade{height:clamp(152px,46vw,230px)}
+  .renove .hero-text{padding-bottom:58px}
+  .renove .hero-text .eyebrow{font-size:10px;letter-spacing:.07em;margin-bottom:9px}
+  .renove .hero-text .action{width:100%;justify-content:center}
+  #ayuda .rc .rc-zoom{top:3px;right:3px}
+  .rc .rc-frame{aspect-ratio:1.38}
+  .rc .rc-buttons{max-width:none}
+  .rc-viewer header,.rc-viewer footer{font-size:14px}
+}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes rc-approach{from{transform:scale(1.07)}to{transform:scale(1)}}
+  @keyframes rc-switch{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
+  .rc .rc-enter img:first-child{animation:rc-approach 3.2s ease-out}
+  .rc .rc-frame img+img{animation:rc-switch .8s ease-out}
+  .rc .rc-frame{transition:transform .28s}
+  .rc .rc-photo:hover .rc-frame{transform:scale(1.018)}
+}
+/* Mantener las tres opciones de cookies visibles, también en horizontal. */
+body #ck{max-height:88dvh;overflow-y:auto}
+@media(max-width:640px){
+  body #ck{padding:12px;left:8px;right:8px;bottom:8px;font-size:13px;line-height:1.42}
+  body #ck h2{font-size:15px}
+  body #ck .b{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  body #ck .b button{font-size:13px;line-height:1.2;padding:4px;min-width:0}
+  body #ck .b #ck-r,body #ck .b #ck-a{background:white;border:1px solid white;color:#12202b}
+  body:has(#ck) #pbar,body:has(#ck) .mobile-cta{visibility:hidden}
+}
+#resultado .rc-number[hidden]{display:none}
+#resultado .rc-number[hidden]+p{font-size:16px;line-height:1.55}
+@media(max-width:365px){
+  .renove .mast img{width:80px}
+  .renove .mast nav{gap:10px}
+  .renove .mast nav a{font-size:12px}
+  #resultado #rc-rate{font-size:12px}
+}

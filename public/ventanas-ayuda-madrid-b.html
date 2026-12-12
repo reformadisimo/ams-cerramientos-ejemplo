@@ -31,19 +31,19 @@
 @media(max-width:600px){#ayuda .window-row{border:0;padding:0}.choices .window-photo{aspect-ratio:1.45}.window-options .field{gap:7px}.qty-control{margin-left:36px}.row-heading h3,.window-options .field b{font-size:16px!important}}
 @media(prefers-reduced-motion:reduce){.window-photo img{transition:none}html{scroll-behavior:auto}}
 </style>
-<link rel="stylesheet" href="/contadores-renove.css?v=280">
+<link rel="stylesheet" href="/contadores-renove.css?v=281">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="top"><div class="wrap header"><a href="https://www.amscerramientos.es/" class="logo" aria-label="AMS Cerramientos"><img src="/img/logo-ams-blanco.svg" alt="AMS Cerramientos" width="142" height="45"><span class="logo-fallback" aria-hidden="true">AMS<small>CERRAMIENTOS</small></span></a><a class="phone" href="tel:+34918833512" data-event="phone_click" data-location="header">91 883 35 12</a></div></header>
+<header class="top"><div class="wrap header"><a href="https://www.amscerramientos.es/" class="logo" aria-label="AMS Cerramientos"><img src="/img/logo-ams-blanco.svg" alt="AMS Cerramientos" width="142" height="45"><span class="logo-fallback" aria-hidden="true">AMS<small>CERRAMIENTOS</small></span></a><a class="rc-nav" href="#ayuda" data-event="calculator_cta" data-location="header">Calcular ayuda ↓</a><a class="phone" href="tel:+34918833512" data-event="phone_click" data-location="header">91 883 35 12</a></div></header>
 <div class="urgent" id="urgency-banner">Las solicitudes abren el 13 de enero de 2027 · Fondos limitados</div>
 <main id="contenido">
 <section class="hero">
  <div class="wrap hero-grid">
   <div><span class="eyebrow">Plan Renove Ventanas 2026 · Comunidad de Madrid</span>
    <h1><strong>Hasta 3.000 € de ayuda</strong> para cambiar tus ventanas.</h1>
-   <p>Este invierno, que el frío se quede fuera. Calcula cuánto podrías recibir por renovar tus ventanas en Madrid.</p>
-   <a class="btn primary" href="#ayuda" data-event="calculator_cta" data-location="hero">Calcular cuánto puedo ahorrar <span aria-hidden="true">→</span></a>
+   <p>Este invierno, que el frío se quede fuera. Descubre cuánto cuesta cambiar tus ventanas en Madrid y qué ayuda podrías recibir.</p>
+   <a class="btn primary" href="#ayuda" data-event="calculator_cta" data-location="hero">Calcular precio y ayuda <span aria-hidden="true">→</span></a>
    <span class="micro">Gratis · En menos de un minuto · Sin datos personales</span>
   </div>
   <div class="hero-photo"><img src="/img/terraza-cristal.jpg" width="800" height="600" alt="Salón luminoso con grandes ventanales" fetchpriority="high"><video id="hero-film" muted playsinline loop preload="none" aria-label="Una mujer abre el ventanal del salón" poster="/img/terraza-cristal.jpg">
@@ -54,29 +54,30 @@
 </section>
 <div class="proof-strip"><div class="wrap proof-grid"><div><span aria-hidden="true">✓</span>Fabricación propia</div><div><span aria-hidden="true">✓</span>Medición gratuita</div><div><span aria-hidden="true">✓</span>3 años de garantía</div></div></div>
 <section id="ayuda" class="section light">
- <div class="wrap"><span class="eyebrow" style="color:#4c6b7c">TU AYUDA, SIN COMPLICACIONES</span><h2>¿Cuántas ventanas quieres cambiar?</h2><p class="intro">Pulsa el <strong>+</strong> debajo de cada foto. Puedes combinar distintos tipos de ventanas. Usa el <strong>−</strong> para quitar una.</p>
+ <div class="wrap"><span class="eyebrow" style="color:#4c6b7c">TU AYUDA, SIN COMPLICACIONES</span><h2>¿Cuántas ventanas quieres cambiar?</h2><p class="intro">Pulsa <strong>+</strong> para añadir ventanas de cada tipo y <strong>−</strong> para quitarlas. Usa la lupa para verlas en grande.</p>
  <div class="calc-layout">
   <div class="panel">
 
-   <label class="field">Vivienda en
-    <select id="zone"><option value="general">Comunidad de Madrid</option><option value="special">Sierra Oeste · Zona con ayuda especial</option><option value="outside">Fuera de la Comunidad de Madrid</option></select>
+   <label class="field rc-zone">Vivienda en
+    <select id="zone"><option value="general">Comunidad de Madrid</option><option value="special">Sierra Oeste · Zona especial</option><option value="outside">Fuera de la Comunidad de Madrid</option></select>
    </label>
-   <p id="zone-note" class="micro" style="margin:-8px 0 15px" hidden>La cuantía especial solo se aplica a localidades y zonas expresamente recogidas en la convocatoria. AMS debe confirmarlo.</p>
+   <p id="zone-note" class="micro" style="margin:-8px 0 15px" hidden>La ayuda especial solo se aplica en determinadas zonas afectadas por incendios. AMS confirmará tu dirección. <a href="https://www.fenercom.com/actuacion/plan-renove-de-ventanas-2026/" target="_blank" rel="noopener">Consultar las zonas de FENERCOM</a>.</p>
    <div id="rows"></div>
 
-   <details class="calc-help"><summary>¿Cómo se calcula?</summary><p>Estimamos que el vidrio ocupa el 72 % de la ventana. Cada motor que cumpla los requisitos suma 40 € a la ayuda. Si conoces los m² de vidrio, puedes introducirlos directamente.</p>
+   <details class="calc-help"><summary>¿Cómo se calcula?</summary><p>Estimamos que el vidrio ocupa el 72 % de la ventana. El mínimo para la ayuda es de 2 m² de vidrio sustituido. Cada motor que cumpla los requisitos suma 40 € a la ayuda. Si conoces los m² de vidrio, puedes introducirlos directamente.</p>
    <img src="/img/cfg/perfil-pvc-confort.webp" loading="lazy" width="110" height="110" alt="Corte de un perfil de PVC con doble cristal"></details>
   </div>
   <aside class="panel result" id="resultado" tabindex="-1" aria-labelledby="resultado-title">
    <p class="result-head" id="resultado-title">Tu ayuda orientativa</p>
-   <div class="amount-card" aria-live="polite" aria-atomic="true"><output id="amount">—</output><p id="amount-copy">Añade tus ventanas para calcularla.</p></div>
+   <div class="amount-card" aria-live="polite" aria-atomic="true"><div class="rc-number"><output id="amount">—</output></div><p id="amount-copy">Añade tus ventanas para calcularla.</p><p id="rc-rate" hidden></p></div>
    <p class="micro" id="price-note" hidden>Para calcular el precio necesitamos el ancho y el alto. Con los m² de vidrio solo podemos estimar la ayuda.</p><div id="precio" aria-live="polite" hidden></div>
    <a class="btn whatsapp wa-link" href="https://wa.me/34639788220" target="_blank" rel="noopener" data-event="whatsapp_click" data-location="calculator">Pedir presupuesto por WhatsApp</a>
-   <p class="cta-sub" style="margin:0 0 12px;font-size:13px;color:#52606d;text-align:center">Medición gratuita y sin compromiso.</p>
+   <p class="cta-sub" style="margin:0 0 12px;font-size:13px;color:#52606d;text-align:center">Medición gratuita y sin compromiso. Revisa el mensaje antes de enviarlo.</p>
+   <a class="btn outline" href="/contacto" id="result-cta" data-event="contact_form_click" data-location="calculator">Prefiero que me llaméis →</a>
    <details class="calc-help"><summary>Ver medidas y motores</summary><div class="summary"><div class="line"><span>Ventanas seleccionadas</span><b id="count">0</b></div><div class="line"><span>Vidrio estimado</span><b id="area">0 m²</b></div><div class="line"><span>Motores de persiana</span><b id="motors">0</b></div></div></details>
    <div class="warning" id="eligibility" role="status">Para acceder al Plan Renove debes cumplir los requisitos, incluido un mínimo de 2 m² de vidrio sustituido.</div>
-   <a class="btn outline" href="/contacto" id="result-cta" data-event="contact_form_click" data-location="calculator">Prefiero que me llaméis →</a>
-   <p style="margin:8px 0"><a href="/configurador?ayuda=1" data-event="price_cta" data-location="calculator" style="font-size:14px;font-weight:700;color:#214f67">Personalizar materiales y acabados →</a></p><p class="micro">No es un presupuesto ni una concesión garantizada. La ayuda se abona al beneficiario tras su aprobación. Sujeta a requisitos, coste subvencionable y disponibilidad de fondos.</p>
+
+   <p style="margin:8px 0"><a href="/configurador?ayuda=1" data-event="price_cta" data-location="calculator" style="font-size:14px;font-weight:700;color:#214f67">Personalizar materiales y acabados</a></p><p class="micro">No es un presupuesto ni una concesión garantizada. La ayuda se abona al beneficiario tras su aprobación. Sujeta a requisitos, coste subvencionable y disponibilidad de fondos.</p>
   </aside>
  </div></div>
 </section>
@@ -99,7 +100,7 @@
 <details><summary>¿Quién puede solicitar la ayuda?</summary><p>Entre los posibles beneficiarios están los propietarios de viviendas empadronados en la Comunidad de Madrid y las comunidades de propietarios, siempre que cumplan las condiciones oficiales.</p></details>
 <details><summary>¿Cuánto dinero puedo recibir?</summary><p>La cuantía general es de 120 € por m² de vidrio instalado, más 40 € por motor de persiana subvencionable, hasta 3.000 € por beneficiario. En zonas elegibles afectadas por incendios, el importe del vidrio asciende a 180 € por m². Debe sustituirse un mínimo de 2 m² de vidrio y cumplir los requisitos técnicos y económicos.</p></details>
 <details><summary>¿Cuándo puedo empezar?</summary><p>Las actuaciones subvencionables pueden ejecutarse desde el 9 de diciembre de 2026, y el plazo de solicitudes comienza el 13 de enero de 2027. La fecha prevista de cierre es el 31 de agosto de 2027, salvo agotamiento anticipado o modificaciones.</p></details>
-<details><summary>¿Me descuentan la subvención en la factura?</summary><p>No necesariamente. El importe se ingresa al beneficiario tras la concesión, de acuerdo con las condiciones del programa. La estimación no es un descuento inmediato.</p></details>
+<details><summary>¿Me descuentan la subvención en la factura?</summary><p>La ayuda se ingresa al beneficiario tras la concesión, de acuerdo con las condiciones del programa. La estimación no es un descuento inmediato.</p></details>
 <details><summary>¿Quién realiza el trámite?</summary><p>La empresa instaladora adherida debe crear y tramitar la solicitud. Consulta con AMS la elegibilidad y la documentación necesaria antes de comprometerte.</p></details>
 <details><summary>¿Está garantizada?</summary><p>No. Depende de los requisitos, la documentación, la aprobación y los fondos disponibles. Las solicitudes se tramitan por orden de registro.</p></details>
 </div></section>
@@ -107,8 +108,8 @@
 <footer class="foot"><div class="wrap"><p><strong>AMS Cerramientos</strong> · Villalbilla, Madrid · 91 883 35 12</p><p style="margin-top:8px"><a href="https://www.amscerramientos.es/">Página principal</a><a href="/contacto">Contacto</a><a href="/cookies">Cookies</a><a href="/cookies" data-ck-open>Configurar cookies</a><a href="https://www.fenercom.com/actuacion/plan-renove-de-ventanas-2026/" target="_blank" rel="noopener">Fuente oficial FENERCOM</a></p><p style="margin-top:8px">Simulador informativo. Calcula una estimación, no sustituye la medición profesional ni acredita el derecho a la ayuda.</p></div></footer>
 <nav class="mobile-cta" aria-label="Acciones rápidas"><a id="sticky-cta" class="btn primary" href="#ayuda" data-event="calculator_cta" data-location="sticky">Calcular mi ayuda →</a><a class="dial" href="tel:+34918833512" aria-label="Llamar a AMS Cerramientos" data-event="phone_click" data-location="sticky">Llamar</a></nav>
 
-<script src="/precio-renove.js?v=277"></script>
-<script src="/contadores-renove.js?v=280"></script>
+<script src="/precio-renove.js?v=281"></script>
+<script src="/contadores-renove.js?v=281"></script>
 <script>
 (() => {
 'use strict';
@@ -132,7 +133,7 @@ window.contadoresRenove(document.getElementById('rows'),(selection,interacted)=>
 // A los clics de contacto se les considera intención, no lead confirmado.
 document.addEventListener('click',e=>{const link=e.target.closest('[data-event]');if(link)track(link.dataset.event,link.dataset.location||'unknown');});
 function updateCountdown(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Madrid',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));const today=Date.UTC(+p.year,+p.month-1,+p.day),open=Date.UTC(2027,0,13),end=Date.UTC(2027,7,31);const d=document.getElementById('days'),l=document.getElementById('days-label');if(today<open){d.textContent=Math.ceil((open-today)/86400000);l.textContent='Días hasta la apertura de solicitudes';}else if(today<=end){document.getElementById('urgency-banner').textContent='Plazo de solicitudes iniciado · Sujeto a fondos disponibles';d.textContent='En plazo';l.textContent='Sujeto a fondos disponibles';}else{document.getElementById('urgency-banner').textContent='Consulta el estado del Plan Renove con AMS';d.textContent='31/08/27';l.textContent='Fin previsto del plazo: consulta actualizaciones';}}
-document.querySelectorAll('img').forEach(img=>{
+document.querySelectorAll('img:not(.rc-frame img)').forEach(img=>{
  const fallback=()=>{img.style.display='none';if(img.closest('.logo'))img.closest('.logo').querySelector('.logo-fallback').style.display='block';};
  img.addEventListener('error',fallback,{once:true});if(img.complete&&!img.naturalWidth)fallback();
 });

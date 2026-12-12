@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="/estilos.css">
   <link rel="stylesheet" href="/propuestas/renove.css?v=275">
 <style>.ast{margin:14px 0 0;padding:12px 14px;border:2px solid #F26A1B;background:#FFF4EC;border-radius:10px;font-size:14px;line-height:1.45;color:#2B3A47}.ast strong{color:#C4500B}</style>
-<link rel="stylesheet" href="/contadores-renove.css?v=280">
+<link rel="stylesheet" href="/contadores-renove.css?v=281">
 </head>
 <body class="renove">
   <a class="skip" href="#ayuda">Ir al cálculo de la ayuda</a>
@@ -23,7 +23,7 @@
   <style>.ahorro{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:#E6F4EC;color:#14532D;font-size:14px;line-height:1.4}.ahorro strong{display:block;font-size:17px;line-height:1.15;color:#0F6B3E;margin-bottom:3px}.ahorro small{display:block;margin-top:6px;font-size:12.5px;color:#3d6b52}</style>
 <style>.hxt{background:#F26A1B;color:#fff}.hxt-in{width:min(1160px,calc(100% - 36px));margin:0 auto;padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}.hxt p{margin:0;font-size:clamp(17px,3.6vw,22px);line-height:1.25;font-weight:800}.hxt p span{display:block;margin-top:4px;font-size:clamp(13.5px,3vw,15.5px);font-weight:500;line-height:1.35;color:#fff3ea}.hxt a{flex:none;background:#fff;color:#C4500B;font-weight:800;text-decoration:none;padding:11px 20px;border-radius:10px;font-size:15px}</style>
   <main>
-    <div class="hxt" role="note"><div class="hxt-in"><p>El año pasado la ayuda se agotó en 100 días. Este año puede agotarse antes.<span>3.152 viviendas la recibieron, con 898 € de media. Las solicitudes abren el 13 de enero de 2027: ten la medición lista.</span></p><a href="#ayuda">Calcular mi ayuda</a></div></div>
+    <div class="hxt" role="note"><div class="hxt-in"><p>Solicitudes desde el 13 de enero de 2027</p><a href="#ayuda">Calcular mi ayuda ↓</a></div></div>
     <section class="renove-hero" aria-labelledby="titular">
       <video id="luz" class="hero-film" muted playsinline loop preload="none" poster="/img/terraza-cristal.jpg" aria-hidden="true">
         <source src="/img/terraza-cristal.webm" type="video/webm">
@@ -34,8 +34,8 @@
       <div class="shell hero-text">
         <p class="eyebrow warm">Plan Renove Ventanas 2026 · Comunidad de Madrid</p>
         <h1 id="titular">Hasta 3.000&nbsp;€<br><em>de ayuda</em><br>para tus ventanas.</h1>
-        <p class="hero-intro">Volver a sentarte junto a la ventana, incluso en enero. El Plan Renove Ventanas de la Comunidad de Madrid ya está en marcha: las obras valen desde el 9 de diciembre y las solicitudes se abren el 13 de enero. Calcula en un minuto qué ayuda podrías pedir al cambiar las tuyas.</p>
-        <a class="action" href="#ayuda">Calcular mi ayuda <span aria-hidden="true">↓</span></a>
+        <p class="hero-intro">Vuelve a sentarte junto a la ventana, incluso en enero. Calcula el precio instalado y la ayuda estimada sin dejar tus datos.</p>
+        <a class="action" href="#ayuda">Calcular precio y ayuda <span aria-hidden="true">↓</span></a>
       </div>
     </section>
     <div class="shell">
@@ -44,21 +44,28 @@
         <div class="controls">
           <p class="eyebrow">Calculadora del Plan Renove</p>
           <h2 id="calculator-title">¿Cuántas ventanas quieres cambiar?</h2>
-          <p class="scope">Para viviendas de la <strong>Comunidad de Madrid</strong>. Pulsa el <strong>+</strong> debajo de cada foto. Puedes combinar distintos tipos de ventanas. Usa el <strong>−</strong> para quitar una.</p>
+          <p class="scope">Pulsa <strong>+</strong> para añadir ventanas de cada tipo y <strong>−</strong> para quitarlas. Usa la lupa para verlas en grande.</p>
+          <label class="field rc-zone">Vivienda en
+    <select id="zone"><option value="general">Comunidad de Madrid</option><option value="special">Sierra Oeste · Zona especial</option><option value="outside">Fuera de la Comunidad de Madrid</option></select>
+   </label>
+   <p id="zone-note" class="micro" style="margin:-8px 0 15px" hidden>La ayuda especial solo se aplica en determinadas zonas afectadas por incendios. AMS confirmará tu dirección. <a href="https://www.fenercom.com/actuacion/plan-renove-de-ventanas-2026/" target="_blank" rel="noopener">Consultar las zonas de FENERCOM</a>.</p>
           <div id="filas"></div>
-          <p class="micro">Calculamos el cristal como un 72&nbsp;% de la ventana, sin marcos. La medición gratis lo afina al detalle.</p>
+          <p class="micro">Calculamos el cristal como un 72&nbsp;% de la ventana, sin marcos. Confirmamos las medidas en la visita gratuita.</p>
         </div>
         <div class="receipt" id="resultado" tabindex="-1"><div class="receipt-in">
           <p class="eyebrow warm">Tu ayuda orientativa*</p>
-          <output id="importe" class="figure" aria-live="polite">0 €</output>
+          <div class="rc-number"><output id="importe" class="figure" aria-live="polite">0 €</output></div>
           <p id="formula" class="formula">Añade tus ventanas para calcularla</p>
+          <p id="rc-rate" hidden></p>
           <p id="aviso" class="aviso" hidden></p>
-          <p id="ahorro" class="ahorro" hidden></p>
-          <a id="pedir-resultado" class="action" href="https://wa.me/34639788220?text=Hola%2C%20AMS%20Cerramientos.%20He%20visto%20la%20ayuda%20del%20Plan%20Renove%20y%20quiero%20pedir%20presupuesto%20y%20la%20medici%C3%B3n%20gratis." target="_blank" rel="noopener">Quiero mi presupuesto y medición gratis</a>
-          <p class="cta-sub">Por WhatsApp, sin compromiso. Revisa el mensaje antes de enviarlo.</p>
-          <p class="ast" role="note"><strong>* Ayuda no garantizada.</strong> Se concede por orden de solicitud y hasta agotar los 3,2 M€. La edición anterior se agotó en 100 días, el 23 de abril de 2025, y este año puede agotarse antes. Las solicitudes abren el 13 de enero de 2027: con la medición y el presupuesto listos, pides entre los primeros.</p>
-          <div class="receipt-foot"><p>Máximo de 3.000 € por actuación. Solo para propietarios empadronados en la Comunidad de Madrid. La concesión depende de los requisitos y de los fondos disponibles.</p>
-            <a href="/configurador?ayuda=1">Ver el precio de mis ventanas <span aria-hidden="true">↗︎</span></a></div>
+          <div id="ahorro" class="ahorro" aria-live="polite" hidden></div>
+          <button type="button" id="rc-undo" hidden>Volver a mi cálculo anterior</button>
+          <a id="pedir-resultado" class="action" href="https://wa.me/34639788220?text=Hola%2C%20AMS%20Cerramientos.%20He%20visto%20la%20ayuda%20del%20Plan%20Renove%20y%20quiero%20pedir%20presupuesto%20y%20la%20medici%C3%B3n%20gratis." target="_blank" rel="noopener">Pedir presupuesto por WhatsApp</a>
+          <p class="cta-sub">Medición gratuita y sin compromiso. Revisa el mensaje antes de enviarlo.</p>
+          <a class="rc-callback" href="/contacto">Prefiero que me llaméis</a>
+          <p class="ast" role="note"><strong>* Ayuda no garantizada.</strong> Se concede por orden de solicitud hasta agotar los fondos. La medición permite confirmar el precio y preparar tu solicitud.</p>
+          <div class="receipt-foot"><p>Si eres particular, debes ser propietario de la vivienda y estar empadronado en la Comunidad de Madrid. También pueden solicitarla las comunidades de propietarios que cumplan los requisitos.</p>
+            <a href="/configurador?ayuda=1">Personalizar materiales y acabados</a></div>
         </div></div>
         <noscript>Activa JavaScript para usar la calculadora.</noscript>
       </section>
@@ -69,9 +76,9 @@
   <h2 id="cv-t">¿Cuánto te cubre la ayuda?</h2>
   <p>Para ventanas de 120 × 120 cm, estos son los importes orientativos con la tarifa general. Elige un ejemplo para ver el precio instalado y el coste tras la ayuda.</p>
   <div class="examples"><button type="button" data-example="3" data-motor="0">3 ventanas<strong>373 € de ayuda</strong></button><button type="button" data-example="10" data-motor="0">10 ventanas<strong>1.244 € de ayuda</strong></button><button type="button" data-example="6" data-motor="1">6 ventanas con persiana motorizada<strong>986 € de ayuda</strong></button><button type="button" data-example="30" data-motor="0">30 ventanas<strong>3.000 € de ayuda</strong></button></div>
-  <small>Cada ejemplo sustituye las ventanas del cálculo anterior. Estimamos un 72 % de vidrio y aplicamos el límite de 3.000 €. La concesión depende de los requisitos y de los fondos disponibles.</small>
+  <small>Si ya tienes un cálculo, puedes recuperarlo desde el resultado. Estimamos un 72 % de vidrio y aplicamos el límite de 3.000 €. La concesión depende de los requisitos y de los fondos disponibles.</small>
 </section>
-<section class="hx" aria-labelledby="hx-t"><p class="hx-k">Datos reales de la edición anterior</p><h2 id="hx-t">El año pasado la ayuda se agotó en 100 días</h2><div class="hx-n" role="list"><div role="listitem"><b>100 días</b><span>del 13 de enero al 23 de abril de 2025, con el plazo abierto hasta el 31 de agosto</span></div><div role="listitem"><b>3.152</b><span>viviendas con ayuda, con 17.539 ventanas cambiadas</span></div><div role="listitem"><b>898 €</b><span>de ayuda media por vivienda</span></div></div><p>Este año el presupuesto es parecido (3,2 millones frente a 3,09) y, por primera vez, también pueden pedirla las comunidades de propietarios: <strong>puede agotarse antes</strong>. Con la ayuda media del año pasado, 3,2 millones dan para unas 3.500 viviendas (cálculo nuestro, no un dato oficial).</p><p>Las solicitudes abren el 13 de enero de 2027. Cuanto antes tengas la medición y el presupuesto hechos, antes puedes pedirla.</p><a class="hx-b" href="#pedir">Pedir mi medición gratis</a><small>Fuentes: Comunidad de Madrid, FENERCOM y BOCM. La ayuda no está garantizada: se concede por orden de solicitud y hasta agotar fondos.</small></section>
+<section class="hx" aria-labelledby="hx-t"><p class="hx-k">Datos reales de la edición anterior</p><h2 id="hx-t">En 2025 la ayuda se agotó en 100 días</h2><div class="hx-n" role="list"><div role="listitem"><b>100 días</b><span>del 13 de enero al 23 de abril de 2025, con el plazo abierto hasta el 31 de agosto</span></div><div role="listitem"><b>3.152</b><span>viviendas con ayuda, con 17.539 ventanas cambiadas</span></div><div role="listitem"><b>898 €</b><span>de ayuda media por vivienda</span></div></div><p>Este año el presupuesto es parecido (3,2 millones frente a 3,09) y, por primera vez, también pueden pedirla las comunidades de propietarios: <strong>puede agotarse antes</strong>. Con la ayuda media del año pasado, 3,2 millones dan para unas 3.500 viviendas (cálculo nuestro, no un dato oficial).</p><p>Las solicitudes abren el 13 de enero de 2027. Cuanto antes tengas la medición y el presupuesto hechos, antes puedes pedirla.</p><a class="hx-b" href="#pedir">Pedir mi medición gratis</a><small>Fuentes: Comunidad de Madrid, FENERCOM y BOCM. La ayuda no está garantizada: se concede por orden de solicitud y hasta agotar fondos.</small></section>
       <section id="tecnico" class="tec" aria-labelledby="tec-title">
         <div class="work-heading"><div><p class="eyebrow">Lo que no se ve</p><h2 id="tec-title">Lo que lleva por dentro tu ventana nueva.</h2></div></div>
         <div class="rayos" id="rayos">
@@ -92,7 +99,7 @@
         </div>
       </section>
       <section id="obras" class="work" aria-labelledby="obras-title">
-        <div class="work-heading"><div><p class="eyebrow">Del taller a casa</p><h2 id="obras-title">Así quedan instaladas.</h2></div><a class="ink-link" href="/trabajos">Ver los trabajos de AMS <span aria-hidden="true">↗︎</span></a></div>
+        <div class="work-heading"><div><p class="eyebrow">Del taller a casa</p><h2 id="obras-title">Así quedan instaladas.</h2></div><a class="ink-link" href="/trabajos">Ver los trabajos de AMS <span aria-hidden="true">→</span></a></div>
         <div class="gallery">
           <figure><img src="/img/obras/ventana-03.webp" width="1400" height="1050" loading="lazy" alt="Tres hojas blancas oscilobatientes instaladas por AMS"><figcaption>Tres hojas oscilobatientes <small>PVC blanco</small></figcaption></figure>
           <figure><img src="/img/obras/ventana-05.webp" width="788" height="1400" loading="lazy" alt="Ventana de dos hojas en acabado madera y cajón a juego"><figcaption>La calidez de la madera <small>PVC con persiana</small></figcaption></figure>
@@ -108,14 +115,14 @@
       <div class="pedir-botones">
         <a class="action" href="https://wa.me/34639788220?text=Hola%2C%20AMS%20Cerramientos.%20He%20visto%20la%20ayuda%20del%20Plan%20Renove%20y%20quiero%20pedir%20presupuesto%20y%20la%20medici%C3%B3n%20gratis." target="_blank" rel="noopener">Pedir medición por WhatsApp</a>
         <a class="action action-2" href="/contacto">Prefiero que me llaméis</a>
-        <a class="action action-2" href="/configurador?ayuda=1">Ver el precio de mis ventanas</a>
+        <a class="action action-2" href="/configurador?ayuda=1">Personalizar materiales y acabados</a>
         <p class="micro">Si prefieres llamar: <a href="tel:+34918833512">91 883 35 12</a></p>
       </div></div></section>
   </main>
-  <footer class="shell renove-foot"><div><strong>Condiciones de la ayuda</strong><p>La cuantía general es de 120 €/m² de vidrio instalado, con un máximo de 3.000 € por actuación. Se añaden 40 € por motor de persiana. En los municipios de la Sierra Oeste afectados por el incendio de julio, 180 €/m². Para propietarios empadronados en la Comunidad de Madrid. El importe que ves es orientativo: la concesión depende de que se cumplan los requisitos y de los fondos disponibles, y la decide la Comunidad de Madrid.</p><a href="https://www.comunidad.madrid/noticias/2026/12/08/comunidad-madrid-abre-nueva-convocatoria-ayudas-plan-renove-ventanas-dotada-3-millones-euros">Consultar la convocatoria de la Comunidad de Madrid ↗︎</a></div><p class="signature">AMS Cerramientos<br>Villalbilla · Corredor del Henares</p></footer>
-  <script src="/precio-renove.js?v=277" defer></script>
-  <script src="/contadores-renove.js?v=280" defer></script>
-  <script src="/ventanas-ayuda.js?v=280" defer></script>
+  <footer class="shell renove-foot"><div><strong>Condiciones de la ayuda</strong><p>La cuantía general es de 120 €/m² de vidrio instalado, con un máximo de 3.000 € por beneficiario. El mínimo es de 2 m² de vidrio sustituido. Se añaden 40 € por motor de persiana elegible. En las zonas de la Sierra Oeste incluidas en la convocatoria se aplican 180 €/m². El importe que ves es orientativo: la concesión depende de que se cumplan los requisitos y de los fondos disponibles, y la decide la Comunidad de Madrid.</p><a href="https://www.fenercom.com/actuacion/plan-renove-de-ventanas-2026/">Consultar la convocatoria de la Comunidad de Madrid →</a></div><p class="signature">AMS Cerramientos<br>Villalbilla · Corredor del Henares</p></footer>
+  <script src="/precio-renove.js?v=281" defer></script>
+  <script src="/contadores-renove.js?v=281" defer></script>
+  <script src="/ventanas-ayuda.js?v=281" defer></script>
   <script src="/cookies.js?v=c1a2026" defer></script><script src="/medicion.js?v=c1a2026" defer></script>
   <script src="/contador.js?v=c275" defer></script>
   <script src="/origen.js?v=1407" defer></script>
