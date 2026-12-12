@@ -43,7 +43,7 @@ type Redes = {
 };
 type FilaClarity = { clave: string; sesiones: number; rabia_pct: number | null; muertos_pct: number | null; vuelven_pct: number | null; vaiven_pct: number | null; scroll: number | null; activo: number | null };
 type FilaRebote = { clave: string; sesiones: number; interes: number; eventos: number; segundos: number };
-type RenoveAB = { variante:string; pagina:string; vistas:number; entradas:number; movil:number; tiempo_medio:number|null; rebote:number|null; calculadora:number; scroll25:number; scroll50:number; scroll90:number; whatsapp:number; llamadas:number; ga_sesiones:number|null; ga_rebote:number|null; solicitudes:number|null; clarity_sesiones:number|null; clarity_scroll:number|null; clarity_activo:number|null; clarity_clics_fallidos:number|null };
+type RenoveAB = { variante:string; pagina:string; vistas:number; entradas:number; movil:number; tiempo_medio:number|null; rebote:number|null; calculadora:number; scroll25:number; scroll50:number; scroll90:number; video?:number; whatsapp:number; llamadas:number; ga_sesiones:number|null; ga_rebote:number|null; solicitudes:number|null; clarity_sesiones:number|null; clarity_scroll:number|null; clarity_activo:number|null; clarity_clics_fallidos:number|null };
 type Detalle = {
   renoveAB?: RenoveAB[];
   estadoMedicion?: { ga:string; clarity:string };
@@ -2318,6 +2318,7 @@ function ComparativaRenove({filas,estado,cargando}:{filas:RenoveAB[];estado?:{ga
     {label:"Alcanzan el 25 %",key:"scroll25",group:"Contador propio"},
     {label:"Alcanzan el 50 %",key:"scroll50",group:"Contador propio"},
     {label:"Alcanzan el 90 %",key:"scroll90",group:"Contador propio"},
+    {label:"Ven el vídeo explicativo (solo A)",key:"video",group:"Contador propio"},
     {label:"Pulsaciones de WhatsApp",key:"whatsapp",group:"Contador propio"},
     {label:"Pulsaciones de llamar",key:"llamadas",group:"Contador propio"},
     {label:"Sesiones",key:"ga_sesiones",group:"GA4 (con permiso)"},

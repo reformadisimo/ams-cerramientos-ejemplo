@@ -150,7 +150,7 @@ export async function detalleReal(desde: string, hasta: string, soloCrm = false)
     const cl=clarity?.paginas.find(x=>x.clave===pagina);
     return {variante:i?"B":"A",pagina,vistas,entradas,movil:Number(v?.movil??0),
       tiempo_medio:vistas&&t?segundos/vistas:null,rebote:entradas&&t?100*Number(t.r??0)/entradas:null,
-      calculadora:paso("vh_calc"),scroll25:paso("vh_scroll25"),scroll50:paso("vh_scroll50"),scroll90:paso("vh_scroll90"),
+      calculadora:paso("vh_calc"),scroll25:paso("vh_scroll25"),scroll50:paso("vh_scroll50"),scroll90:paso("vh_scroll90"),video:paso("vh_video"),
       whatsapp:paso("contacto_wa"),llamadas:paso("contacto_tel"),
       ga_sesiones:ga?(g?.sesiones??0):null,ga_rebote:g?.sesiones?100*(1-g.interes/g.sesiones):null,solicitudes:ga?.contactos?.[pagina]??null,
       clarity_sesiones:clarity?.dias?(cl?.sesiones??0):null,clarity_scroll:cl?.scroll??null,clarity_activo:cl?.activo??null,clarity_clics_fallidos:cl?.muertos_pct??null};
