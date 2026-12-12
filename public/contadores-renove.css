@@ -112,7 +112,7 @@ body:has(.rc-viewer[open]){overflow:hidden}
   @keyframes rc-approach{from{transform:scale(1.07)}to{transform:scale(1)}}
   @keyframes rc-switch{from{opacity:0;transform:scale(1.035)}to{opacity:1;transform:scale(1)}}
   .rc .rc-enter img:first-child{animation:rc-approach 3.2s ease-out}
-  .rc .rc-frame img+img{animation:rc-switch .8s ease-out}
+  .rc .rc-show-cut .rc-frame::after{animation:rc-switch .45s ease-out}
   .rc .rc-frame{transition:transform .28s}
   .rc .rc-photo:hover .rc-frame{transform:scale(1.018)}
 }
@@ -133,4 +133,23 @@ body #ck{max-height:88dvh;overflow-y:auto}
   .renove .mast nav{gap:10px}
   .renove .mast nav a{font-size:12px}
   #resultado #rc-rate{font-size:12px}
+}
+
+.rc .rc-photo-settings{display:flex;justify-content:space-between;align-items:center;gap:6px;color:#425969;font-size:13px;font-weight:600;line-height:1.3;margin:-6px 0 6px}
+#ayuda .rc .rc-motion{color:#174c65;font:inherit;min-height:36px;padding:4px 2px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.rc .rc-show-cut .rc-frame::after{content:'';position:absolute;inset:0;background:white url('/img/cfg/perfil-pvc-confort.webp') center/contain no-repeat}
+.rc-viewer.rc-detail-open div{background:white}
+.rc-viewer.rc-detail-open img{height:min(274px,53dvh);object-fit:contain}
+.rc-viewer footer{gap:6px;flex-wrap:wrap}
+.rc-viewer footer span{margin-right:auto}
+.rc-viewer .rc-detail{background:#e2eef2;color:#12374d}
+.rc-viewer .rc-next[hidden]{display:none}
+.rc-verification a{color:inherit;text-underline-offset:3px;text-decoration:underline}
+#resultado .rc-verification{font-size:13px;line-height:1.5;text-align:center;margin:0 0 8px;color:inherit}
+#resultado .rc-verification a{display:inline;padding:0;font:inherit;font-weight:650}
+.renove .hero-intro strong,.hero .rc-maker{color:#ffd2ac;font-weight:750}
+@media(max-width:480px){
+  .rc-viewer footer{padding:9px}
+  .rc-viewer footer button{font-size:13px;padding:7px 10px}
+  .rc-viewer footer span{font-size:13px}
 }

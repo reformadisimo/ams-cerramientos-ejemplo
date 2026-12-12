@@ -22,47 +22,104 @@ window.contadoresRenove = function(root, report) {
   viewer.className='rc-viewer';
   viewer.setAttribute('aria-labelledby','rc-view-title');
   viewer.innerHTML=`<header><strong id="rc-view-title"></strong><button type="button" class="rc-close" autofocus aria-label="Cerrar foto">×</button></header>
-    <div><img alt=""></div><footer><span aria-live="polite"></span><button type="button" class="rc-next">Ver otra foto →</button></footer>`;
+    <div><img alt=""></div><footer><span aria-live="polite"></span><button type="button" class="rc-detail">Ver perfil</button><button type="button" class="rc-next">Otra foto →</button></footer>`;
   document.body.append(viewer);
   viewer.querySelector('.rc-close').onclick=()=>viewer.close();
   viewer.onclick=e=>{if(e.target===viewer)viewer.close();};
-  function showPhoto(id,name,w,h,index){
+  function showPhoto(id,name,w,h,index,detail){
     const show=()=>{
       const img=new Image();
-      img.src=path(shots[id][index]);img.alt='Ejemplo instalado de '+name.toLowerCase();
+      img.src=detail?profile:path(shots[id][index]);
+      img.alt=detail?'Sección de un perfil de PVC con doble vidrio':'Ejemplo instalado de '+name.toLowerCase();
+      viewer.classList.toggle('rc-detail-open',detail);
       viewer.querySelector('div').replaceChildren(img);
-      viewer.querySelector('footer span').textContent='Foto '+(index+1)+' de 2';
-      viewer.querySelector('.rc-next').onclick=()=>{index=1-index;show();};
+      byId('rc-view-title').textContent=detail?'Perfil de PVC con doble vidrio':name+' · '+w+' × '+h+' cm aprox.';
+      viewer.querySelector('footer span').textContent=detail?'Ejemplo de sección':'Foto '+(index+1)+' de 2';
+      viewer.querySelector('.rc-detail').textContent=detail?'Ver ventana':'Ver perfil';
+      viewer.querySelector('.rc-next').hidden=detail;
     };
-    byId('rc-view-title').textContent=name+' · '+w+' × '+h+' cm aprox.';
+    viewer.querySelector('.rc-next').onclick=()=>{index=1-index;show();};
+    viewer.querySelector('.rc-detail').onclick=()=>{detail=!detail;show();};
     show();viewer.showModal();
   }
-  // Una sola transición al entrar en pantalla. Detenerla si se está eligiendo.
-  const reveal='IntersectionObserver' in window && !navigator.connection?.saveData ?
-    new IntersectionObserver(records=>{
-      for(const {target:card,isIntersecting} of records){
-        if(!isIntersecting||reduced.matches)continue;
-        reveal.unobserve(card);
-        const zoom=card.querySelector('.rc-zoom'), frame=card.querySelector('.rc-frame');
-        if(!zoom||card.matches('.rc-active,:focus-within'))continue;
-        const second=new Image();
-        second.alt='';second.src=path(shots[card.dataset.model][1]);
-        frame.classList.add('rc-enter');
-        setTimeout(async()=>{
-          try{await second.decode();}catch{return;}
-          if(reduced.matches||viewer.open||card.matches('.rc-active,:focus-within,:hover'))return;
-          frame.append(second);
-          zoom.href=second.src;zoom.dataset.index='1';
-        },3000);
+  // Una tarjeta muestra el corte de PVC. El resto sigue mostrando las obras
+  // para poder comparar los modelos sin que se muevan todos a la vez.
+  const profile='/img/cfg/perfil-pvc-confort.webp';
+  const visible=new Set();
+  let active=null,cursor=0,timer=0,paused=reduced.matches||!!navigator.connection?.saveData;
+  const toggle=document.createElement('button');
+  toggle.type='button';
+  toggle.className='rc-motion';
+  function endProfile(advance){
+    if(!active)return;
+    const card=active;
+    active=null;
+    const zoom=card.querySelector('.rc-zoom');
+    card.classList.remove('rc-show-cut');
+    zoom.href=path(shots[card.dataset.model][Number(zoom.dataset.index)]);
+    if(!advance)return;
+    const next=1-Number(zoom.dataset.index);
+    const img=new Image();
+    img.alt='';img.src=path(shots[card.dataset.model][next]);
+    img.decode().then(()=>{
+      if(paused||active===card||viewer.open||!visible.has(card)||busy(card))return;
+      card.querySelector('.rc-frame').replaceChildren(img);
+      zoom.href=img.src;zoom.dataset.index=String(next);
+    }).catch(()=>{});
+  }
+  function busy(card){
+    return card.matches('.rc-active,:focus-within')||
+      (matchMedia('(hover:hover)').matches&&card.matches(':hover'));
+  }
+  function schedule(){
+    clearTimeout(timer);
+    if(paused||document.hidden||viewer.open||!visible.size){
+      endProfile(false);return;
+    }
+    timer=setTimeout(()=>{
+      if(active){
+        endProfile(true);
+      }else{
+        const cards=[...grid.children];
+        for(let i=0;i<cards.length;i++){
+          const card=cards[cursor++%cards.length];
+          if(!visible.has(card)||busy(card))continue;
+          active=card;
+          card.classList.add('rc-show-cut');
+          card.querySelector('.rc-zoom').href=profile;
+          break;
+        }
       }
-    },{threshold:.4}):null;
+      schedule();
+    },active?2200:1800);
+  }
+  function setPause(value){
+    paused=value;
+    toggle.textContent=paused?'Activar fotos':'Pausar fotos';
+    schedule();
+  }
+  toggle.onclick=()=>setPause(!paused);
+  reduced.addEventListener('change',()=>{if(reduced.matches)setPause(true);});
+  viewer.addEventListener('close',schedule);
+  document.addEventListener('visibilitychange',schedule);
+  const reveal='IntersectionObserver' in window?new IntersectionObserver(records=>{
+    for(const {target:card,intersectionRatio} of records){
+      if(intersectionRatio>=.5){
+        visible.add(card);
+        if(!paused)card.querySelector('.rc-frame').classList.add('rc-enter');
+      }else visible.delete(card);
+    }
+    if(!visible.has(active))endProfile(false);
+    schedule();
+  },{threshold:[0,.5]}):null;
   function picture(card,id,name,w,h){
     const zoom=card.querySelector('.rc-zoom');
     card.dataset.model=id;
     zoom.onclick=event=>{
       if(!viewer.showModal||event.ctrlKey||event.metaKey||event.shiftKey)return;
       event.preventDefault();
-      showPhoto(id,name,w,h,Number(zoom.dataset.index));
+      showPhoto(id,name,w,h,Number(zoom.dataset.index),active===card);
+      schedule();
     };
     reveal?.observe(card);
   }
@@ -125,6 +182,13 @@ window.contadoresRenove = function(root, report) {
     select.onchange=()=>update(true);
     return entry;
   }
+  if(reveal){
+    const motion=document.createElement('div');
+    motion.className='rc-photo-settings';
+    motion.append('Ventanas y perfil de PVC',toggle);
+    grid.before(motion);
+    setPause(paused);
+  }
   models.forEach(args=>make(...args));
   function extra(){return make(null,'Medida '+(entries.length-5),0,0);}
   extra();
@@ -137,6 +201,7 @@ window.contadoresRenove = function(root, report) {
       const n=Math.max(0,Math.min(100,Math.floor(+e.qty.value)));
       e.minus.disabled=n===0;e.plus.disabled=n===100;
       e.card.classList.toggle('rc-active',n>0);
+      if(n&&active===e.card)endProfile(false);
       e.motor.hidden=!n;
       const previous=+e.select.value;
       if(e.select.options.length!==n+1){
