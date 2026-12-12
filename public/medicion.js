@@ -1,6 +1,7 @@
 /* Medicion de visitas de AMS Cerramientos con Google Analytics 4 y Microsoft Clarity.
    Reglas:
    - No se carga NADA de Google hasta que la persona acepta las cookies de medicion.
+   - Los anuncios (remarketing de Google Ads) solo se activan si ademas se acepta la casilla Publicidad: sin ella, Google no recibe senales de anuncios.
    - Solo funciona en el dominio real (amscerramientos.es): en pruebas y demos no manda datos.
    - El ID de medicion esta en un unico sitio: la constante ID. */
 (function () {
@@ -13,6 +14,16 @@
   function permitido() {
     try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return !!(v && v.medicion === true); } catch (e) { return false; }
   }
+  function publicidad() {
+    try { var v = JSON.parse(localStorage.getItem(KEY) || 'null'); return !!(v && v.publicidad === true); } catch (e) { return false; }
+  }
+  var adsActivo = false;
+  function activarAds() {
+    if (adsActivo || !cargado || !publicidad()) return;
+    adsActivo = true;
+    gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+    gtag('config', ID, { anonymize_ip: true, allow_google_signals: true, allow_ad_personalization_signals: true });
+  }
   function enDominioReal() { return HOSTS.indexOf(location.hostname) !== -1; }
 
   window.dataLayer = window.dataLayer || [];
@@ -24,8 +35,10 @@
     var s = document.createElement('script');
     s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
     document.head.appendChild(s);
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
     gtag('js', new Date());
     gtag('config', ID, { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+    activarAds();
     // Microsoft Clarity (mapas de calor y grabaciones), proyecto «AMS Cerramientos» (2-nov-2026). Mismas reglas: con permiso y en el dominio real.
     (function (c, l, a, r, i, t, y) {
       c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
@@ -61,6 +74,6 @@
     window.amsEvento('form_submit', { formulario: f.id, pagina: location.pathname });
   }, true);
 
-  window.addEventListener('ams-cookies', cargar);
+  window.addEventListener('ams-cookies', function () { cargar(); activarAds(); });
   cargar();
 })();
