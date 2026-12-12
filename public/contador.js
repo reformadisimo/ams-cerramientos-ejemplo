@@ -109,6 +109,8 @@
     };
     window.addEventListener('scroll', prof, { passive: true });
     document.addEventListener('input', function (e) { if (e.target && e.target.closest && e.target.closest('#ayuda')) paso('vh_calc'); }, true);
+    // Reproducción del vídeo explicativo (el que tiene controles; los de fondo no cuentan). Una vez por visita.
+    document.addEventListener('play', function (e) { if (e.target && e.target.matches && e.target.matches('video[controls]')) paso('vh_video'); }, true);
     document.addEventListener('click', function (e) { if (e.target && e.target.closest && e.target.closest('#ayuda button, #ayuda .mas, #ayuda .menos')) paso('vh_calc'); }, true);
   }
   document.addEventListener('visibilitychange', function () {

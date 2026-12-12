@@ -93,3 +93,4 @@
 @media(max-width:720px){.rx-body{grid-template-columns:1fr;gap:14px}.rx-img{aspect-ratio:4/3}}@media(prefers-reduced-motion:reduce){.rx-img img{transition:none}}
 /* v274: el panel oscuro de la calculadora no deja hueco negro arriba; el resultado queda arriba y acompaña al bajar */
 .calc.estimate{overflow:clip}.calc .receipt{justify-content:flex-start}.calc .receipt-in{position:sticky;top:84px;width:100%}
+.calc .receipt-in>.action{display:block;text-align:center;margin:18px 0 6px;padding:15px 19px;line-height:1.3}.calc .receipt-in>.cta-sub{margin:0 0 4px;font-size:.82rem;color:#d4dde2;text-align:center}
