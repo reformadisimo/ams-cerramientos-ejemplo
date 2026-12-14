@@ -32,17 +32,18 @@
 @media(prefers-reduced-motion:reduce){.window-photo img{transition:none}html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="/contadores-renove.css?v=286">
+<link rel="stylesheet" href="/llamada-renove.css?v=294">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="top"><div class="wrap header"><a href="https://www.amscerramientos.es/" class="logo" aria-label="AMS Cerramientos"><img src="/img/logo-ams-blanco.svg" alt="AMS Cerramientos" width="142" height="45"><span class="logo-fallback" aria-hidden="true">AMS<small>CERRAMIENTOS</small></span></a><a class="rc-nav" href="#ayuda" data-event="calculator_cta" data-location="header">Calcular ayuda ↓</a><a class="phone" href="tel:+34918833512" data-event="phone_click" data-location="header">91 883 35 12</a></div></header>
-<div class="urgent" id="urgency-banner">Encarga ya: se fabrican en un mes · Solicitud de ayuda desde el 13 de enero de 2027 · Fondos limitados</div>
+<div class="urgent" id="urgency-banner">Solicitudes desde el 13 de enero de 2027 · Fondos limitados</div>
 <main id="contenido">
 <section class="hero">
  <div class="wrap hero-grid">
   <div><span class="eyebrow">Plan Renove Ventanas 2026 · Comunidad de Madrid</span>
    <h1><strong>Hasta 3.000 € de ayuda</strong> para cambiar tus ventanas.</h1>
-   <p>Somos fabricantes oficiales de ventanas con sistemas <strong class="rc-maker">Kömmerling</strong>. Medimos gratis, instalamos y tramitamos tu ayuda.</p>
+   <p>Somos fabricantes oficiales de ventanas con sistemas <strong class="rc-maker">Kömmerling</strong>. Medimos gratis, instalamos y tramitamos tu solicitud del Plan Renove.</p>
    <a class="btn primary" href="#ayuda" data-event="calculator_cta" data-location="hero">Calcular precio y ayuda <span aria-hidden="true">→</span></a>
    <span class="micro">Gratis · En menos de un minuto · Sin datos personales</span>
   </div>
@@ -71,7 +72,18 @@
    <p class="result-head" id="resultado-title">Tu ayuda orientativa</p>
    <div class="amount-card" aria-live="polite" aria-atomic="true"><div class="rc-number"><output id="amount">—</output></div><p id="amount-copy">Añade tus ventanas para calcularla.</p><p id="rc-rate" hidden></p></div>
    <p class="micro" id="price-note" hidden>Para calcular el precio necesitamos el ancho y el alto. Con los m² de vidrio solo podemos estimar la ayuda.</p><div id="precio" aria-live="polite" hidden></div>
-   <a class="btn whatsapp wa-link" href="https://wa.me/34639788220" target="_blank" rel="noopener" data-event="whatsapp_click" data-location="calculator">Pedir presupuesto por WhatsApp</a>
+   <section id="llamada-renove" hidden aria-labelledby="rn-title">
+    <h3 id="rn-title">¿Revisamos tu ayuda?</h3>
+    <form id="rn-form" method="post" data-clarity-mask="true">
+      <p>Te llamamos para comprobar los requisitos y preparar tu presupuesto sin compromiso. Si cambias tus ventanas con AMS, tramitamos tu solicitud.</p>
+      <label>Nombre<input name="rnNombre" autocomplete="given-name" maxlength="80" required></label>
+      <label>Teléfono<input name="rnTelefono" type="tel" autocomplete="tel" maxlength="22" required></label>
+      <label class="rn-ok"><input type="checkbox" required><span>Acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a></span></label>
+      <button type="submit">Quiero que me llaméis</button>
+    </form>
+    <p role="status"></p>
+   </section>
+   <a class="btn whatsapp wa-link" href="https://wa.me/34639788220" target="_blank" rel="noopener" data-location="calculator">Pedir presupuesto por WhatsApp</a>
    <p class="cta-sub" style="margin:0 0 12px;font-size:13px;color:#52606d;text-align:center">Medición gratuita y sin compromiso. Revisa el mensaje antes de enviarlo.</p>
    <a class="btn outline" href="/contacto" id="result-cta" data-event="contact_form_click" data-location="calculator">Prefiero que me llaméis →</a>
    <p class="rc-verification">AMS · <a href="https://www.kommerling.es/red-oficial/madrid/villalbilla/ams-cerramientos" target="_blank" rel="noopener noreferrer">Ver ficha oficial en Kömmerling</a></p>
@@ -96,7 +108,7 @@
 <div><blockquote>“Encantados con su trabajo. El mejor presupuesto con diferencia, muy profesionales, cumplieron con los tiempos y en la instalación se fijaron en cada detalle para que quedara como queríamos. Gracias!!”<cite>Laura D. · Google · 5/5</cite></blockquote>
 <blockquote>“Excelente trabajo, materiales y acabados, muy profesionales, sin duda los mejores de toda la zona y con precios muy competitivos. Lo recomiendo al 100%”<cite>Rafael O. · Google · 5/5</cite></blockquote></div></div>
 <div class="gallery"><img src="/img/obras/ventana-03.webp" alt="Instalación de ventana AMS, ejemplo 1" loading="lazy" width="400" height="300"><img src="/img/obras/ventana-05.webp" alt="Instalación de ventana AMS, ejemplo 2" loading="lazy" width="400" height="300"><img src="/img/obras/ventana-07.webp" alt="Instalación de ventana AMS, ejemplo 3" loading="lazy" width="400" height="300"></div><a class="btn outline" href="/trabajos" data-event="works_click" data-location="gallery">Ver más trabajos reales →</a></div></section>
-<section class="section contact" id="medicion"><div class="wrap contact-grid"><div><span class="eyebrow">EL SIGUIENTE PASO, SIN COMPROMISO</span><h2>Quiero saber cuánto me costaría de verdad.</h2><p class="intro">Te ayudamos a comprobar si tu vivienda y tus ventanas pueden cumplir los requisitos del Plan Renove.</p><ul class="contact-list"><li>Medición gratuita y sin compromiso</li><li>Presupuesto personalizado por escrito</li><li>Fabricación e instalación propias</li><li>Información para preparar tu expediente</li></ul></div><div class="contact-box"><h3>Pide tu medición gratuita</h3><p>Elige cómo prefieres hablar con nosotros. Si has calculado la ayuda, WhatsApp incluirá tu estimación.</p><a class="btn primary wa-link" href="https://wa.me/34639788220" target="_blank" rel="noopener" data-event="whatsapp_click" data-location="contact">Pedir mi medición por WhatsApp →</a><a class="btn outline" href="tel:+34918833512" data-event="phone_click" data-location="contact">Llamar al 91 883 35 12</a><a class="btn outline" href="/contacto" data-event="contact_form_click" data-location="contact">Prefiero que me llaméis</a><p class="micro" style="margin:3px 0 0">Contactar no reserva ni garantiza una subvención.</p></div></div></section>
+<section class="section contact" id="medicion"><div class="wrap contact-grid"><div><span class="eyebrow">EL SIGUIENTE PASO, SIN COMPROMISO</span><h2>Quiero saber cuánto me costaría de verdad.</h2><p class="intro">Te ayudamos a comprobar si tu vivienda y tus ventanas pueden cumplir los requisitos del Plan Renove.</p><ul class="contact-list"><li>Medición gratuita y sin compromiso</li><li>Presupuesto personalizado por escrito</li><li>Fabricación e instalación propias</li><li>Información para preparar tu expediente</li></ul></div><div class="contact-box"><h3>Pide tu medición gratuita</h3><p>Elige cómo prefieres hablar con nosotros. Si has calculado la ayuda, WhatsApp incluirá tu estimación.</p><a class="btn primary wa-link" href="https://wa.me/34639788220" target="_blank" rel="noopener" data-location="contact">Pedir mi medición por WhatsApp →</a><a class="btn outline" href="tel:+34918833512" data-event="phone_click" data-location="contact">Llamar al 91 883 35 12</a><a class="btn outline" href="/contacto" data-event="contact_form_click" data-location="contact">Prefiero que me llaméis</a><p class="micro" style="margin:3px 0 0">Contactar no reserva ni garantiza una subvención.</p></div></div></section>
 <section class="section"><div class="wrap faq"><h2>Resolvemos tus dudas</h2><p class="intro">La información esencial del nuevo Plan Renove de Ventanas de Madrid.</p>
 <details><summary>¿Quién puede solicitar la ayuda?</summary><p>Entre los posibles beneficiarios están los propietarios de viviendas empadronados en la Comunidad de Madrid y las comunidades de propietarios, siempre que cumplan las condiciones oficiales.</p></details>
 <details><summary>¿Cuánto dinero puedo recibir?</summary><p>La cuantía general es de 120 € por m² de vidrio instalado, más 40 € por motor de persiana subvencionable, hasta 3.000 € por beneficiario. En zonas elegibles afectadas por incendios, el importe del vidrio asciende a 180 € por m². Debe sustituirse un mínimo de 2 m² de vidrio y cumplir los requisitos técnicos y económicos.</p></details>
@@ -107,10 +119,10 @@
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><p><strong>AMS Cerramientos</strong> · Villalbilla, Madrid · 91 883 35 12</p><p style="margin-top:8px"><a href="https://www.amscerramientos.es/">Página principal</a><a href="/contacto">Contacto</a><a href="/cookies">Cookies</a><a href="/cookies" data-ck-open>Configurar cookies</a><a href="https://www.fenercom.com/actuacion/plan-renove-de-ventanas-2026/" target="_blank" rel="noopener">Fuente oficial FENERCOM</a></p><p style="margin-top:8px">Simulador informativo. Calcula una estimación, no sustituye la medición profesional ni acredita el derecho a la ayuda.</p></div></footer>
-<nav class="mobile-cta" aria-label="Acciones rápidas"><a id="sticky-cta" class="btn primary" href="#ayuda" data-event="calculator_cta" data-location="sticky">Calcular mi ayuda →</a><a class="sticky-whatsapp wa-link" href="https://wa.me/34639788220" target="_blank" rel="noopener" aria-label="Escribir a AMS por WhatsApp" data-event="whatsapp_click" data-location="sticky">WhatsApp</a></nav>
+<nav class="mobile-cta" aria-label="Acciones rápidas"><a id="sticky-cta" class="btn primary" href="#ayuda" data-event="calculator_cta" data-location="sticky">Calcular mi ayuda →</a><a class="sticky-whatsapp wa-link" href="https://wa.me/34639788220" target="_blank" rel="noopener" aria-label="Escribir a AMS por WhatsApp" data-location="sticky">WhatsApp</a></nav>
 
 <script src="/precio-renove.js?v=281"></script>
-<script src="/contadores-renove.js?v=282"></script>
+<script src="/contadores-renove.js?v=293"></script>
 <script>
 (() => {
 'use strict';
@@ -145,7 +157,7 @@ film.addEventListener('pause',()=>{filmButton.textContent='Ver vídeo';filmButto
 film.addEventListener('error',()=>{film.classList.remove('has-played');filmButton.textContent='Ver vídeo';});
 filmButton.addEventListener('click',()=>{if(film.paused){userPaused=false;startFilm();}else{userPaused=true;film.pause();}});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, saveData=navigator.connection?.saveData===true;
-if(!reduce&&!saveData){
+if(!reduce&&!saveData&&!matchMedia('(max-width: 760px)').matches){
  if('IntersectionObserver' in window){let io=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!userPaused&&!document.hidden)startFilm();else if(!film.paused)film.pause();},{threshold:.2});io.observe(film.parentElement);}
  else startFilm();
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&!film.paused)film.pause();else if(!document.hidden&&!userPaused&&film.parentElement.getBoundingClientRect().bottom>0&&film.parentElement.getBoundingClientRect().top<innerHeight)startFilm();});
@@ -157,5 +169,6 @@ updateCountdown();
 <script src="/medicion.js?v=c290" defer></script>
 <script src="/contador.js?v=c282" defer></script>
 <script src="/origen.js?v=c292" defer></script>
+<script defer src="/llamada-renove.js?v=294"></script>
 </body>
 </html>

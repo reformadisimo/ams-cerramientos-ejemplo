@@ -44,7 +44,7 @@
     boton.addEventListener('click', function () { if (film.paused) film.play().catch(est); else film.pause(); });
     film.addEventListener('play', est); film.addEventListener('pause', est);
     red.addEventListener('change', function () { if (red.matches) film.pause(); });
-    if (!red.matches) film.play().catch(est);
+    if (!red.matches && !navigator.connection?.saveData && !matchMedia('(max-width: 760px)').matches) film.play().catch(est);
   }
 
 })();
