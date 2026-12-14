@@ -232,8 +232,8 @@ function vista(){
    if(filtro==='marcha'&&!['nuevo','hablado','visita','presupuesto'].includes(x.est))return false;
    if(filtro==='si'&&x.est!=='si')return false;
    if(filtro==='no'&&x.est!=='no')return false;
-   return !q||(x.nombre+' '+(x.tel||'')+' '+(x.zona||'')+' '+(x.origen||'')).toLowerCase().includes(q.toLowerCase())});
-  h='<div class="busca">'+ic('lupa')+'<input class="t" id="q" placeholder="Nombre, teléfono o pueblo" value="'+esc(q)+'"></div>'+
+   return busca(x,q)});
+  h='<div class="busca">'+ic('lupa')+'<input class="t" id="q" placeholder="Nombre, teléfono, pueblo o nota" value="'+esc(q)+'"></div>'+
    '<div class="seg">'+[['todos','Todos'],['marcha','En marcha'],['si','Contratados'],['no','No salió']].map(s=>'<button data-fl="'+s[0]+'"'+(filtro===s[0]?' class="on"':'')+'>'+s[1]+'</button>').join('')+'</div>'+
    (a.length?a.map(x=>card(x,false)).join(''):'<div class="vacio">'+ic('lupa')+'No hay nadie así.</div>');
  }
@@ -348,6 +348,14 @@ function nuevo(){
 }
 
 // ---------- guardar en la agenda del movil (tarjeta de contacto .vcf) ----------
+function busca(x,q){
+ const f=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),w=f(q).trim();
+ if(!w)return true;
+ const dig=w.replace(/\D/g,''),tel=String(x.tel||'').replace(/\D/g,'');
+ if(dig.length>=3&&dig.length===w.replace(/[\s+\-().]/g,'').length&&tel.includes(dig.slice(-9)))return true;
+ const t=f([x.nombre,x.tel,x.zona,x.origen,x.pide,x.correo,x.dir,x.motivo,x.quien].concat((x.h||[]).map(e=>e.x)).join(' '));
+ return w.split(/\s+/).every(p=>t.includes(p));
+}
 function guardaEnMovil(x){
  const vc=t=>String(t||'').replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n');
  const n=String(x.nombre||'').trim()||'Contacto AMS',d=String(x.tel||'').replace(/\D/g,'').slice(-9);
@@ -370,7 +378,7 @@ function ficha(id){
   const idx=orden.indexOf(x.est),cerrado=x.est==='si'||x.est==='no';
   let h=cab('¿Cómo va con '+esc(nombre(x))+'?',esc(t.k?t.n:'')+(x.zona?(t.k?' · ':'')+esc(x.zona):'')+(t.k||x.zona?' · ':'')+'entró '+cuando(x.f));
   h+='<div class="caja" style="margin-top:8px">'+ic(o.i)+' <b>'+esc(x.origen||o.n)+'</b>'+(x.pide?'<br>Pide: '+esc(x.pide):'')+'</div>';
-  if(tl)h+='<div class="acts"><a href="tel:'+tl+'">'+ic('tel')+'Llamar</a><a class="wa" href="https://wa.me/34'+tl.slice(-9)+'?text='+encodeURIComponent('Hola '+nombre(x)+', soy '+D.yo+' de AMS Cerramientos. ')+'" target="_blank" rel="noopener">'+WA+'WhatsApp</a></div>';
+  if(tl)h+='<div class="acts"><a href="tel:'+tl+'">'+ic('tel')+'Llamar</a><a class="wa" href="https://wa.me/34'+tl.slice(-9)+'?text='+encodeURIComponent('Hola '+nombre(x)+', soy '+D.yo+' de AMS Cerramientos. ')+'" target="_blank" rel="noopener">'+WA+'WhatsApp</a><a class="wa chat" href="https://wa.me/34'+tl.slice(-9)+'" target="_blank" rel="noopener">'+WA+'Ver chat</a></div>';
   const mapa=x.dir?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.dir+(x.zona?', '+x.zona:'')):'';
   h+='<div class="datos">'+(x.correo?'<a href="mailto:'+esc(x.correo)+'">'+ic('arroba')+esc(x.correo)+'</a>':'')+(x.dir?'<a href="'+mapa+'" target="_blank" rel="noopener">'+ic('mapa')+esc(x.dir)+(x.zona?', '+esc(x.zona):'')+'<span class="ir">Cómo llegar</span></a>':'')+(tl.length>=9?'<button class="peq" id="gtel">'+ic('persona')+'Guardar en mi móvil</button>':'')+'<button class="peq" id="fdat">'+ic('lapiz')+(x.tel&&x.correo&&x.dir?'Cambiar datos':'Añadir '+[!x.tel?'teléfono':'',!x.correo?'correo':'',!x.dir?'dirección':''].filter(Boolean).join(', '))+'</button></div>';
   h+='<label class="l">Marca lo que ya has hecho</label>';

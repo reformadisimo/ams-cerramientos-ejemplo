@@ -34,6 +34,8 @@ h2 .n{background:var(--or);color:#fff;border-radius:12px;padding:1px 9px;font-si
 .acts{display:flex;gap:8px;margin-top:12px}
 .acts a,.acts button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;border-radius:12px;padding:12px;font-weight:700;color:#fff;background:var(--navy2);border:0;font-size:.98rem;min-height:48px}
 .acts .wa{background:var(--wa)}
+.acts a,.acts button{white-space:nowrap;gap:5px}
+.acts .chat{flex:0 0 auto;padding-left:14px;padding-right:14px}
 .preg{margin-top:12px;background:var(--am);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .preg span{flex:1;font-size:.95rem;min-width:120px}
 .preg button{border:0;border-radius:10px;padding:9px 13px;font-weight:700;background:#fff;color:var(--navy)}
