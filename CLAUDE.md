@@ -9,6 +9,8 @@
 
 ## Avisos
 
+- 2026-12-14 (ams·v299): BOTÓN «GUARDAR EN MI MÓVIL» EN LA FICHA DE CONTACTO (Javi, por correo del 14-dic: «necesitaría un botón, en contactos, para grabar el contacto, en vez de escribirlo»; Ig: «hazlo, y dile que no sabemos si es exactamente lo que quiere»). INTERPRETACIÓN, NO CONFIRMADA: «grabar el contacto» = guardar nombre y teléfono en la agenda del móvil; la otra lectura posible es apuntar a alguien con un solo botón en vez de los cuatro pasos de «Apuntar a alguien» (pendiente de preguntárselo a Javi). `public/crm/app.js` (`?v=6` en `mis-contactos` y en `guia-javi/crm-movil`): nueva función `guardaEnMovil(x)` y botón `#gtel` en la ficha (solo si hay teléfono de 9 cifras o más) que descarga una tarjeta `.vcf` (nombre, teléfono con +34, correo si lo hay y nota «Contacto de AMS Cerramientos. Pide: …»); nada se envía a ningún servidor, se genera en el móvil. Probado con Playwright en la versión de ejemplo (390 px): descarga `Pilar Romero.vcf` con el contenido correcto y sin errores de JS. SIN PROBAR en un móvil real: en iPhone y Android lo normal es que al abrir el archivo descargado salga «Añadir contacto»; si Javi lo ve en dos toques o no le sale, ajustar. Coste 0. Para revertir, git revert.
+
 - 2026-12-14 (ams·v297) Barra móvil WhatsApp, Chat 24 h y Que me llamen en web general y blog. En calculadora, antes del primer paso. Sin barra nueva en landings. Atajos a #calcula y #requisitos. Eventos GA4 ams_chat_* con consentimiento. Reintento por respuesta vacía, registro antes de cerrar y límite de espera en cliente.
 
 - 2026-12-14 (ams·v296): tipografía local en el aviso de cookies de A para evitar saltos por carga de fuentes. Sin cambios en consentimiento.

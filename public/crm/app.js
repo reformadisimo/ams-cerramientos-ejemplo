@@ -347,6 +347,20 @@ function nuevo(){
  pinta();
 }
 
+// ---------- guardar en la agenda del movil (tarjeta de contacto .vcf) ----------
+function guardaEnMovil(x){
+ const vc=t=>String(t||'').replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n');
+ const n=String(x.nombre||'').trim()||'Contacto AMS',d=String(x.tel||'').replace(/\D/g,'').slice(-9);
+ const L=['BEGIN:VCARD','VERSION:3.0','N:;'+vc(n)+';;;','FN:'+vc(n)];
+ if(d.length===9)L.push('TEL;TYPE=CELL:+34'+d);
+ if(x.correo)L.push('EMAIL:'+vc(x.correo));
+ L.push('NOTE:'+vc('Contacto de AMS Cerramientos'+(x.pide?'. Pide: '+x.pide:'')),'END:VCARD');
+ const b=new Blob([L.join('\r\n')+'\r\n'],{type:'text/vcard;charset=utf-8'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(b);a.download=n.replace(/[^\wáéíóúüñÁÉÍÓÚÜÑ \-]/g,'').trim()+'.vcf';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ vibra();aviso('Ábrelo y pulsa «Añadir contacto»','check');
+}
+
 // ---------- ficha ----------
 function ficha(id){
  const x=buscar(id);if(!x)return;
@@ -358,7 +372,7 @@ function ficha(id){
   h+='<div class="caja" style="margin-top:8px">'+ic(o.i)+' <b>'+esc(x.origen||o.n)+'</b>'+(x.pide?'<br>Pide: '+esc(x.pide):'')+'</div>';
   if(tl)h+='<div class="acts"><a href="tel:'+tl+'">'+ic('tel')+'Llamar</a><a class="wa" href="https://wa.me/34'+tl.slice(-9)+'?text='+encodeURIComponent('Hola '+nombre(x)+', soy '+D.yo+' de AMS Cerramientos. ')+'" target="_blank" rel="noopener">'+WA+'WhatsApp</a></div>';
   const mapa=x.dir?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.dir+(x.zona?', '+x.zona:'')):'';
-  h+='<div class="datos">'+(x.correo?'<a href="mailto:'+esc(x.correo)+'">'+ic('arroba')+esc(x.correo)+'</a>':'')+(x.dir?'<a href="'+mapa+'" target="_blank" rel="noopener">'+ic('mapa')+esc(x.dir)+(x.zona?', '+esc(x.zona):'')+'<span class="ir">Cómo llegar</span></a>':'')+'<button class="peq" id="fdat">'+ic('lapiz')+(x.tel&&x.correo&&x.dir?'Cambiar datos':'Añadir '+[!x.tel?'teléfono':'',!x.correo?'correo':'',!x.dir?'dirección':''].filter(Boolean).join(', '))+'</button></div>';
+  h+='<div class="datos">'+(x.correo?'<a href="mailto:'+esc(x.correo)+'">'+ic('arroba')+esc(x.correo)+'</a>':'')+(x.dir?'<a href="'+mapa+'" target="_blank" rel="noopener">'+ic('mapa')+esc(x.dir)+(x.zona?', '+esc(x.zona):'')+'<span class="ir">Cómo llegar</span></a>':'')+(tl.length>=9?'<button class="peq" id="gtel">'+ic('persona')+'Guardar en mi móvil</button>':'')+'<button class="peq" id="fdat">'+ic('lapiz')+(x.tel&&x.correo&&x.dir?'Cambiar datos':'Añadir '+[!x.tel?'teléfono':'',!x.correo?'correo':'',!x.dir?'dirección':''].filter(Boolean).join(', '))+'</button></div>';
   h+='<label class="l">Marca lo que ya has hecho</label>';
   PASOS.forEach((p,i)=>{const k=i+1;const hecho=cerrado||idx>=k,sig=!cerrado&&idx===k-1;
    h+='<button class="paso'+(hecho?' hecho':sig?' sig':'')+'" data-p="'+p.k+'"><div class="ic">'+ic(hecho?'check':p.i)+'</div><div><b>'+p.n+'</b><small>'+p.d+'</small></div>'+(sig?'<span class="tag">Siguiente</span>':'')+'</button>'});
@@ -383,6 +397,7 @@ function ficha(id){
   if($('fimp')){const m=()=>{const v=+$('fimp').value.replace(/\D/g,'');$('fmed').textContent=v&&D.media?'Está '+txtRel(Math.round(v/D.media*100))+'. Nosotros solo vemos ese porcentaje, no la cifra.':'La cifra se queda en tu móvil.'};$('fimp').oninput=m;m();$('fimpok').onclick=()=>{const v=+$('fimp').value.replace(/\D/g,'');if(!v)return;A.importe(x,v);vibra();aviso('Guardado. La cifra solo la ves tú.','check');vista()}}
   if($('fmot'))chipsVivos('fmot',v=>{A.cambiar(x,{motivo:v},'Motivo: '+v.toLowerCase());vibra();aviso('Guardado','check');vista()});
   if($('fq'))chipsVivos('fq',v=>{A.cambiar(x,{quien:v});vibra();aviso('Lo lleva '+v,'check')});
+  if($('gtel'))$('gtel').onclick=()=>guardaEnMovil(x);
   $('fdat').onclick=()=>{const b=$('fdat');b.outerHTML='<div class="caja" id="fdatc"><label class="l" style="margin-top:0">Teléfono</label><input class="t" id="dtel" inputmode="tel" value="'+esc(x.tel||'')+'"><label class="l">Correo electrónico</label><input class="t" id="dcor" type="email" inputmode="email" value="'+esc(x.correo||'')+'"><label class="l">Pueblo</label><input class="t" id="dzon" value="'+esc(x.zona||'')+'"><label class="l">Dirección de la obra</label><input class="t" id="ddir" value="'+esc(x.dir||'')+'" placeholder="Calle y número"><button class="big verde" id="ddok" style="margin-top:14px">'+ic('check')+'Guardar datos</button></div>';
    $('ddok').onclick=()=>{const c={tel:$('dtel').value.trim(),correo:$('dcor').value.trim(),zona:$('dzon').value.trim(),dir:$('ddir').value.trim()};if(c.correo&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.correo)){$('dcor').style.borderColor='var(--ko)';$('dcor').focus();return}A.cambiar(x,c,'Datos actualizados');vibra();aviso('Datos guardados','check');pinta();vista()}};
   $('fntok').onclick=()=>{const v=$('fnt').value.trim();if(!v)return;A.cambiar(x,{},v);vibra();aviso('Nota guardada','check');pinta()};
