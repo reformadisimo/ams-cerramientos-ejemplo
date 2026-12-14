@@ -246,6 +246,7 @@ window.contadoresRenove = function(root, report) {
     callbackText='Me gustaría que me llamarais para cambiar mis ventanas.'+selection;
     whatsApp='https://wa.me/34639788220?text='+encodeURIComponent(message);
     document.querySelectorAll('a[href^="https://wa.me/34639788220"]').forEach(link=>link.href=whatsApp);
+    byId('resultado').dataset.resumen=callbackText+(outside?' Fuera de la Comunidad de Madrid.':incomplete?' Medidas pendientes de confirmar.':'');
     summary=count?(valid?units+' · '+amount+' de ayuda':!incomplete&&!outside?surface(area)+' m² de vidrio · Mínimo 2 m²':units+' · Ver detalle'):'';
     updateBar();
     byId('zone-note').hidden=!special;
@@ -281,7 +282,7 @@ window.contadoresRenove = function(root, report) {
         a.href='#ayuda';
         a.textContent=atResult&&summary?'Editar mi selección ↑':'Calcular mi ayuda →';
       }else{
-        a.href=contact;a.textContent='Pedir presupuesto gratis →';
+        a.href=document.querySelector('#llamada-renove:not([hidden])')?'#llamada-renove':contact;a.textContent='Pedir presupuesto gratis →';
       }
     }
     if(!variantB){
