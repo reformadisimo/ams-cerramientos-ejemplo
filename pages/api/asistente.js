@@ -38,11 +38,12 @@ async function guarda(cid, rol, contenido, pagina) {
   const key = process.env.AMS_SUPABASE_KEY || 'sb_publishable_rkrwbrgbW_ebOtWTSoY_mA_LZu8SsT5';
   if (!url || !key || typeof cid !== 'string' || cid.length < 8 || !contenido) return;
   try {
-    await fetch(url.replace(/\/$/, '') + '/rest/v1/ams_chat', {
-      method: 'POST',
+    const registro = await fetch(url.replace(/\/$/, '') + '/rest/v1/ams_chat', {
+      method: 'POST', signal: AbortSignal.timeout(3000),
       headers: { apikey: key, Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
       body: JSON.stringify({ conversacion: cid.slice(0, 64), rol, contenido: String(contenido).slice(0, 8000), pagina: pagina ? String(pagina).slice(0, 200) : null })
     });
+    if (!registro.ok) console.error('Registro chat AMS', registro.status);
   } catch (e) { console.error('No se pudo guardar la conversación:', e && e.message); }
 }
 
@@ -95,7 +96,7 @@ module.exports = async (req, res) => {
         headers: { 'x-api-key': process.env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01', 'content-type': 'application/json' },
         body: JSON.stringify({
           model: MODELOS[i], max_tokens: 1200, stream: true, messages: m,
-          system: [{ type: 'text', text: conocimientoWeb(), cache_control: { type: 'ephemeral' } }, { type: 'text', text: promptAsistente(hoy, hora) }]
+          system: [{ type: 'text', text: conocimientoWeb(), cache_control: { type: 'ephemeral' } }, { type: 'text', text: promptAsistente(hoy, hora) + '\nSi quieren cambiar ventanas en Madrid, aporta una orientación útil antes de preguntar cuántas son. Ofrece [calcular la ayuda](/blog/ayudas-cambiar-ventanas-madrid#calcula) y [consultar requisitos](/blog/ayudas-cambiar-ventanas-madrid#requisitos) cuando proceda. No prometas la concesión ni inventes precios. Si quieren hablar con alguien, indica el botón Que me llamen. No pidas el teléfono en el texto del chat.' }]
         })
       });
       if (!r.ok || !r.body) throw new Error('HTTP ' + r.status);
@@ -110,19 +111,22 @@ module.exports = async (req, res) => {
           if (!l.startsWith('data:')) continue;
           try {
             const e = JSON.parse(l.slice(5));
-            if (e.type === 'content_block_delta' && e.delta && e.delta.type === 'text_delta') { enviado = true; respuesta += e.delta.text; res.write(e.delta.text); }
+            if (e.type === 'content_block_delta' && e.delta && e.delta.type === 'text_delta' && e.delta.text) { enviado = true; respuesta += e.delta.text; res.write(e.delta.text); }
           } catch (x) { /* línea incompleta */ }
         }
       }
-      res.end();
-      await guarda(b.cid, 'assistant', respuesta.replace(/\[\[DUDA:[\s\S]*?\]\]/g, '').trim(), b.pagina);
-      return;
+      const visible = respuesta.replace(/\[\[DUDA:[\s\S]*?\]\]/g, '').trim();
+      if (!visible) throw new Error('Respuesta vacía');
+      await guarda(b.cid, 'assistant', visible, b.pagina);
+      return res.end();
     } catch (e) {
       console.error('Modelo ' + MODELOS[i] + ' falló:', e && e.message);
       if (enviado || i === MODELOS.length - 1) break;
     }
   }
-  res.write('\n\nAhora mismo no puedo responder. Llámanos al 639 78 82 20 o escríbenos por WhatsApp.');
+  const aviso = 'Ahora mismo no puedo responder. Llámanos al 639 78 82 20 o escríbenos por WhatsApp.';
+  res.write('\n\n' + aviso);
+  await guarda(b.cid, 'assistant', (respuesta + '\n' + aviso).trim(), b.pagina);
   return res.end();
 };
 

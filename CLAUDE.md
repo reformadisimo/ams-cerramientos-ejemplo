@@ -9,6 +9,8 @@
 
 ## Avisos
 
+- 2026-12-14 (ams·v297) Barra móvil WhatsApp, Chat 24 h y Que me llamen en web general y blog. En calculadora, antes del primer paso. Sin barra nueva en landings. Atajos a #calcula y #requisitos. Eventos GA4 ams_chat_* con consentimiento. Reintento por respuesta vacía, registro antes de cerrar y límite de espera en cliente.
+
 - 2026-12-14 (ams·v296): tipografía local en el aviso de cookies de A para evitar saltos por carga de fuentes. Sin cambios en consentimiento.
 
 - 2026-12-14 (ams·v295): la guía del Plan Renove concentra el SEO de la convocatoria 2026 con solicitudes en 2027. Miniaturas y carteles WebP en /img/renove-295. La lupa conserva originales. Las variantes de anuncios mantienen noindex.
