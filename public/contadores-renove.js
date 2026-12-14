@@ -18,6 +18,8 @@ window.contadoresRenove = function(root, report) {
     gra:['09-despues','11-despues'],tre:['01','03'],bal:['04','03-despues']
   };
   const path=key=>'/img/'+(key.includes('-')?'antes-despues/'+key:'obras/ventana-'+key)+'.webp';
+  // Las tarjetas usan miniaturas. La lupa mantiene la obra original.
+  const thumb=key=>'/img/renove-295/'+path(key).split('/').pop();
   const viewer=document.createElement('dialog');
   viewer.className='rc-viewer';
   viewer.setAttribute('aria-labelledby','rc-view-title');
@@ -60,11 +62,12 @@ window.contadoresRenove = function(root, report) {
     if(!advance)return;
     const next=1-Number(zoom.dataset.index);
     const img=new Image();
-    img.alt='';img.src=path(shots[card.dataset.model][next]);
+    const original=path(shots[card.dataset.model][next]);
+    img.alt='';img.src=thumb(shots[card.dataset.model][next]);
     img.decode().then(()=>{
       if(paused||active===card||viewer.open||!visible.has(card)||busy(card))return;
       card.querySelector('.rc-frame').replaceChildren(img);
-      zoom.href=img.src;zoom.dataset.index=String(next);
+      zoom.href=original;zoom.dataset.index=String(next);
     }).catch(()=>{});
   }
   function busy(card){
@@ -163,7 +166,7 @@ window.contadoresRenove = function(root, report) {
     const card=document.createElement('div');
     card.className='rc-card';
     card.innerHTML=(manual?(variantB?'<label>m² de vidrio por ventana<input type="number" min="0.01" max="100" step="0.01" value="1"></label>':'<label>Ancho (cm)<input type="number" min="30" max="400" value="120"></label><label>Alto (cm)<input type="number" min="30" max="400" value="120"></label>'):
-      `<button type="button" class="rc-photo" aria-label="Sumar una ventana de ${name}"><span class="rc-frame"><img width="360" height="270" loading="lazy" src="${path(shots[id][0])}" alt=""></span><b>${name}</b><small>${w} × ${h} cm</small></button>
+      `<button type="button" class="rc-photo" aria-label="Sumar una ventana de ${name}"><span class="rc-frame"><img width="360" height="270" loading="lazy" decoding="async" src="${thumb(shots[id][0])}" alt=""></span><b>${name}</b><small>${w} × ${h} cm</small></button>
        <a class="rc-zoom" href="${path(shots[id][0])}" data-index="0" aria-label="Ampliar foto de ${name}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3 -3v6"/></svg></a>`)+
       `<div class="rc-buttons"><button type="button" aria-label="Quitar una de ${name}">−</button><input type="number" inputmode="numeric" min="0" max="100" value="0" aria-label="Cantidad de ${name}"><button type="button" aria-label="Añadir una de ${name}">+</button></div>`;
     (manual?custom.querySelector('div'):grid).append(card);

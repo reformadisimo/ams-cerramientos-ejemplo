@@ -9,6 +9,8 @@
 
 ## Avisos
 
+- 2026-12-14 (ams·v295): la guía del Plan Renove concentra el SEO de la convocatoria 2026 con solicitudes en 2027. Miniaturas y carteles WebP en /img/renove-295. La lupa conserva originales. Las variantes de anuncios mantienen noindex.
+
 - 2026-12-14 (ams·v294): cuatro destinos plan-renove-* para enlaces de búsqueda. Las dos landings permiten ampliar las fotos y arrancan el vídeo a petición en móvil.
 
 - 2026-12-14 (ams·v293): Plan Renove A y B. Solicitud de llamada en el resultado, con resumen y confirmación de /api/contacto. Solo nuevo=true registra solicitud_recibida. WhatsApp usa click_whatsapp y las referencias existentes. A añade cierre interactivo después del vídeo. Sin cambios en Ads ni en el reparto.
