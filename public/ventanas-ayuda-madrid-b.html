@@ -32,7 +32,7 @@
 @media(prefers-reduced-motion:reduce){.window-photo img{transition:none}html{scroll-behavior:auto}}
 </style>
 <link rel="stylesheet" href="/contadores-renove.css?v=286">
-<link rel="stylesheet" href="/llamada-renove.css?v=293">
+<link rel="stylesheet" href="/llamada-renove.css?v=294">
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -157,7 +157,7 @@ film.addEventListener('pause',()=>{filmButton.textContent='Ver vídeo';filmButto
 film.addEventListener('error',()=>{film.classList.remove('has-played');filmButton.textContent='Ver vídeo';});
 filmButton.addEventListener('click',()=>{if(film.paused){userPaused=false;startFilm();}else{userPaused=true;film.pause();}});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, saveData=navigator.connection?.saveData===true;
-if(!reduce&&!saveData){
+if(!reduce&&!saveData&&!matchMedia('(max-width: 760px)').matches){
  if('IntersectionObserver' in window){let io=new IntersectionObserver(entries=>{if(entries[0].isIntersecting&&!userPaused&&!document.hidden)startFilm();else if(!film.paused)film.pause();},{threshold:.2});io.observe(film.parentElement);}
  else startFilm();
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&!film.paused)film.pause();else if(!document.hidden&&!userPaused&&film.parentElement.getBoundingClientRect().bottom>0&&film.parentElement.getBoundingClientRect().top<innerHeight)startFilm();});
@@ -169,6 +169,6 @@ updateCountdown();
 <script src="/medicion.js?v=c290" defer></script>
 <script src="/contador.js?v=c282" defer></script>
 <script src="/origen.js?v=c292" defer></script>
-<script defer src="/llamada-renove.js?v=293"></script>
+<script defer src="/llamada-renove.js?v=294"></script>
 </body>
 </html>

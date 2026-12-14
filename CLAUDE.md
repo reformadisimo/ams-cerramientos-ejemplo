@@ -9,6 +9,8 @@
 
 ## Avisos
 
+- 2026-12-14 (ams·v294): cuatro destinos plan-renove-* para enlaces de búsqueda. Las dos landings permiten ampliar las fotos y arrancan el vídeo a petición en móvil.
+
 - 2026-12-14 (ams·v293): Plan Renove A y B. Solicitud de llamada en el resultado, con resumen y confirmación de /api/contacto. Solo nuevo=true registra solicitud_recibida. WhatsApp usa click_whatsapp y las referencias existentes. A añade cierre interactivo después del vídeo. Sin cambios en Ads ni en el reparto.
 
 - 2026-12-12 (ams·v292): CÓDIGO DE REFERENCIA AL FINAL DE LOS MENSAJES DE WHATSAPP (Ig: «haz esto», tras ver que solo contamos clics, no mensajes enviados; en la B es de otro chat y se ha tocado solo de forma que no cambia nada de su diseño). `public/origen.js` (`?v=c292` en las 52 páginas que lo cargan): antes de abrir cualquier enlace `wa.me` o `api.whatsapp.com` (clic y clic con rueda) añade al texto « (ref X-y)», donde X es la página (A = `/ventanas-ayuda-madrid`, B = `-b`, W = el resto de la web) e y el origen (g = anuncio de Google por gclid, gbraid, wbraid o utm_medium=cpc; m = Meta por fbclid; w = el resto). Si el enlace no llevaba texto, lo pone «Hola, AMS Cerramientos.» y el código. No lleva datos personales y no se duplica si ya está. Sirve para que Javi vea de dónde viene cada mensaje y para cruzar los mensajes recibidos con los clics del CRM (tabla `clics`: página y utm_medium). Probado con Playwright en A y B con y sin gclid, y en portada con fbclid, sin errores de JS. No cubre los mensajes que abre por código `window.open` el configurador (`cfg.js`) ni los que arma `web.js`. Para LEER: pedir a Javi que diga cuántos mensajes llegan con «(ref A-g)» y «(ref B-g)» y comparar con los clics de cada página. Coste 0. Para revertir, git revert.

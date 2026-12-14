@@ -71,3 +71,37 @@
     };
   }
 })();
+
+// Galería de trabajos y acceso directo desde las páginas del Plan.
+(() => {
+  const box = document.getElementById('llamada-renove');
+  if (location.hash === '#llamada-renove' && box && !box.hidden) {
+    requestAnimationFrame(() => box.scrollIntoView({block:'center'}));
+  }
+  const viewer = document.createElement('dialog');
+  viewer.className = 'rn-gallery';
+  viewer.setAttribute('aria-label','Fotografía ampliada');
+  viewer.innerHTML = '<button type="button">Cerrar</button><img alt="">';
+  document.body.append(viewer);
+  viewer.querySelector('button').onclick = () => viewer.close();
+  viewer.onclick = e => { if(e.target === viewer) viewer.close(); };
+  document.querySelectorAll('.gallery img').forEach(img => {
+    img.tabIndex = 0;
+    img.setAttribute('role','button');
+    img.setAttribute('aria-label','Ampliar foto de obra. '+img.alt);
+    img.onclick = () => {
+      const photo = viewer.querySelector('img');
+      photo.src = img.src;
+      photo.alt = img.alt;
+      viewer.showModal();
+    };
+    img.onkeydown = e => {
+      if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); img.click(); }
+    };
+  });
+  const hero = document.getElementById('hero-film') || document.getElementById('luz');
+  const toggle = document.getElementById('film-toggle') || document.getElementById('control-luz');
+  if (hero && toggle) hero.parentElement.addEventListener('click', e => {
+    if (e.target === hero || (hero.id === 'hero-film' && (e.target === hero.parentElement || e.target.tagName === 'IMG'))) toggle.click();
+  });
+})();
