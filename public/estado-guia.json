@@ -1,8 +1,16 @@
 {
- "version": "2026-12-15T08:55",
+ "version": "2026-12-15T17:55",
  "fecha": "15 de diciembre de 2026",
- "aviso": "Sentimos lo de los chats de WhatsApp. Mira si tienes copia de seguridad antes de tocar nada más.",
+ "aviso": "Ya ves cómo va cada cliente en su tarjeta de Contactos, sin abrirla.",
  "ultimo": [
+  {
+   "f": "15 dic",
+   "t": "Contactos: cada tarjeta enseña cómo va el cliente\n- **Lo que nos contaste:** querías poner un teléfono o nombre y ver la tarjeta entera del cliente: si le has llamado, si te dijo que no, si eran 5 ventanas. Así, repasando todos, sabes cómo está el tema\n- **Hecho:** ahora cada persona de la lista enseña, sin tocarla, cómo va, lo que pide, por qué no salió y el último apunte con su fecha. La lupa busca también ahí\n- **Pregunta:** si te falta algo más en la tarjeta, por ejemplo cuántas veces has llamado, dínoslo\n- **Si no lo ves:** cierra la app del todo y vuelve a abrirla"
+  },
+  {
+   "f": "15 dic",
+   "t": "Chats de WhatsApp: esperas un par de días\n- **Qué nos cuentas:** necesitas un par de días para ver si te lo solucionan\n- **Qué hacemos:** esperamos. Cuando puedas, sigue pendiente decirnos los números (tarea de arriba). Mientras tanto, no cambies más números"
+  },
   {
    "f": "14 dic",
    "t": "Lupa y «Ver chat» en contactos\n- **Hecho:** la lupa de Contactos busca por teléfono (escrito como quieras), nombre, pueblo y notas\n- **Ver chat:** botón nuevo en la ficha que abre la conversación de WhatsApp sin enviar nada\n- **Pregunta:** ¿te sirve abrir el chat de WhatsApp o querías ver otra cosa, por ejemplo las notas de cada llamada?"
@@ -22,10 +30,6 @@
   {
    "f": "11 dic",
    "t": "Tu WhatsApp de empresa\n- Te mandamos el logo de AMS para cambiar la foto de perfil, y te proponemos WhatsApp Business\n- Nos dices que lo harás. Gracias; dinos qué opción prefieres y lo dejamos listo"
-  },
-  {
-   "f": "11 dic",
-   "t": "Plan Renove: primeros contactos y cristal\n- **Contactos:** ayer te entraron 2 por WhatsApp y 1 por correo. Gracias por contarlo y por apuntarlos desde hoy\n- **Cristal:** de serie doble 4/16/4, y si el cliente quiere más aislamiento lo pide. Así lo dice ya la web\n- **Anuncios:** el pago está hecho y vuelven a salir. El lunes miramos cómo van"
   }
  ],
  "cuentas": {
@@ -73,7 +77,7 @@
  "enlace": "#tareas",
  "tareas": [
   {
-   "t": "WhatsApp: no toques nada más y mira si hay copia de seguridad (2 minutos)\n- Sentimos lo de los chats que se borraron. Antes de nada, **no desinstales nada y no cambies más números**\n1. En WhatsApp entra en **Ajustes**, luego **Chats** y luego **Copia de seguridad**\n2. Si pone una **fecha de última copia**, es posible recuperarlos. Dinos qué fecha ves y te explicamos cómo\n3. **No pulses «Crear copia ahora»**: una copia nueva, ya sin los chats, puede sustituir a la buena\n- Tus contactos de la web **no se han perdido**: siguen en la app de contactos, con su teléfono, lo que piden y tus notas. Con la lupa y el botón **WhatsApp** puedes volver a escribirles\nCuatro cosas, con una línea cada una\n1. ¿Qué número tienes ahora en WhatsApp Business?\n2. ¿Qué número tienes en el WhatsApp de siempre?\n3. ¿Con cuál quieres que te escriban los clientes de la web y de los anuncios?\n4. ¿En cuál de las dos aplicaciones estaban los chats que se borraron?\n> Te hemos mandado por correo el paso a paso, el perfil de empresa y los mensajes automáticos listos para pegar.",
+   "t": "WhatsApp: no toques nada más y mira si hay copia de seguridad (2 minutos)\n- Sentimos lo de los chats que se borraron. Antes de nada, **no desinstales nada y no cambies más números**\n1. En WhatsApp entra en **Ajustes**, luego **Chats** y luego **Copia de seguridad**\n2. Si pone una **fecha de última copia**, es posible recuperarlos. Dinos qué fecha ves y te explicamos cómo\n3. **No pulses «Crear copia ahora»**: una copia nueva, ya sin los chats, puede sustituir a la buena\n- Nos has dicho que necesitas un par de días para ver si te lo solucionan: perfecto, sin prisa\n- Tus contactos de la web **no se han perdido**: siguen en la app de contactos, con su teléfono, lo que piden y tus notas. Con la lupa y el botón **WhatsApp** puedes volver a escribirles\nCuatro cosas, con una línea cada una\n1. ¿Qué número tienes ahora en WhatsApp Business?\n2. ¿Qué número tienes en el WhatsApp de siempre?\n3. ¿Con cuál quieres que te escriban los clientes de la web y de los anuncios?\n4. ¿En cuál de las dos aplicaciones estaban los chats que se borraron?\n> Te hemos mandado por correo el paso a paso, el perfil de empresa y los mensajes automáticos listos para pegar.",
    "prio": "Hoy"
   },
   {
