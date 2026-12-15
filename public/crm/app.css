@@ -163,3 +163,7 @@ textarea.t{min-height:84px;resize:vertical}
 .datos a svg{width:20px;height:20px;color:var(--or);flex:none}
 .datos .ir{margin-left:auto;font-weight:700;color:var(--or);font-size:.85rem;white-space:nowrap;padding-left:8px}
 .datos .peq{display:flex;align-items:center;justify-content:center;gap:6px}
+.resu{margin-top:10px;padding-top:10px;border-top:1px solid var(--ln);font-size:.92rem;line-height:1.4;color:var(--tx)}
+.resu div{margin-top:3px}
+.resu .k{font-weight:700}
+.resu em{color:var(--mut);font-style:normal}

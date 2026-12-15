@@ -177,9 +177,16 @@ let tab='hoy',filtro='todos',q='';
 const mes=()=>D.L.filter(x=>hoy()-x.f<30*864e5);
 
 // ---------- tarjetas ----------
-function card(x,conLlamar){
+function card(x,conLlamar,resumen){
  const o=OR(x.ok),t=TR(x.tk),tl=String(x.tel||'').replace(/\D/g,'');
  let h='<div class="card"><div class="top" data-f="'+x.id+'"><div class="ic '+(esWeb(x)?'web':x.est==='si'?'si':x.est==='no'?'no':'')+'">'+ic(x.est==='si'?'check':x.est==='no'?'x':o.i)+'</div><div class="t"><b>'+esc(x.nombre)+'</b><small>'+esc(t.k?t.n:(x.pide||t.n))+(x.zona?' · '+esc(x.zona):'')+'</small><small>'+esc(x.origen||o.n)+' · '+cuando(x.f)+'</small>'+(x.est==='nuevo'&&diasDe(x.f)>=1?'<small class="tarde">Lleva '+(diasDe(x.f)===1?'un día':diasDe(x.f)+' días')+' esperando tu llamada</small>':'')+'</div><span class="st '+x.est+'">'+ETN[x.est]+'</span></div>';
+ if(resumen){
+  const hh=x.h||[],u=hh.length?hh[hh.length-1]:null,rec=t=>{t=String(t||'');return t.length>150?t.slice(0,147)+'...':t},ex=[];
+  if(x.pide)ex.push('<div><span class="k">Pide:</span> '+esc(x.pide)+'</div>');
+  if(x.est==='no'&&x.motivo)ex.push('<div><span class="k">Por qué no:</span> '+esc(x.motivo)+'</div>');
+  if(u)ex.push('<div><span class="k">Último apunte:</span> '+esc(rec(u.x))+' <em>('+cuando(u.f)+(hh.length>1?', '+hh.length+' apuntes':'')+')</em></div>');
+  if(ex.length)h+='<div class="resu">'+ex.join('')+'</div>';
+ }
  if(conLlamar){
   if(x.ll&&x.est==='nuevo')h+='<div class="preg"><span>¿Hablaste ya con '+esc(nombre(x))+'?</span><button class="si" data-h="'+x.id+'">Sí</button><button data-n="'+x.id+'">Aún no</button></div>';
   else if(tl)h+='<div class="acts"><a href="tel:'+tl+'" data-ll="'+x.id+'">'+ic('tel')+'Llamar</a><a class="wa" data-ll="'+x.id+'" href="https://wa.me/34'+tl.slice(-9)+'?text='+encodeURIComponent('Hola '+nombre(x)+', soy '+D.yo+' de AMS Cerramientos. ')+'" target="_blank" rel="noopener">'+WA+'WhatsApp</a></div>';
@@ -235,7 +242,7 @@ function vista(){
    return busca(x,q)});
   h='<div class="busca">'+ic('lupa')+'<input class="t" id="q" placeholder="Nombre, teléfono, pueblo o nota" value="'+esc(q)+'"></div>'+
    '<div class="seg">'+[['todos','Todos'],['marcha','En marcha'],['si','Contratados'],['no','No salió']].map(s=>'<button data-fl="'+s[0]+'"'+(filtro===s[0]?' class="on"':'')+'>'+s[1]+'</button>').join('')+'</div>'+
-   (a.length?a.map(x=>card(x,false)).join(''):'<div class="vacio">'+ic('lupa')+'No hay nadie así.</div>');
+   (a.length?a.map(x=>card(x,false,true)).join(''):'<div class="vacio">'+ic('lupa')+'No hay nadie así.</div>');
  }
  if(tab==='num'){
   $('tit').textContent='Cómo va el mes';$('sub').textContent='Últimos 30 días';
