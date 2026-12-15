@@ -1,11 +1,19 @@
 {
- "version": "2026-12-14T18:00",
- "fecha": "14 de diciembre de 2026",
- "aviso": "Ya tienes en tus contactos el botón «Guardar en mi móvil». Gracias por probarlo y por la idea del buscador.",
+ "version": "2026-12-15T08:55",
+ "fecha": "15 de diciembre de 2026",
+ "aviso": "Sentimos lo de los chats de WhatsApp. Mira si tienes copia de seguridad antes de tocar nada más.",
  "ultimo": [
   {
    "f": "14 dic",
-   "t": "Botón para guardar contactos\n- **Hecho:** en la ficha de cada contacto con teléfono ya sale «Guardar en mi móvil». Te baja una tarjeta con el nombre y el teléfono y la añades a tu agenda\n- **Tu respuesta:** nos dices gracias por el botón\n- **Idea nueva:** quieres un buscador (una lupa) en contactos, para escribir un teléfono o un nombre y ver su información y cómo va. Lo hemos apuntado y te contestamos"
+   "t": "Lupa y «Ver chat» en contactos\n- **Hecho:** la lupa de Contactos busca por teléfono (escrito como quieras), nombre, pueblo y notas\n- **Ver chat:** botón nuevo en la ficha que abre la conversación de WhatsApp sin enviar nada\n- **Pregunta:** ¿te sirve abrir el chat de WhatsApp o querías ver otra cosa, por ejemplo las notas de cada llamada?"
+  },
+  {
+   "f": "14 dic",
+   "t": "Tus chats de WhatsApp y el WhatsApp Business\n- **Qué nos cuentas:** al poner WhatsApp Business, con los dos números, se borraron las conversaciones y no había copia de seguridad en el iPhone\n- **Qué hacemos:** te mandamos cómo mirar si hay copia, cómo dejar el perfil de empresa y los mensajes automáticos (saludo, ausencia y respuestas rápidas)\n- **Lo que necesitamos de ti:** cuatro respuestas cortas sobre tus números, en la tarea de arriba\n- **Tus contactos de la web siguen todos en la app**"
+  },
+  {
+   "f": "14 dic",
+   "t": "Botón para guardar contactos\n- **Hecho:** en la ficha de cada contacto con teléfono ya sale «Guardar en mi móvil». Te baja una tarjeta con el nombre y el teléfono y la añades a tu agenda\n- **Tu respuesta:** nos dices gracias por el botón\n- **Idea nueva:** quieres un buscador (una lupa) en contactos, para escribir un teléfono o un nombre y ver su información. Ya la tienes, mira la entrada de abajo"
   },
   {
    "f": "14 dic",
@@ -18,15 +26,6 @@
   {
    "f": "11 dic",
    "t": "Plan Renove: primeros contactos y cristal\n- **Contactos:** ayer te entraron 2 por WhatsApp y 1 por correo. Gracias por contarlo y por apuntarlos desde hoy\n- **Cristal:** de serie doble 4/16/4, y si el cliente quiere más aislamiento lo pide. Así lo dice ya la web\n- **Anuncios:** el pago está hecho y vuelven a salir. El lunes miramos cómo van"
-  },
-  {
-   "f": "10 dic",
-   "t": "Plan Renove: revisado, y gracias por todo\n- **Fenercom:** gracias por comprobar que AMS está dada de alta como instaladora y como tienda instaladora. Con eso seguimos adelante con la ayuda\n- **Landing, artículo y vídeo:** nos dices que está todo bien y que la medición es gratis. Perfecto\n- **Aluminio:** entendido que la ayuda también vale para aluminio, pero tú solo haces PVC. La calculadora sigue con PVC\n- **Cristal:** tenías razón, la web enseñaba triple y tus ventanas llevan doble. Ya está corregido\n- **Anuncios de Google:** ya están con el Plan Renove. Gracias por arreglar lo del pago. El lunes miramos cómo van"
-  },
-  {
-   "f": "9 dic",
-   "t": "Subvención de ventanas de la Comunidad de Madrid: gracias por el aviso\n- **Lo que nos contaste:** ha salido una ayuda para ventanas de la Comunidad de Madrid. Gracias por avisarnos; nosotros también lo escuchamos en la radio\n- **Nuestra propuesta:** como la ayuda es para viviendas de la Comunidad de Madrid, dejar Guadalajara fuera de la campaña de ventanas durante la prueba y concentrar el mismo presupuesto en la zona madrileña, donde ya hay interés (Alcalá y Torrejón: 39 clics del 1 al 8 de diciembre)\n- **El anuncio:** lo adaptaríamos al Plan Renove. Tienes una muestra en la web de AMS, para abrir desde el móvil\n- **No cambiamos nada** hasta que tú nos digas que sí",
-   "u": "https://www.amscerramientos.es/propuestas/plan-renove"
   }
  ],
  "cuentas": {
@@ -74,6 +73,10 @@
  "enlace": "#tareas",
  "tareas": [
   {
+   "t": "WhatsApp: no toques nada más y mira si hay copia de seguridad (2 minutos)\n- Sentimos lo de los chats que se borraron. Antes de nada, **no desinstales nada y no cambies más números**\n1. En WhatsApp entra en **Ajustes**, luego **Chats** y luego **Copia de seguridad**\n2. Si pone una **fecha de última copia**, es posible recuperarlos. Dinos qué fecha ves y te explicamos cómo\n3. **No pulses «Crear copia ahora»**: una copia nueva, ya sin los chats, puede sustituir a la buena\n- Tus contactos de la web **no se han perdido**: siguen en la app de contactos, con su teléfono, lo que piden y tus notas. Con la lupa y el botón **WhatsApp** puedes volver a escribirles\nCuatro cosas, con una línea cada una\n1. ¿Qué número tienes ahora en WhatsApp Business?\n2. ¿Qué número tienes en el WhatsApp de siempre?\n3. ¿Con cuál quieres que te escriban los clientes de la web y de los anuncios?\n4. ¿En cuál de las dos aplicaciones estaban los chats que se borraron?\n> Te hemos mandado por correo el paso a paso, el perfil de empresa y los mensajes automáticos listos para pegar.",
+   "prio": "Hoy"
+  },
+  {
    "t": "Verificación de Google: cuando te avisemos, sube el certificado y el DNI\n- **Ahora no tienes que hacer nada**: primero Google revisa nuestra parte y te avisamos\n- Cuando te toque, te mandamos el enlace. Ten a mano el **certificado de situación censal** y tu **DNI** (foto original con el móvil, por delante y por detrás)\n- Se sube **directamente en la página de Google**, nunca por correo\n> Plazo de Google: **5 de enero**. Tus anuncios siguen funcionando mientras tanto.",
    "prio": "Antes del 5 de enero"
   },
@@ -95,7 +98,7 @@
    "prio": "Muy importante"
   },
   {
-   "t": "Tu WhatsApp de empresa: logo de AMS y, mejor, WhatsApp Business (10 minutos)\n- Todos los contactos de los anuncios te escriben al número de la web y ahora ven una foto de luces de Navidad. Con el logo de AMS dan más confianza\n- **1.** Cambia la foto de perfil por el logo de AMS: te lo mandamos ya preparado por correo (archivo ams-logo-whatsapp.png)\n- **2.** Mejor aún, instala WhatsApp Business: es gratis, va sobre el mismo número y no pierdes tus chats. Permite poner nombre de empresa, dirección, horario, web y mensaje de bienvenida\n- Si no te convence, otra opción es una eSIM nueva solo para la empresa: tienes dos números en el mismo móvil y, si lo haces, nosotros cambiamos el número en la web y en los anuncios\n- Nos dices que vas a poner otro número para la empresa, en WhatsApp y en los contactos\n- Cuando lo tengas de alta, pásanoslo y lo cambiamos en la web y en los anuncios",
+   "t": "Tu WhatsApp de empresa: logo de AMS y, mejor, WhatsApp Business (10 minutos)\n- Todos los contactos de los anuncios te escriben al número de la web y ahora ven una foto de luces de Navidad. Con el logo de AMS dan más confianza\n- **1.** Cambia la foto de perfil por el logo de AMS: te lo mandamos ya preparado por correo (archivo ams-logo-whatsapp.png)\n- **2.** Mejor aún, instala WhatsApp Business: es gratis, va sobre el mismo número y no pierdes tus chats. Permite poner nombre de empresa, dirección, horario, web y mensaje de bienvenida\n- Si no te convence, otra opción es una eSIM nueva solo para la empresa: tienes dos números en el mismo móvil y, si lo haces, nosotros cambiamos el número en la web y en los anuncios\n- Nos dices que vas a poner otro número para la empresa, en WhatsApp y en los contactos\n- Cuando lo tengas de alta, pásanoslo y lo cambiamos en la web y en los anuncios\n- Has instalado WhatsApp Business, pero se borraron los chats: mira la tarea de arriba",
    "prio": "Importante"
   },
   {
