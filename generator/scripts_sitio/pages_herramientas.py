@@ -108,7 +108,7 @@ else{{ver='Con lo que cuentas, no parece haber un problema serio';verT='Revisa e
 var h='<div class="card" style="background:#12202B;color:#fff"><span class="tag" style="color:#F4A261">Nuestra lectura</span><h2 style="margin:0;font-size:clamp(24px,5vw,32px);font-weight:800">'+ver+'</h2><p style="margin:0;font-size:17px;line-height:1.55;color:#D3DBE2">'+verT+'</p></div>';
 R.forEach(function(r,i){{h+='<div class="card"><span class="tag">Punto '+(i+1)+'</span><h3 style="margin:0;font-size:21px">'+r[0]+'</h3><p style="margin:0;line-height:1.6"><b>Por qué pasa:</b> '+r[1]+'</p><p style="margin:0;line-height:1.6"><b>Qué hacer:</b> '+r[2]+'</p><a class="l" href="'+r[3]+'">'+r[4]+'</a></div>';}});
 var msg='Hola, he hecho el diagnóstico de ventanas de la web. Resultado: '+ver+'. Me gustaría que me hicierais una visita.';
-h+='<div class="card" style="gap:14px"><h3 style="margin:0;font-size:22px">¿Lo confirmamos en tu casa?</h3><p style="margin:0">La visita y la medición son gratuitas y sin compromiso. Si quieres hacerte una idea del precio antes, usa la calculadora.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="b1" href="https://wa.me/34639788220?text='+encodeURIComponent(msg)+'">Pedir visita por WhatsApp</a><a href="/configurador" style="display:inline-flex;align-items:center;min-height:54px;padding:0 22px;border-radius:6px;border:1px solid #12202B;color:#12202B;text-decoration:none;font-weight:600">Calcular mi precio</a></div></div>';
+h+='<div class="card" style="gap:14px"><h3 style="margin:0;font-size:22px">¿Lo confirmamos en tu casa?</h3><p style="margin:0">La visita y la medición son gratuitas y sin compromiso. Si quieres hacerte una idea del precio antes, usa la calculadora.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="b1" href="https://wa.me/34654128999?text='+encodeURIComponent(msg)+'">Pedir visita por WhatsApp</a><a href="/configurador" style="display:inline-flex;align-items:center;min-height:54px;padding:0 22px;border-radius:6px;border:1px solid #12202B;color:#12202B;text-decoration:none;font-weight:600">Calcular mi precio</a></div></div>';
 out.innerHTML=h;out.style.display='flex';out.hidden=false;out.scrollIntoView({{behavior:'smooth',block:'start'}});
 }});
 }})();
@@ -189,10 +189,10 @@ f.addEventListener('submit',function(e){e.preventDefault();var file=document.get
 if(!file){m('Elige primero la foto o el PDF.',1);return}
 if(!t){m('Escribe un teléfono o un correo para poder contestarte.',1);return}
 if(!document.getElementById('up-c').checked){m('Marca la casilla para que podamos revisarlo.',1);return}
-var pdf=file.type==='application/pdf';if(pdf&&file.size>3000000){m('El PDF pesa demasiado. Mándanoslo por WhatsApp al 639 78 82 20.',1);return}
+var pdf=file.type==='application/pdf';if(pdf&&file.size>3000000){m('El PDF pesa demasiado. Mándanoslo por WhatsApp al 654 12 89 99.',1);return}
 if(!pdf&&file.type.indexOf('image/')!==0){m('Solo podemos recibir fotos o PDF.',1);return}
 b.disabled=true;m('Enviando...');
-(pdf?rd(file):img(file)).then(function(d){var mail=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(t);return fetch('/api/presupuesto-archivo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:pdf?'application/pdf':'image/jpeg',datos:d,nombre:document.getElementById('up-n').value,telefono:mail?'':t,correo:mail?t:'',mensaje:document.getElementById('up-m').value,consentimiento:true})})}).then(function(r){return r.json().catch(function(){return{ok:false}}).then(function(j){return{r:r,j:j}})}).then(function(x){b.disabled=false;if(x.j&&x.j.ok){m('Recibido, gracias. Lo revisamos y te contestamos lo antes posible.');f.reset()}else if(x.r.status===429){m('Has enviado varios seguidos. Inténtalo más tarde o escríbenos por WhatsApp.',1)}else{m('No hemos podido enviarlo desde aquí. Mándanoslo por WhatsApp al 639 78 82 20.',1)}}).catch(function(){b.disabled=false;m('No hemos podido enviarlo desde aquí. Mándanoslo por WhatsApp al 639 78 82 20.',1)})})})();</script>
+(pdf?rd(file):img(file)).then(function(d){var mail=/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(t);return fetch('/api/presupuesto-archivo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({tipo:pdf?'application/pdf':'image/jpeg',datos:d,nombre:document.getElementById('up-n').value,telefono:mail?'':t,correo:mail?t:'',mensaje:document.getElementById('up-m').value,consentimiento:true})})}).then(function(r){return r.json().catch(function(){return{ok:false}}).then(function(j){return{r:r,j:j}})}).then(function(x){b.disabled=false;if(x.j&&x.j.ok){m('Recibido, gracias. Lo revisamos y te contestamos lo antes posible.');f.reset()}else if(x.r.status===429){m('Has enviado varios seguidos. Inténtalo más tarde o escríbenos por WhatsApp.',1)}else{m('No hemos podido enviarlo desde aquí. Mándanoslo por WhatsApp al 654 12 89 99.',1)}}).catch(function(){b.disabled=false;m('No hemos podido enviarlo desde aquí. Mándanoslo por WhatsApp al 654 12 89 99.',1)})})})();</script>
 """
 
 def p_presupuesto():
@@ -265,7 +265,7 @@ else{{h+='<p style="margin:0;line-height:1.6">Esto no aparece en tu presupuesto.
 falta.forEach(function(c){{h+='<li>'+c[1]+(c[2]?' <a class="l" href="'+c[2]+'">Qué es</a>':'')+'</li>';}});h+='</ul>';}}
 h+='</div>';
 var msg='Hola, he revisado un presupuesto en vuestra web: '+n+' ventanas, '+m+' m², '+fe(P)+(iva==='con'?' con IVA':iva==='sin'?' sin IVA':'')+'. Os lo mando para que le echéis un vistazo.';
-h+='<div class="card" style="gap:14px;background:#12202B;color:#fff"><h3 style="margin:0;font-size:22px">¿Quieres que lo miremos nosotros?</h3><p style="margin:0;color:#D3DBE2;line-height:1.6">Mándanos una foto o el PDF por WhatsApp. Lo revisamos sin compromiso y, si el otro presupuesto es mejor en precio, vemos si podemos adaptarnos. Siempre te diremos la verdad, aunque sea que el otro está bien.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="b1" href="https://wa.me/34639788220?text='+encodeURIComponent(msg)+'">Mandar mi presupuesto por WhatsApp</a><a href="/configurador" style="display:inline-flex;align-items:center;min-height:54px;padding:0 22px;border-radius:6px;border:1px solid #5B6B78;color:#fff;text-decoration:none;font-weight:600">Calcular el nuestro</a></div></div>';
+h+='<div class="card" style="gap:14px;background:#12202B;color:#fff"><h3 style="margin:0;font-size:22px">¿Quieres que lo miremos nosotros?</h3><p style="margin:0;color:#D3DBE2;line-height:1.6">Mándanos una foto o el PDF por WhatsApp. Lo revisamos sin compromiso y, si el otro presupuesto es mejor en precio, vemos si podemos adaptarnos. Siempre te diremos la verdad, aunque sea que el otro está bien.</p><div style="display:flex;flex-wrap:wrap;gap:12px"><a class="b1" href="https://wa.me/34654128999?text='+encodeURIComponent(msg)+'">Mandar mi presupuesto por WhatsApp</a><a href="/configurador" style="display:inline-flex;align-items:center;min-height:54px;padding:0 22px;border-radius:6px;border:1px solid #5B6B78;color:#fff;text-decoration:none;font-weight:600">Calcular el nuestro</a></div></div>';
 out.innerHTML=h;out.scrollIntoView({{behavior:'smooth',block:'start'}});
 }}
 ref(it,n).then(pinta).catch(function(){{pinta(null);}});
@@ -279,7 +279,7 @@ f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{{cancelabl
             "Compara el presupuesto de ventanas que te han dado con una referencia real y descubre qué no aparece y conviene preguntar antes de firmar. Gratis y sin datos personales.", body)
 
 
-WA = "https://wa.me/34639788220"
+WA = "https://wa.me/34654128999"
 OUTB = "display:inline-flex;align-items:center;min-height:54px;padding:0 22px;border-radius:6px;border:1px solid #12202B;color:#12202B;text-decoration:none;font-weight:600"
 
 

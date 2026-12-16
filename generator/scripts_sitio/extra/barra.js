@@ -2,7 +2,7 @@
    Si la página tiene formulario de presupuesto, lleva a él; si no, a /contacto. */
 (function(){try{
  if(document.getElementById('pbar'))return;
- var WA='https://wa.me/34639788220?text='+encodeURIComponent('Hola, AMS Cerramientos. Quiero pedir presupuesto gratis.');
+ var WA='https://wa.me/34654128999?text='+encodeURIComponent('Hola, AMS Cerramientos. Quiero pedir presupuesto gratis.');
  var f=null;document.querySelectorAll('form').forEach(function(x){if(!f&&x.querySelector('[name=telefono]'))f=x});
  var st=document.createElement('style');
  st.textContent='#pbar{position:fixed;left:0;right:0;bottom:0;z-index:8000;display:flex;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(18,32,43,.97);box-shadow:0 -6px 20px rgba(0,0,0,.18);font-family:Inter,system-ui,sans-serif}'+

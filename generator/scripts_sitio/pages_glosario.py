@@ -318,7 +318,7 @@ def p_glosario():
 <div class="gl-final">
 <h2>¿Se te ha quedado alguna duda en el tintero?</h2>
 <p>Pregúntanos sin compromiso. Preferimos que lo entiendas todo antes de decidir.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://wa.me/34639788220" style="{BTN}">Preguntar por WhatsApp</a><a href="tel:+34639788220" style="display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:6px;border:2px solid #12202B;color:#12202B;text-decoration:none;font-weight:700;font-size:17px">639 78 82 20</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a href="https://wa.me/34654128999" style="{BTN}">Preguntar por WhatsApp</a><a href="tel:+34639788220" style="display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:6px;border:2px solid #12202B;color:#12202B;text-decoration:none;font-weight:700;font-size:17px">639 78 82 20</a></div>
 </div>
 </div></section>
 <script>

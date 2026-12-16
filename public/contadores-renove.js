@@ -247,8 +247,8 @@ window.contadoresRenove = function(root, report) {
     const selection=count&&!incomplete?'\n'+lines.join('\n')+(valid?'\nAyuda orientativa de '+amount+(special?' (zona especial por confirmar)':'')+'.':''):'';
     const message='Hola, AMS. Quiero pedir presupuesto y una medición gratuita.'+selection;
     callbackText='Me gustaría que me llamarais para cambiar mis ventanas.'+selection;
-    whatsApp='https://wa.me/34639788220?text='+encodeURIComponent(message);
-    document.querySelectorAll('a[href^="https://wa.me/34639788220"]').forEach(link=>link.href=whatsApp);
+    whatsApp='https://wa.me/34654128999?text='+encodeURIComponent(message);
+    document.querySelectorAll('a[href^="https://wa.me/34654128999"]').forEach(link=>link.href=whatsApp);
     byId('resultado').dataset.resumen=callbackText+(outside?' Fuera de la Comunidad de Madrid.':incomplete?' Medidas pendientes de confirmar.':'');
     summary=count?(valid?units+' · '+amount+' de ayuda':!incomplete&&!outside?surface(area)+' m² de vidrio · Mínimo 2 m²':units+' · Ver detalle'):'';
     updateBar();

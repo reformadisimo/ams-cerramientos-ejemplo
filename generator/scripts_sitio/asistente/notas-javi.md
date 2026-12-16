@@ -3,7 +3,7 @@
 
 ## Datos de la empresa (confirmados)
 - AMS Cerramientos y Servicios S.L., C/ Siete Picos 28, polígono Gurugú, 28810 Villalbilla (Madrid).
-- Teléfonos: 639 78 82 20 (también WhatsApp) y 91 883 35 12. Correo: info@amscerramientos.es.
+- Teléfonos: 639 78 82 20 y 91 883 35 12. WhatsApp: 654 12 89 99. Correo: info@amscerramientos.es.
 - Fabrican e instalan en aluminio y PVC. Trabajan con la red Kömmerling.
 
 ## PENDIENTE de confirmar por Javi (el asistente NO debe afirmar nada de esto)

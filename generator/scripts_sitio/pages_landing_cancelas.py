@@ -1,5 +1,5 @@
 # Landing de cancelas de aluminio soldado (encargo de Javi, 25/10/2026). Vive dentro del proyecto, en /cancelas-de-aluminio.
-WA = "https://wa.me/34639788220?text=" + "Hola%2C%20AMS%20Cerramientos.%20He%20visto%20vuestra%20web%20de%20cancelas%20y%20quiero%20presupuesto.%20Mi%20entrada%20mide%20aproximadamente%3A%20"
+WA = "https://wa.me/34654128999?text=" + "Hola%2C%20AMS%20Cerramientos.%20He%20visto%20vuestra%20web%20de%20cancelas%20y%20quiero%20presupuesto.%20Mi%20entrada%20mide%20aproximadamente%3A%20"
 
 C1, C2, C3 = "#5B3A29", "#7A5240", "#C9B8A8"   # marron, marron claro, borde
 

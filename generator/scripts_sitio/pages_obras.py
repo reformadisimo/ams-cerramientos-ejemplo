@@ -156,7 +156,7 @@ def p_garantia():
 <div style="font-size: 14px; color: #B9C4CE"><a href="/" style="color: #B9C4CE">Inicio</a> / Garantía y postventa</div>
 <h1 style="margin: 0; font-size: clamp(30px, 7vw, 46px); line-height: 1.1; font-weight: 800; max-width: 820px">Una empresa que no te deja tirado</h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #D3DBE2; max-width: 780px">Fabricamos nosotros, instalamos nosotros y, si algo falla, damos la cara nosotros. Así trabajamos antes, durante y después de la obra.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="/contacto" style="''' + BTN + '''">Pedir visita gratis</a><a href="https://wa.me/34639788220" style="''' + BTN2 + '''">Escribir por WhatsApp</a></div></div></section>'''
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="/contacto" style="''' + BTN + '''">Pedir visita gratis</a><a href="https://wa.me/34654128999" style="''' + BTN2 + '''">Escribir por WhatsApp</a></div></div></section>'''
     s1 = sec('<h2 style="margin:0;font-size:clamp(26px,5vw,34px);font-weight:800">Antes: te asesoramos y te lo dejamos claro</h2>' + grid([
         ("Visita y medición gratis", "Vamos a tu casa, medimos y vemos qué conviene a cada hueco. Sin compromiso."),
         ("Presupuesto cerrado", "Por escrito, con serie, vidrio, plazos y todo lo que incluye. Sin sorpresas en la factura."),

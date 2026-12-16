@@ -25,7 +25,7 @@ def art(crumb, h1, minutes, img, alt, quick, inner, cta_h, cta_p):
 <div style="margin-top: 16px; padding: 32px; background: #12202B; color: #FFFFFF; border-radius: 10px; display: flex; flex-direction: column; gap: 14px">
 <h2 style="margin: 0; font-size: 26px; font-weight: 800; color: #FFFFFF">{cta_h}</h2>
 <p style="margin: 0; font-size: 16px; color: #D3DBE2">{cta_p}</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="https://wa.me/34639788220" style="{BTN_A}">Pedir presupuesto por WhatsApp</a><a href="tel:+34639788220" style="{BTN_B}">639 78 82 20</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="https://wa.me/34654128999" style="{BTN_A}">Pedir presupuesto por WhatsApp</a><a href="tel:+34639788220" style="{BTN_B}">639 78 82 20</a></div>
 </div>
 </article>'''
 

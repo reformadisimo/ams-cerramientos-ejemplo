@@ -16,7 +16,7 @@ var cpv=v('cp').replace(/\D/g,''),calle=v('calle'),nombre=v('nombre'),tel=v('tel
 var err=function(m){var e=f.querySelector('.form-err');if(!e){e=document.createElement('p');e.className='form-err';e.setAttribute('role','alert');e.style.cssText='grid-column:1/-1;margin:0;color:#B91C1C;font-weight:700;font-size:15px';var bt=f.querySelector('button[type=submit],button:not([type])');if(bt)bt.parentNode.insertBefore(e,bt);else f.appendChild(e);}e.textContent=m;};if(!nombre||!tel){err('Escribe tu nombre y tu teléfono para que podamos llamarte.');return;}if(f.querySelector('[name=cp]')&&cpv.length!==5){err('Escribe el código postal de la casa (5 números) para que sepamos si llegamos hasta allí.');return;}var pc=f.querySelector('[name=privacidad]');if(pc&&!pc.checked){err('Marca la casilla de la política de privacidad para poder enviarlo.');return;}
 var txt='Hola, AMS Cerramientos. Os escribo desde vuestra web para pedir presupuesto.\n'+
 'Nombre: '+nombre+'\nTeléfono: '+tel+(cpv?'\nCódigo postal: '+cpv:'')+(loc?'\nLocalidad: '+loc:'')+(calle?'\nCalle: '+calle:'')+(serv?'\nNecesito: '+serv:'')+(msg?'\nDetalles: '+msg:'');
-var waUrl='https://wa.me/34639788220?text='+encodeURIComponent(txt);
+var waUrl='https://wa.me/34654128999?text='+encodeURIComponent(txt);
 var mailUrl='mailto:info@amscerramientos.es?subject='+encodeURIComponent('Presupuesto desde la web: '+nombre)+'&body='+encodeURIComponent(txt);
 var movil=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
 var n=nombre.replace(/</g,'');

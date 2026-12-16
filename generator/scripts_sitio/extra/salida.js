@@ -35,7 +35,7 @@
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var d = document.createElement('div'); d.id = 'sx'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sx-t');
     var tit, txt, b1, tag = 'Presupuesto gratis y sin compromiso', it, ico = 'doc';
-    var wa = 'https://wa.me/34639788220?text=' + encodeURIComponent('Hola, AMS Cerramientos. Estaba mirando vuestra web (' + (p || '/') + ') y me gustaría pedir presupuesto.');
+    var wa = 'https://wa.me/34654128999?text=' + encodeURIComponent('Hola, AMS Cerramientos. Estaba mirando vuestra web (' + (p || '/') + ') y me gustaría pedir presupuesto.');
     var II = {
       doc: '<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',
       calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/>',

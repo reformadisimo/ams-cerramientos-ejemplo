@@ -221,7 +221,7 @@ var nombre=v('nombre'),tel=v('telefono'),loc=v('localidad'),serv=v('servicio'),m
 var err=function(m){var e=f.querySelector('.form-err');if(!e){e=document.createElement('p');e.className='form-err';e.setAttribute('role','alert');e.style.cssText='grid-column:1/-1;margin:0;color:#B91C1C;font-weight:700;font-size:15px';var bt=f.querySelector('button[type=submit],button:not([type])');if(bt)bt.parentNode.insertBefore(e,bt);else f.appendChild(e);}e.textContent=m;};if(!nombre||!tel){err('Escribe tu nombre y tu teléfono para que podamos llamarte.');return;}var pc=f.querySelector('[name=privacidad]');if(pc&&!pc.checked){err('Marca la casilla de la política de privacidad para poder enviarlo.');return;}
 var txt='Hola, AMS Cerramientos. Os escribo desde vuestra web para pedir presupuesto.\\n'+
 'Nombre: '+nombre+'\\nTeléfono: '+tel+(loc?'\\nLocalidad: '+loc:'')+(serv?'\\nNecesito: '+serv:'')+(msg?'\\nDetalles: '+msg:'');
-var waUrl='https://wa.me/34639788220?text='+encodeURIComponent(txt);
+var waUrl='https://wa.me/34654128999?text='+encodeURIComponent(txt);
 var mailUrl='mailto:info@amscerramientos.es?subject='+encodeURIComponent('Presupuesto desde la web: '+nombre)+'&body='+encodeURIComponent(txt);
 var movil=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Macintosh/.test(navigator.userAgent));
 var n=nombre.replace(/</g,'');
@@ -238,7 +238,7 @@ f.replaceWith(ok);});});
 from urllib.parse import quote
 
 def wa(msg):
-    return "https://wa.me/34639788220?text=" + quote(msg, safe="")
+    return "https://wa.me/34654128999?text=" + quote(msg, safe="")
 
 WA_MSG = {
     "/cerramientos-terrazas": "Hola, AMS Cerramientos. He visto vuestra web y quiero presupuesto para cerrar mi terraza. Os mando una foto. Estoy en: ",
@@ -595,7 +595,7 @@ def write(path_out, cur, title, desc, body):
     body = re.sub(r"minmax\((\d+)px, 1fr\)", r"minmax(min(\1px, 100%), 1fr)", body)
     body = body.replace('src="" alt=""', 'src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=" alt=""')
     link = wa(WA_MSG.get(cur, WA_DEFAULT))
-    body = body.replace('https://wa.me/34639788220"', link + '"')
+    body = body.replace('https://wa.me/34654128999"', link + '"')
     foot = FOOTER.replace("WA_LINK", link)
     html = f'''<!doctype html>
 <html lang="es">
@@ -622,7 +622,7 @@ def write(path_out, cur, title, desc, body):
 {body}
 </main>
 {foot}
-<script src="/web.js"></script>
+<script src="/web.js?v=302"></script>
 </body>
 </html>
 '''
@@ -974,11 +974,11 @@ for _fp in _g.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
     if "</body>" not in _t: continue
     if "/cookies.js" not in _t: _t = _t.replace("</body>", '<script src="/cookies.js?v=' + _VER("cookies.js") + '" defer></script></body>', 1)
     if "/medicion.js" not in _t: _t = _t.replace("</body>", '<script src="/medicion.js?v=' + _VER("medicion.js") + '" defer></script></body>', 1)
-    if "/origen.js" not in _t and os.path.basename(_fp) not in ("guia-javi.html", "conversaciones.html", "correos-ejemplo.html", "cuestionario.html") and "guia-javi" not in _fp: _t = _t.replace("</body>", '<script src="/origen.js?v=' + _VER("origen.js") + '" defer></script></body>', 1)
-    if "/salida.js" not in _t: _t = _t.replace("</body>", '<script src="/salida.js" defer></script></body>', 1)
+    if "/origen.js?v=302" not in _t and os.path.basename(_fp) not in ("guia-javi.html", "conversaciones.html", "correos-ejemplo.html", "cuestionario.html") and "guia-javi" not in _fp: _t = _t.replace("</body>", '<script src="/origen.js?v=' + _VER("origen.js") + '" defer></script></body>', 1)
+    if "/salida.js?v=302" not in _t: _t = _t.replace("</body>", '<script src="/salida.js?v=302" defer></script></body>', 1)
     if "/reveal.js" not in _t: _t = _t.replace("</body>", '<script src="/reveal.js" defer></script></body>', 1)
-    if "/barra.js" not in _t and os.path.basename(_fp) not in ("guia-javi.html", "acceso-ficha.html", "conversaciones.html", "correos-ejemplo.html", "cuestionario.html", "fotos-web-antigua.html", "calculadora.html", "configurador.html", "visualizador.html") and "guia-javi" not in _fp: _t = _t.replace("</body>", '<script src="/barra.js" defer></script></body>', 1)
-    if "/asistente.js" not in _t and os.path.basename(_fp) not in ("cookies.html", "simulador.html"): _t = _t.replace("</body>", '<script src="/asistente.js" defer></script></body>', 1)
+    if "/barra.js?v=302" not in _t and os.path.basename(_fp) not in ("guia-javi.html", "acceso-ficha.html", "conversaciones.html", "correos-ejemplo.html", "cuestionario.html", "fotos-web-antigua.html", "calculadora.html", "configurador.html", "visualizador.html") and "guia-javi" not in _fp: _t = _t.replace("</body>", '<script src="/barra.js?v=302" defer></script></body>', 1)
+    if "/asistente.js?v=302" not in _t and os.path.basename(_fp) not in ("cookies.html", "simulador.html"): _t = _t.replace("</body>", '<script src="/asistente.js?v=302" defer></script></body>', 1)
     # rendimiento: los videos que no son la portada (con aria-label) se cargan al acercarse con el scroll
     def _lazyv(m):
         v = m.group(0)

@@ -38,7 +38,7 @@
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var d = document.createElement('div'); d.id = 'sx'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-labelledby', 'sx-t');
     var tit, txt, b1, tag = 'Presupuesto gratis y sin compromiso', it, ico = 'doc';
-    var wa = 'https://wa.me/34639788220?text=' + encodeURIComponent('Hola, AMS Cerramientos. Estaba mirando vuestra web (' + (p || '/') + ') y me gustaría pedir presupuesto.');
+    var wa = 'https://wa.me/34654128999?text=' + encodeURIComponent('Hola, AMS Cerramientos. Estaba mirando vuestra web (' + (p || '/') + ') y me gustaría pedir presupuesto.');
     var II = {
       doc: '<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/>',
       calc: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M16 12h0M8 16h2M12 16h2M16 16h0"/>',
@@ -50,7 +50,7 @@
     var WS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8z"/></svg>';
     var b2 = '<a class="s" href="' + wa + '">' + WS + 'Prefiero preguntar por WhatsApp</a>', pie = 'Visita y medición gratis · Presupuesto cerrado por escrito';
     if (sub) {
-      var waA = 'https://wa.me/34639788220?text=' + encodeURIComponent('Hola, AMS Cerramientos. Quiero saber cuánta ayuda del Plan Renove me corresponde por mis ventanas y pedir la medición gratis.');
+      var waA = 'https://wa.me/34654128999?text=' + encodeURIComponent('Hola, AMS Cerramientos. Quiero saber cuánta ayuda del Plan Renove me corresponde por mis ventanas y pedir la medición gratis.');
       tag = 'Plan Renove Ventanas 2026'; ico = 'euro'; wa = waA; b2 = '<a class="s" href="' + waA + '">' + WS + 'Prefiero preguntar por WhatsApp</a>';
       tit = 'El año pasado la ayuda se agotó en <mark>100 días</mark>';
       txt = 'Este año puede agotarse antes. Calcula en un minuto cuánto te darían, hasta 3.000 €, y ten la medición lista.';

@@ -27,7 +27,7 @@ function barra(){
   var nav=document.createElement('nav');
   nav.id='ams-canales';nav.style.display='none';nav.setAttribute('aria-label','Contactar con AMS');
   var wa=document.querySelector('#pbar .pb2')||document.querySelector('a.wa');
-  var url=wa?wa.href:'https://wa.me/34639788220';
+  var url=wa?wa.href:'https://wa.me/34654128999';
   nav.innerHTML='<a target="_blank" rel="noopener">WhatsApp</a><button type="button" aria-haspopup="dialog">Chat 24 h</button><button type="button" aria-haspopup="dialog">Que me llamen</button>';
   nav.firstChild.href=url;
   nav.children[1].onclick=function(){abre('barra')};

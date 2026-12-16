@@ -53,12 +53,12 @@
     h += '<p class="ag-q">¿En qué punto estás?</p><div class="ag-ch" data-k="fase">' + FASE.map(function (f) { return '<button type="button" class="' + (st.fase === f[0] ? 'on' : '') + '" data-v="' + f[0] + '">' + esc(f[1]) + '</button>'; }).join('') + '</div>';
     if (!st.fase) { h += '</div>'; el.innerHTML = h; return engancha(el, datos, st); }
     if (st.fase === 'precio') {
-      h += '<p>Perfecto, guárdate tu precio. Cuando lo tengas claro, vuelve aquí y pide la visita; vamos a medir en 1 o 2 días. Y si te surge cualquier duda, escríbenos por WhatsApp al 639 78 82 20.</p></div>';
+      h += '<p>Perfecto, guárdate tu precio. Cuando lo tengas claro, vuelve aquí y pide la visita; vamos a medir en 1 o 2 días. Y si te surge cualquier duda, escríbenos por WhatsApp al 654 12 89 99.</p></div>';
       el.innerHTML = h; return engancha(el, datos, st);
     }
     if (st.fase === 'comparando') h += '<p>Haces bien en comparar. Fíjate en que nuestro precio ya incluye Kömmerling, vidrio térmico, montaje con sellado y retirada de las viejas, y 3 años de garantía. Cuando lo tengas decidido, pide aquí la visita y vamos en 1 o 2 días.</p>';
     h += '<p class="ag-q">¿Quieres que vayamos a medir?</p><div class="ag-ch" data-k="visita"><button type="button" class="' + (st.visita === 'si' ? 'on' : '') + '" data-v="si">Sí, quiero la visita</button><button type="button" class="' + (st.visita === 'no' ? 'on' : '') + '" data-v="no">Ahora no</button></div>';
-    if (st.visita === 'no') h += '<p>Sin problema. Guárdate tu precio, y cuando quieras nos escribes por WhatsApp al 639 78 82 20.</p>';
+    if (st.visita === 'no') h += '<p>Sin problema. Guárdate tu precio, y cuando quieras nos escribes por WhatsApp al 654 12 89 99.</p>';
     if (st.visita === 'si') {
       var D = dias();
       h += '<p class="ag-q">Elige el día</p><div class="ag-ch" data-k="dia">' + D.map(function (d, i) {
@@ -104,8 +104,8 @@
       enviar(st, datos, { tipo: 'visita', dia: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'), diaTxt: st.diaTxt, hora: st.hora, cp: cp, calle: st.calle || '' })
         .then(function (r) {
           if (r && r.ok) { st.hecho = 1; pinta(el, datos, st); try { if (window.amsEvento) window.amsEvento('generate_lead', { pagina: location.pathname, via: 'pide_visita' }); } catch (e) {} }
-          else { go.disabled = false; err.style.color = ''; err.textContent = 'No hemos podido enviarlo. Escríbenos por WhatsApp al 639 78 82 20.'; }
-        }).catch(function () { go.disabled = false; err.style.color = ''; err.textContent = 'No hemos podido enviarlo. Escríbenos por WhatsApp al 639 78 82 20.'; });
+          else { go.disabled = false; err.style.color = ''; err.textContent = 'No hemos podido enviarlo. Escríbenos por WhatsApp al 654 12 89 99.'; }
+        }).catch(function () { go.disabled = false; err.style.color = ''; err.textContent = 'No hemos podido enviarlo. Escríbenos por WhatsApp al 654 12 89 99.'; });
     });
   }
   window.amsAgenda = function (el, datos) {

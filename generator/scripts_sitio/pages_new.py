@@ -17,7 +17,7 @@ def hero(crumb, h1, lead, visual, wa_label="Mandar una foto"):
 <div style="font-size: 14px; color: #B9C4CE"><a href="/" style="color: #B9C4CE">Inicio</a> / {crumb}</div>
 <h1 style="margin: 0; font-size: clamp(30px, 7vw, 46px); line-height: 1.1; font-weight: 800">{h1}</h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.55; color: #D3DBE2">{lead}</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="/contacto" style="{BTN}">Presupuesto gratis</a><a href="https://wa.me/34639788220" style="{BTN2}">{wa_label}</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="/contacto" style="{BTN}">Presupuesto gratis</a><a href="https://wa.me/34654128999" style="{BTN2}">{wa_label}</a></div>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; aspect-ratio: 4 / 3; max-height: 420px; border-radius: 10px; overflow: hidden; background: #1C2F3F">{visual}</div>
 </div>

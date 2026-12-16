@@ -1,7 +1,7 @@
 # Pagina de ejemplo: serie de correos automaticos para alguien interesado en ventanas.
 from pages_new import BTN, BTN2
 
-WA = "https://wa.me/34639788220"
+WA = "https://wa.me/34654128999"
 
 # (dia, etiqueta, asunto, preheader, porque, que_buscamos, foto, titular, [parrafos], [puntos], boton, boton2, ps, por_confirmar)
 CORREOS = [
@@ -76,7 +76,7 @@ CORREOS = [
      ["Hola, Marta:",
       "Soy Javi, de AMS Cerramientos. Hace unas semanas nos pediste presupuesto para cambiar las ventanas de tu piso y no queríamos dejarlo en el aire.",
       "¿Te quedó alguna duda? ¿Prefieres que te lo cuente por teléfono? ¿O todavía no es el momento? Cualquiera de las tres respuestas me vale, de verdad.",
-      "Contesta a este correo o escríbeme por WhatsApp al 639 78 82 20.",
+      "Contesta a este correo o escríbeme por WhatsApp al 654 12 89 99.",
       "Un saludo,<br>Javi<br>AMS Cerramientos"],
      [], None, None, None, False),
     ("Día 30", "Dejar la puerta abierta",
