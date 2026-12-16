@@ -7,6 +7,7 @@
 (function () {
   var INTERNAS = /^\/(mesa|crm|mis-contactos|guia-javi|panel|lupa)(\/|\.|$)/;
   var ruta = (location.pathname.replace(/\.html$/, '').replace(/\/index$/, '/') || '/').slice(0, 150);
+  if (document.documentElement.classList.contains('b-plus')) ruta += '?ams_b=plus';
   if (navigator.webdriver || INTERNAS.test(ruta) || !navigator.sendBeacon) return;
 
   function atribucion() {

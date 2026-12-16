@@ -86,19 +86,16 @@ export async function middleware(req: NextRequest) {
   }
   const pv = await privadas(req);
   if (pv) return pv;
-  /* A/B de la landing del Plan Renove (11-dic-2026). Apagado salvo que Vercel tenga AB_RENOVE=on. Solo tráfico de anuncios
-     (gclid, gbraid, wbraid o utm_medium=cpc) que llega a /ventanas-ayuda-madrid: la mitad pasa a /ventanas-ayuda-madrid-b.
-     Reparto al azar en cada visita, SIN huella de IP ni navegador y sin cookies (una huella cuenta como seguimiento aunque no
-     guarde nada; criterio del EDPB): a cambio, quien vuelva por otro anuncio puede ver la otra variante. La redirección
-     conserva entera la cadena de consulta (gclid, gbraid, wbraid y todas las utm). Sin robots. Los anuncios, palabras clave,
-     segmentación y presupuesto no cambian: el anuncio sigue apuntando a la A. */
+  /* Renove: todo el tráfico de anuncios identificado va a B con AB_RENOVE=on.
+     Prueba de WhatsApp por visita, sin cookies. Conserva los parámetros de atribución. */
   if (process.env.AB_RENOVE === "on" && req.nextUrl.pathname.replace(/\/+$/, "") === "/ventanas-ayuda-madrid") {
     const q = req.nextUrl.searchParams;
     const ua = req.headers.get("user-agent") ?? "";
     const deAnuncio = q.has("gclid") || q.has("gbraid") || q.has("wbraid") || q.get("utm_medium") === "cpc";
-    if (deAnuncio && ua && !/bot|crawl|spider|headless|lighthouse|pagespeed/i.test(ua) && crypto.getRandomValues(new Uint8Array(1))[0] % 2 === 1) {
+    if (deAnuncio && ua && !/bot|crawl|spider|headless|lighthouse|pagespeed/i.test(ua)) {
       const u = req.nextUrl.clone();
       u.pathname = "/ventanas-ayuda-madrid-b";
+      u.searchParams.set("ams_b", crypto.getRandomValues(new Uint8Array(1))[0] % 2 ? "plus" : "base");
       const r = NextResponse.redirect(u, 307);
       r.headers.set("Cache-Control", "no-store");
       return r;

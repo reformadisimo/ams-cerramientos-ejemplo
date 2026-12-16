@@ -5,6 +5,8 @@
    - Los clics en WhatsApp y en llamar se cuentan, sin datos personales.
    - Uso desde otras herramientas: window.amsLead({nombre, telefono, correo, zona, trabajo, pide}, 'calculadora'). */
 (function () {
+  var plus = document.documentElement.classList.contains('b-plus');
+  var pagina = location.pathname + (plus ? '?ams_b=plus' : '');
   var K = 'ams-origen-v2', API = '/api/contacto', DIAS = 60;
   var CAMPOS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'gbraid', 'wbraid', 'fbclid'];
   function permiso() { try { var v = JSON.parse(localStorage.getItem('ams-cookies') || 'null'); return !!(v && v.medicion === true); } catch (e) { return false; } }
@@ -25,17 +27,17 @@
   var ref = document.referrer && document.referrer.indexOf(location.host) === -1 ? document.referrer.slice(0, 300) : '';
   if (Object.keys(nuevo).length) {
     // un clic nuevo en un anuncio manda sobre lo anterior
-    o = nuevo; o.pagina_entrada = location.pathname; o.referente = ref; o.t = Date.now();
+    o = nuevo; o.pagina_entrada = pagina; o.referente = ref; o.t = Date.now();
     if (nuevo.fbclid) o.fbc = 'fb.1.' + Date.now() + '.' + nuevo.fbclid;
     guardar(o);
   } else if (!o.t) {
     // sin anuncio ni utm: directo (o la web de la que viene), con la página por la que entró
-    o = { pagina_entrada: location.pathname, referente: ref, t: Date.now() };
+    o = { pagina_entrada: pagina, referente: ref, t: Date.now() };
     if (!ref) o.fuente = 'directo';
     guardar(o);
   }
   // primer toque de la pestaña: no se pierde al recargar (sin cookies, se borra al cerrar la pestaña)
-  try { if (!sessionStorage.getItem('ams-atrib-s')) sessionStorage.setItem('ams-atrib-s', JSON.stringify({ fuente: o.gclid ? 'google-ads' : o.fbclid ? 'meta' : o.utm_source || (o.referente ? 'otra web' : 'directo'), aterrizaje: o.pagina_entrada || location.pathname })); } catch (e) {}
+  try { if (!sessionStorage.getItem('ams-atrib-s')) sessionStorage.setItem('ams-atrib-s', JSON.stringify({ fuente: o.gclid ? 'google-ads' : o.fbclid ? 'meta' : o.utm_source || (o.referente ? 'otra web' : 'directo'), aterrizaje: o.pagina_entrada || pagina })); } catch (e) {}
   window.addEventListener('ams-cookies', function () { if (permiso()) guardar(o); });
 
   function disp() { return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)) ? 'movil' : 'ordenador'; }
@@ -43,7 +45,7 @@
   function base() {
     var d = {};
     CAMPOS.concat(['pagina_entrada', 'referente', 'fbc']).forEach(function (c) { if (o[c]) d[c] = o[c]; });
-    d.pagina_envio = location.pathname; d.dispositivo = disp(); var f = fbp(); if (f) d.fbp = f;
+    d.pagina_envio = pagina; d.dispositivo = disp(); var f = fbp(); if (f) d.fbp = f;
     return d;
   }
   function enviar(cuerpo) {
@@ -120,7 +122,7 @@
   // Código de referencia al final del mensaje de WhatsApp: "(ref A-g)" = página (A, B o W de el resto de la web) y origen (g anuncio de Google, m Meta, w el resto).
   // Así quien lo recibe sabe de dónde viene y que el mensaje sale tal como lo hemos escrito. No lleva datos personales.
   function codigoRef() {
-    var r = /^\/ventanas-ayuda-madrid(\.html)?\/?$/.test(location.pathname) ? 'A' : /^\/ventanas-ayuda-madrid-b(\.html)?\/?$/.test(location.pathname) ? 'B' : 'W';
+    var r = /^\/ventanas-ayuda-madrid(\.html)?\/?$/.test(location.pathname) ? 'A' : /^\/ventanas-ayuda-madrid-b(\.html)?\/?$/.test(location.pathname) ? (plus ? 'B+' : 'B') : 'W';
     var fuente = (o.gclid || o.gbraid || o.wbraid || o.utm_medium === 'cpc') ? 'g' : o.fbclid ? 'm' : 'w';
     return r + '-' + fuente;
   }
@@ -151,7 +153,7 @@
     else if (h.indexOf('wa.me') !== -1 || h.indexOf('api.whatsapp.com') !== -1) tipo = 'whatsapp';
     if (!tipo || Date.now() - ultimo < 3000) return;
     ultimo = Date.now();
-    var d = base(); d.tipo = 'clic'; d.clic = tipo; d.pagina = location.pathname;
+    var d = base(); d.tipo = 'clic'; d.clic = tipo; d.pagina = pagina;
     enviar(d);
   }, true);
 })();
