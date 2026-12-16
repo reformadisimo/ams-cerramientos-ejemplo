@@ -1,43 +1,39 @@
 {
- "version": "2026-12-15T17:55",
- "fecha": "15 de diciembre de 2026",
- "aviso": "Ya ves cómo va cada cliente en su tarjeta de Contactos, sin abrirla.",
+ "version": "2026-12-16T09:00",
+ "fecha": "16 de diciembre de 2026",
+ "aviso": "Tu número nuevo, el 654 12 89 99, ya está en la web, Google y tus redes. Mira qué te queda a ti.",
  "ultimo": [
   {
-   "f": "15 dic",
-   "t": "Contactos: cada tarjeta enseña cómo va el cliente\n- **Lo que nos contaste:** querías poner un teléfono o nombre y ver la tarjeta entera del cliente: si le has llamado, si te dijo que no, si eran 5 ventanas. Así, repasando todos, sabes cómo está el tema\n- **Hecho:** ahora cada persona de la lista enseña, sin tocarla, cómo va, lo que pide, por qué no salió y el último apunte con su fecha. La lupa busca también ahí\n- **Pregunta:** si te falta algo más en la tarjeta, por ejemplo cuántas veces has llamado, dínoslo\n- **Si no lo ves:** cierra la app del todo y vuelve a abrirla"
+   "f": "16 dic",
+   "t": "Tu número nuevo, en todos los sitios\n- **Hecho:** el 654 12 89 99 ya está en la web, en los anuncios, en tu ficha de Google y en Bing. También en Facebook, Instagram y LinkedIn, con sus publicaciones. El fijo se queda igual\n- **Vídeo de empresa:** lo hemos cambiado en las redes por la versión con el número nuevo y hemos retirado las copias antiguas\n- **Te toca a ti:** terminar la verificación de Google y dejar listo tu WhatsApp Business (mira las tareas)"
+  },
+  {
+   "f": "16 dic",
+   "t": "Tus dudas de esta mañana\n- **Vídeo:** no sabías dónde verlo; te lo hemos mandado adjunto en el correo\n- **WhatsApp con Facebook:** te dice que la página no existe; seguramente estás en otra cuenta de Facebook. Mándanos un pantallazo y lo vemos, no corre prisa\n- **Verificación de Google:** el número DUNS es opcional, déjalo en blanco"
   },
   {
    "f": "15 dic",
-   "t": "Chats de WhatsApp: esperas un par de días\n- **Qué nos cuentas:** necesitas un par de días para ver si te lo solucionan\n- **Qué hacemos:** esperamos. Cuando puedas, sigue pendiente decirnos los números (tarea de arriba). Mientras tanto, no cambies más números"
+   "t": "Tus números de WhatsApp\n- **Qué nos cuentas:** el de WhatsApp Business es el 654 12 89 99 y quieres que los clientes escriban ahí. El 639 78 82 20 es tu WhatsApp personal. Los chats borrados no tenían copia y los das por perdidos\n- **Qué hacemos:** cambiamos el número en la web, los anuncios y las redes"
+  },
+  {
+   "f": "15 dic",
+   "t": "Contactos: cada tarjeta enseña cómo va el cliente\n- **Lo que nos contaste:** querías poner un teléfono o nombre y ver la tarjeta entera del cliente: si le has llamado, si te dijo que no, si eran 5 ventanas\n- **Hecho:** ahora cada persona de la lista enseña, sin tocarla, cómo va, lo que pide, por qué no salió y el último apunte con su fecha. La lupa busca también ahí\n- **Si no lo ves:** cierra la app del todo y vuelve a abrirla"
   },
   {
    "f": "14 dic",
-   "t": "Lupa y «Ver chat» en contactos\n- **Hecho:** la lupa de Contactos busca por teléfono (escrito como quieras), nombre, pueblo y notas\n- **Ver chat:** botón nuevo en la ficha que abre la conversación de WhatsApp sin enviar nada\n- **Pregunta:** ¿te sirve abrir el chat de WhatsApp o querías ver otra cosa, por ejemplo las notas de cada llamada?"
+   "t": "Lupa y «Ver chat» en contactos\n- **Hecho:** la lupa de Contactos busca por teléfono (escrito como quieras), nombre, pueblo y notas\n- **Ver chat:** botón nuevo en la ficha que abre la conversación de WhatsApp sin enviar nada"
   },
   {
    "f": "14 dic",
-   "t": "Tus chats de WhatsApp y el WhatsApp Business\n- **Qué nos cuentas:** al poner WhatsApp Business, con los dos números, se borraron las conversaciones y no había copia de seguridad en el iPhone\n- **Qué hacemos:** te mandamos cómo mirar si hay copia, cómo dejar el perfil de empresa y los mensajes automáticos (saludo, ausencia y respuestas rápidas)\n- **Lo que necesitamos de ti:** cuatro respuestas cortas sobre tus números, en la tarea de arriba\n- **Tus contactos de la web siguen todos en la app**"
-  },
-  {
-   "f": "14 dic",
-   "t": "Botón para guardar contactos\n- **Hecho:** en la ficha de cada contacto con teléfono ya sale «Guardar en mi móvil». Te baja una tarjeta con el nombre y el teléfono y la añades a tu agenda\n- **Tu respuesta:** nos dices gracias por el botón\n- **Idea nueva:** quieres un buscador (una lupa) en contactos, para escribir un teléfono o un nombre y ver su información. Ya la tienes, mira la entrada de abajo"
-  },
-  {
-   "f": "14 dic",
-   "t": "Tus respuestas del fin de semana\n- **WhatsApp:** vas a poner otro número para la empresa, en WhatsApp y en los contactos. En cuanto lo tengas de alta, nos lo pasas y lo cambiamos en la web y en los anuncios\n- **Contactos:** entre el jueves y el viernes entraron 4 por WhatsApp. Gracias por contarlo\n- **Zonas:** te interesa Ciudalcampo y Colmenar Viejo no. Lo revisamos"
-  },
-  {
-   "f": "11 dic",
-   "t": "Tu WhatsApp de empresa\n- Te mandamos el logo de AMS para cambiar la foto de perfil, y te proponemos WhatsApp Business\n- Nos dices que lo harás. Gracias; dinos qué opción prefieres y lo dejamos listo"
+   "t": "Botón para guardar contactos\n- **Hecho:** en la ficha de cada contacto con teléfono ya sale «Guardar en mi móvil». Te baja una tarjeta con el nombre y el teléfono y la añades a tu agenda\n- **Tu respuesta:** nos dices gracias por el botón"
   }
  ],
  "cuentas": {
-  "ads": "Tu cuenta de Google Ads (con tu Gmail amscerramientos@gmail.com) está conectada con Casiopea 360 y la sigues controlando tú. Desde el 1 de diciembre están en marcha los anuncios de ventanas, con unos 500 € al mes repartidos de lunes a jueves, de 8:00 a 22:00; desde el 10 de diciembre llevan el Plan Renove como gancho y apuntan a la página de la ayuda. Las cancelas están en pausa. Quien paga ya es AMS CERRAMIENTOS Y SERVICIOS, S.L., con tu tarjeta de siempre. Google nos pide verificar al anunciante antes del 5 de enero: te avisamos cuando te toque subir tus documentos. Facebook e Instagram: la página de Facebook nueva la creas tú (la de Raúl se elimina) y luego nos das acceso como socio.",
+  "ads": "Tu cuenta de Google Ads (con tu Gmail amscerramientos@gmail.com) está conectada con Casiopea 360 y la sigues controlando tú. Desde el 1 de diciembre están en marcha los anuncios de ventanas, con unos 500 € al mes repartidos de lunes a jueves, de 8:00 a 22:00; desde el 10 de diciembre llevan el Plan Renove como gancho y apuntan a la página de la ayuda. Las cancelas están en pausa. Quien paga ya es AMS CERRAMIENTOS Y SERVICIOS, S.L., con tu tarjeta de siempre. Google pide verificar al anunciante antes del 5 de enero: ya la has empezado, falta terminarla (mira las tareas). La extensión de llamada de la campaña Zona norte ya marca tu móvil nuevo, el 654 12 89 99. Facebook e Instagram: la página de Facebook nueva la creas tú (la de Raúl se elimina) y luego nos das acceso como socio.",
   "analytics": "Ya tienes tu propia cuenta de Google Analytics, creada por ti con tu correo de Gmail de empresa, y nos has dado acceso de administrador. Nos has pasado el código de medición para conectarla con la web nueva.",
   "dominio": "Tuyo, en DonDominio, a tu nombre, y se renueva solo. Tu web nueva está en amscerramientos.es desde el 2 de noviembre. Tu correo info@amscerramientos.es también está ya en DonDominio (desde el 3 de noviembre), a tu nombre, y desde el 11 de noviembre lo recibes bien en tu Outlook.",
   "search": "Search Console: ya eres propietario con amscerramientos@gmail.com. Le hemos enviado a Google el mapa de tu web nueva (70 páginas). Clarity (cómo se mueve la gente por la web): ya estás dentro como administrador. Bing: entra una vez en bing.com/webmasters con tu Gmail y pulsa «Importar».",
-  "ficha": "Ya tenemos acceso a tu ficha de Google: descripción nueva, logo y portada con un trabajo tuyo. Las reseñas las contestamos nosotros cada semana; las malas, siempre contigo antes. Tu ficha ya está también en Bing, conectada con la de Google: lo que cambiemos en Google se copia solo."
+  "ficha": "Ya tenemos acceso a tu ficha de Google: descripción nueva, logo y portada con un trabajo tuyo. Las reseñas las contestamos nosotros cada semana; las malas, siempre contigo antes. Tu ficha ya está también en Bing, conectada con la de Google: lo que cambiemos en Google se copia solo. Ya lleva tu teléfono nuevo, el 654 12 89 99, el botón de chat de WhatsApp y tus perfiles de Facebook, Instagram y LinkedIn. En Bing aparece el mismo número."
  },
  "resueltas": [
   1,
@@ -77,11 +73,11 @@
  "enlace": "#tareas",
  "tareas": [
   {
-   "t": "WhatsApp: no toques nada más y mira si hay copia de seguridad (2 minutos)\n- Sentimos lo de los chats que se borraron. Antes de nada, **no desinstales nada y no cambies más números**\n1. En WhatsApp entra en **Ajustes**, luego **Chats** y luego **Copia de seguridad**\n2. Si pone una **fecha de última copia**, es posible recuperarlos. Dinos qué fecha ves y te explicamos cómo\n3. **No pulses «Crear copia ahora»**: una copia nueva, ya sin los chats, puede sustituir a la buena\n- Nos has dicho que necesitas un par de días para ver si te lo solucionan: perfecto, sin prisa\n- Tus contactos de la web **no se han perdido**: siguen en la app de contactos, con su teléfono, lo que piden y tus notas. Con la lupa y el botón **WhatsApp** puedes volver a escribirles\nCuatro cosas, con una línea cada una\n1. ¿Qué número tienes ahora en WhatsApp Business?\n2. ¿Qué número tienes en el WhatsApp de siempre?\n3. ¿Con cuál quieres que te escriban los clientes de la web y de los anuncios?\n4. ¿En cuál de las dos aplicaciones estaban los chats que se borraron?\n> Te hemos mandado por correo el paso a paso, el perfil de empresa y los mensajes automáticos listos para pegar.",
-   "prio": "Hoy"
+   "t": "WhatsApp: chats borrados, ya está aclarado\n- Nos dices que no había copia de seguridad y que lo das por perdido: entendido, a otra cosa\n- Tus contactos de la web siguen todos en la app de contactos, con teléfono, lo que piden y tus notas\n- Ya tenemos tus números: WhatsApp Business **654 12 89 99** para los clientes de la web y los anuncios, y el 639 78 82 20 es tu WhatsApp personal de siempre\n> Gracias, Javi. Ya está cambiado en la web y en las redes.",
+   "hecho": true
   },
   {
-   "t": "Verificación de Google: cuando te avisemos, sube el certificado y el DNI\n- **Ahora no tienes que hacer nada**: primero Google revisa nuestra parte y te avisamos\n- Cuando te toque, te mandamos el enlace. Ten a mano el **certificado de situación censal** y tu **DNI** (foto original con el móvil, por delante y por detrás)\n- Se sube **directamente en la página de Google**, nunca por correo\n> Plazo de Google: **5 de enero**. Tus anuncios siguen funcionando mientras tanto.",
+   "t": "Verificación de Google: termínala antes del 5 de enero (10 minutos)\n- Ya la has empezado: gracias\n- **El número DUNS es opcional**: déjalo en blanco y pulsa «Enviar»\n- **Comprueba la ciudad**: la que escribas (Alcalá de Henares) tiene que coincidir con la del certificado censal\n- Ten a mano el **certificado de situación censal** y tu **DNI** (foto original con el móvil, por delante y por detrás)\n- Se sube **directamente en la página de Google**, nunca por correo\n- Cuando termines, mándanos un pantallazo de la confirmación\n> Tus anuncios siguen funcionando mientras tanto.",
    "prio": "Antes del 5 de enero"
   },
   {
@@ -102,7 +98,11 @@
    "prio": "Muy importante"
   },
   {
-   "t": "Tu WhatsApp de empresa: logo de AMS y, mejor, WhatsApp Business (10 minutos)\n- Todos los contactos de los anuncios te escriben al número de la web y ahora ven una foto de luces de Navidad. Con el logo de AMS dan más confianza\n- **1.** Cambia la foto de perfil por el logo de AMS: te lo mandamos ya preparado por correo (archivo ams-logo-whatsapp.png)\n- **2.** Mejor aún, instala WhatsApp Business: es gratis, va sobre el mismo número y no pierdes tus chats. Permite poner nombre de empresa, dirección, horario, web y mensaje de bienvenida\n- Si no te convence, otra opción es una eSIM nueva solo para la empresa: tienes dos números en el mismo móvil y, si lo haces, nosotros cambiamos el número en la web y en los anuncios\n- Nos dices que vas a poner otro número para la empresa, en WhatsApp y en los contactos\n- Cuando lo tengas de alta, pásanoslo y lo cambiamos en la web y en los anuncios\n- Has instalado WhatsApp Business, pero se borraron los chats: mira la tarea de arriba",
+   "t": "Deja tu WhatsApp Business listo (10 minutos)\n- Ya sabemos que los clientes te escriben al **654 12 89 99**: la web y las redes ya lo llevan\n- **1.** Pon el logo de AMS como foto y rellena el perfil: nombre AMS Cerramientos, descripción corta, horario (8 a 14 y 15 a 19), correo y web. Los textos van en el correo de hoy\n- **2.** Activa en Herramientas el mensaje de saludo y el de ausencia (los tienes escritos en el correo del 14 de diciembre)\n- **3.** Enlázalo con Facebook e Instagram, en Herramientas. Si te sale «la página no existe», mira en la app de Facebook, en tu foto de perfil, si «AMS Cerramientos» aparece en tus páginas. Si no, estás en otra cuenta de Facebook. Mándanos un pantallazo y lo vemos. Puede esperar\n- **4.** Instagram: añade la opción de contacto del perfil\n> Cuando acabes, mándanos tres pantallazos: la confirmación de Google, tu WhatsApp Business configurado y la opción de contacto de Instagram.",
+   "prio": "Importante"
+  },
+  {
+   "t": "Mira el vídeo nuevo de la ayuda del Plan Renove\n- Dura 25 segundos, es vertical y lleva música. Va adjunto en el correo de hoy: pulsa el archivo AMS-Plan-Renove-vertical.mp4 para verlo\n- Dinos si te gusta y si lo publicamos en Instagram, Facebook, LinkedIn y tu ficha de Google\n> No lo publicamos hasta que nos digas que sí.",
    "prio": "Importante"
   },
   {
