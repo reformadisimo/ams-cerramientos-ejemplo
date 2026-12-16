@@ -196,7 +196,7 @@
       var doc = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), y = 20, W = 210, M = 18;
       var txt = function (t, size, bold, color) { doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size); doc.setTextColor.apply(doc, color || [18, 32, 43]); var l = doc.splitTextToSize(t, W - 2 * M); if (y + l.length * size * 0.42 > 280) { doc.addPage(); y = 20; } doc.text(l, M, y); y += l.length * size * 0.42 + 2; };
       doc.setFillColor(31, 111, 178); doc.rect(0, 0, W, 12, 'F');
-      txt('AMS Cerramientos', 20, true); txt('Ventanas de PVC · 639 78 82 20 · amscerramientos.es', 9, false, [74, 90, 104]);
+      txt('AMS Cerramientos', 20, true); txt('Ventanas de PVC · 654 12 89 99 · amscerramientos.es', 9, false, [74, 90, 104]);
       y += 4; txt('Precio orientativo de tus ventanas', 15, true);
       txt('Fecha: ' + new Date().toLocaleDateString('es-ES') + '   ·   Para: ' + (u.nombre || '-') + '   ·   Código postal: ' + u.cp + (u.pueblo ? ' (' + u.pueblo + ')' : ''), 10, false, [74, 90, 104]);
       y += 3; txt(eur(u.precio.low) + ' a ' + eur(u.precio.high), 24, true, [27, 107, 58]);
@@ -205,7 +205,7 @@
       u.datos.forEach(function (x, k) { var p = u.precio.lineas[k]; txt('· ' + linea(x, k) + (p ? ': ' + eur(p.low) + ' a ' + eur(p.high) : ''), 11); });
       y += 4;
       txt('Las medidas se han calculado con la foto y el folio, y son aproximadas. Antes de fabricar vamos a tu casa, medimos y te damos el presupuesto definitivo por escrito, sin compromiso.', 10, false, [74, 90, 104]);
-      txt('Te contestamos lo antes posible y vamos a medir en 1 o 2 días. Si lo prefieres, escríbenos por WhatsApp al 654 12 89 99.', 10, false, [74, 90, 104]);
+      txt('Te contestamos lo antes posible y vamos a medir en 1 o 2 días. Si lo prefieres, llámanos o escríbenos por WhatsApp al 654 12 89 99.', 10, false, [74, 90, 104]);
       u.fotos.forEach(function (f, k) {
         if (!f) return;
         var im = new Image(); im.src = f;
@@ -222,7 +222,7 @@
     res.hidden = false;
     if (!r.precio || !r.precio.low) {
       res.innerHTML = '<p style="margin:0;line-height:1.55">' + esc(r.aviso || 'No hemos podido calcular el precio con esas medidas. Te contestamos lo antes posible.') + '</p>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="b1" href="tel:+34639788220">Llamar</a><a class="b2" href="https://wa.me/34654128999">Escribir por WhatsApp</a></div>';
+        '<div style="display:flex;flex-wrap:wrap;gap:12px"><a class="b1" href="tel:+34654128999">Llamar</a><a class="b2" href="https://wa.me/34654128999">Escribir por WhatsApp</a></div>';
     } else {
       ultimo = { nombre: n, cp: cp, pueblo: pueblo, datos: datos, fotos: fotos, precio: r.precio };
       res.innerHTML = '<p style="margin:0;color:#4A5A68;font-weight:600">Tu precio orientativo</p>' +
@@ -230,7 +230,7 @@
         '<ul>' + datos.map(function (x, k) { var p = r.precio.lineas[k]; return '<li>' + esc(linea(x, k)) + (p ? ': <b>' + eur(p.low) + ' a ' + eur(p.high) + '</b>' : '') + '</li>'; }).join('') + '</ul>' +
         (r.correo ? '<p style="margin:0;color:#1B6B3A;font-weight:600">Te lo hemos mandado a ' + esc(m) + '.</p>' : '') +
         '<p style="margin:0;line-height:1.55"><b>¿Y ahora?</b> Te contestamos lo antes posible y vamos a medir en 1 o 2 días, para darte el presupuesto definitivo por escrito, sin compromiso.</p>' +
-        '<div style="display:flex;flex-wrap:wrap;gap:12px"><button type="button" class="b1" id="sv-pdf">Descargar en PDF</button><a class="b2" href="tel:+34639788220">Llamar ahora</a><a class="b2" href="https://wa.me/34654128999">WhatsApp</a></div>';
+        '<div style="display:flex;flex-wrap:wrap;gap:12px"><button type="button" class="b1" id="sv-pdf">Descargar en PDF</button><a class="b2" href="tel:+34654128999">Llamar ahora</a><a class="b2" href="https://wa.me/34654128999">WhatsApp</a></div>';
       document.getElementById('sv-pdf').addEventListener('click', pdf);
     }
     res.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -260,11 +260,11 @@
     }).catch(function () { return manda(datos); }).then(function (r) {
       bt.disabled = false;
       if (!r || !r.ok) {
-        var mot = { cp: 'Revisa el código postal.', correo: 'Revisa el correo.', demasiados: 'Has hecho muchas consultas seguidas. Llámanos al 639 78 82 20 y te lo calculamos.' };
-        msg((r && mot[r.motivo]) || 'No hemos podido calcular el precio ahora. Llámanos al 639 78 82 20.', 1); return;
+        var mot = { cp: 'Revisa el código postal.', correo: 'Revisa el correo.', demasiados: 'Has hecho muchas consultas seguidas. Llámanos al 654 12 89 99 y te lo calculamos.' };
+        msg((r && mot[r.motivo]) || 'No hemos podido calcular el precio ahora. Llámanos al 654 12 89 99.', 1); return;
       }
       msg(''); pinta(r, n, cp, pueblo, datos, fotos, m);
       if (r.precio && r.precio.low && window.amsPideVisita) { var ag = document.createElement('div'); res.appendChild(ag); window.amsPideVisita(ag, { nombre: n, telefono: t, correo: m, cp: cp, zona: cp + (pueblo ? ' ' + pueblo : ''), resumen: 'Precio con fotos: ' + datos.length + ' ventana' + (datos.length === 1 ? '' : 's') + ', ' + eur(r.precio.low) + ' a ' + eur(r.precio.high), canal: 'sin-visita', clave: 'sv' }); }
-    }).catch(function () { bt.disabled = false; msg('No hemos podido calcular el precio ahora. Llámanos al 639 78 82 20.', 1); });
+    }).catch(function () { bt.disabled = false; msg('No hemos podido calcular el precio ahora. Llámanos al 654 12 89 99.', 1); });
   });
 })();

@@ -93,7 +93,7 @@ module.exports = async (req, res) => {
     '<p>Te llamamos o te escribimos por WhatsApp para <b>confirmártela</b>. Si a esa hora no podemos, te proponemos otra muy cerca.</p>' +
     '<p>En la visita medimos, te enseñamos los modelos y te damos el presupuesto definitivo por escrito, gratis y sin compromiso. Como ya conoces tu precio, el definitivo sale prácticamente igual.</p>' +
     '<p>Te pedimos un favor: si cambian tus planes o todavía no lo tienes decidido, avísanos y la movemos sin problema. Así podemos atender antes a quien está listo para empezar, y cuando seas tú, iremos igual de rápido a tu casa.</p>' +
-    '<p>Un saludo,<br>AMS Cerramientos<br>639 78 82 20</p></div>';
+    '<p>Un saludo,<br>AMS Cerramientos<br>654 12 89 99</p></div>';
   const manda = body => fetch('https://api.resend.com/emails', { method: 'POST', headers: { Authorization: 'Bearer ' + clave, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(x => x.ok).catch(() => false);
   const envios = [manda({ from: DE, to: PARA.split(',').map(s => s.trim()).filter(Boolean), bcc: AV.bcc, reply_to: mailOk ? mail : undefined, subject: (prisa ? '[Llamar ya] ' : '') + 'PIDE VISITA · ' + (CANALES[canal] || 'Web') + ': ' + nombre + ' · ' + diaTxt + ' a las ' + hora + ' · ' + cp, html: htmlAms })];
   if (mailOk) envios.push(manda({ from: DE, to: [mail], reply_to: RESPONDER_A, subject: 'Tu visita con AMS Cerramientos: ' + diaTxt + ' a las ' + hora + ' (te la confirmamos)', html: htmlCli }));

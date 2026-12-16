@@ -171,7 +171,7 @@ def p_garantia():
         ("Mínimo 2 años en todos los trabajos", "Cualquier trabajo de AMS tiene al menos dos años de garantía."),
         ("10 años en perfiles Kömmerling", "Respaldo de la marca en los perfiles, con nosotros como instalador oficial."),
         ("5 años en cancelas soldadas", "En la estructura soldada de las cancelas de aluminio."),
-        ("Si algo falla, nos avisas y lo vemos", "Mándanos una foto por WhatsApp o llámanos al 639 78 82 20. Lo miramos y, si está cubierto, lo arreglamos."),
+        ("Si algo falla, nos avisas y lo vemos", "Mándanos una foto por WhatsApp o llámanos al 654 12 89 99. Lo miramos y, si está cubierto, lo arreglamos."),
     ]), bg="#FFFFFF", pad="24px 24px 56px")
     s4 = sec('<h2 style="margin:0;font-size:22px;font-weight:800">¿Quieres comprobarlo?</h2><p style="margin:0;line-height:1.6;max-width:760px">Mira nuestras <a href="/trabajos" style="color:#B8430A;font-weight:700">obras</a>, lee lo que dicen <a href="/empresa" style="color:#B8430A;font-weight:700">nuestros clientes</a> y calcula tu precio en la <a href="/configurador" style="color:#B8430A;font-weight:700">calculadora</a>. Y si tienes otro presupuesto, <a href="/revisa-tu-presupuesto" style="color:#B8430A;font-weight:700">revísalo aquí</a>: te decimos la verdad, aunque sea que el otro está bien.</p>', bg="#F3F5F7", pad="40px 24px 72px")
     return ("/garantia-y-postventa", "garantia-y-postventa.html", "Garantía y servicio postventa | AMS Cerramientos",

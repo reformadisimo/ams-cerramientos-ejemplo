@@ -4,7 +4,7 @@ from pages_new import sec
 EMP = "AMS Cerramientos y Servicios S.L."
 DIR = "C/ Siete Picos 28, 28810 Villalbilla (Madrid)"
 MAIL = "info@amscerramientos.es"
-TEL = "639 78 82 20 / 91 883 35 12"
+TEL = "654 12 89 99 / 91 883 35 12"
 AVISO = '<div style="padding:14px 18px;border-left:4px solid #C2410C;background:#FDF1EA;border-radius:4px;font-size:15px;line-height:1.5"><b>Borrador pendiente de revisión.</b> Los datos mercantiles (CIF e inscripción) proceden de un directorio público de empresas y hay que confirmarlos con la escritura. Falta la revisión jurídica final antes de publicar la web con el dominio real.</div>'
 ST = 'style="margin:0;font-size:16px;line-height:1.65"'
 H2 = 'style="margin:18px 0 0;font-size:22px;font-weight:800"'

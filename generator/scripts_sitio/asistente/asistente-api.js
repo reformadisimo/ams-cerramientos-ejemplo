@@ -72,8 +72,8 @@ module.exports = async (req, res) => {
     return res.json({ ok });
   }
 
-  if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: 'El asistente aún no está activado en este servidor. Llámanos al 639 78 82 20.' });
-  if (!limite(ip, usos, 30, 600000)) return res.status(429).json({ error: 'Has enviado muchos mensajes seguidos. Espera unos minutos o llámanos al 639 78 82 20.' });
+  if (!process.env.ANTHROPIC_API_KEY) return res.status(503).json({ error: 'El asistente aún no está activado en este servidor. Llámanos al 654 12 89 99.' });
+  if (!limite(ip, usos, 30, 600000)) return res.status(429).json({ error: 'Has enviado muchos mensajes seguidos. Espera unos minutos o llámanos al 654 12 89 99.' });
   let m = Array.isArray(b.mensajes) ? b.mensajes : [];
   m = m.filter(x => x && (x.role === 'user' || x.role === 'assistant') && typeof x.content === 'string' && x.content.trim())
     .slice(-20).map(x => ({ role: x.role, content: x.content.slice(0, 4000) }));
@@ -120,6 +120,6 @@ module.exports = async (req, res) => {
       if (enviado || i === MODELOS.length - 1) break;
     }
   }
-  res.write('\n\nAhora mismo no puedo responder. Llámanos al 639 78 82 20 o escríbenos por WhatsApp.');
+  res.write('\n\nAhora mismo no puedo responder. Llámanos al 654 12 89 99 o escríbenos por WhatsApp.');
   return res.end();
 };

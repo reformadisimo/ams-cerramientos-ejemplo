@@ -170,7 +170,7 @@ async function envia(txt){
   var limite=setTimeout(function(){control.abort()},45000);
   try{
     var r=await fetch('/api/asistente',{method:'POST',headers:{'Content-Type':'application/json'},signal:control.signal,body:JSON.stringify({cid:cid,pagina:PAG,mensajes:msgs.slice(-20)})});
-    if(!r.ok){var j={};try{j=await r.json()}catch(e){}throw new Error(j.error||'No he podido responder ahora. Llámanos al 639 78 82 20.')}
+    if(!r.ok){var j={};try{j=await r.json()}catch(e){}throw new Error(j.error||'No he podido responder ahora. Llámanos al 654 12 89 99.')}
     var lec=r.body.getReader(),dec=new TextDecoder();
     for(;;){var x=await lec.read();if(x.done)break;acum+=dec.decode(x.value,{stream:true});
       if(!burbuja){t.remove();burbuja=document.createElement('div');burbuja.className='m a';m.appendChild(burbuja)}
@@ -180,7 +180,7 @@ async function envia(txt){
     else medir('respuesta');
   }catch(e){
     t.remove();medir('error');
-    acum='No he podido completar la respuesta. Puedes volver a intentarlo, pedir que te llamemos o llamar al 639 78 82 20.';
+    acum='No he podido completar la respuesta. Puedes volver a intentarlo, pedir que te llamemos o llamar al 654 12 89 99.';
     if(!burbuja){burbuja=document.createElement('div');burbuja.className='m a';m.appendChild(burbuja)}
     burbuja.innerHTML=fmt(acum);m.scrollTop=m.scrollHeight;
   }finally{clearTimeout(limite)}
@@ -200,9 +200,9 @@ async function contacto(){
     try{if(window.amsLead)window.amsLead({nombre:nm,telefono:tl,pide:'Ha dejado sus datos en el chat de la web'},'chat')}catch(e){}
     var r=await fetch('/api/asistente',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({accion:'contacto',cid:cid,pagina:PAG,nombre:nm,telefono:tl,consentimiento:true,origen:window.amsOrigen?window.amsOrigen():null,mensajes:msgs.slice(-12)})});
     var j=await r.json();
-    if(r.ok&&j.ok){medir('llamada_confirmada');llamada(false);mo.textContent='';$('asnm').value=$('astl').value='';$('asok').checked=false;msgs.push({role:'assistant',content:'Gracias'+(nm?', '+nm:'')+'. He pasado tu teléfono al equipo de AMS y te llamarán. Si es urgente, puedes llamar ya al 639 78 82 20.'});guarda();pinta()}
-    else mo.textContent='No se ha podido enviar. Llama al 639 78 82 20.';
-  }catch(e){mo.textContent='No se ha podido enviar. Llama al 639 78 82 20.'}
+    if(r.ok&&j.ok){medir('llamada_confirmada');llamada(false);mo.textContent='';$('asnm').value=$('astl').value='';$('asok').checked=false;msgs.push({role:'assistant',content:'Gracias'+(nm?', '+nm:'')+'. He pasado tu teléfono al equipo de AMS y te llamarán. Si es urgente, puedes llamar ya al 654 12 89 99.'});guarda();pinta()}
+    else mo.textContent='No se ha podido enviar. Llama al 654 12 89 99.';
+  }catch(e){mo.textContent='No se ha podido enviar. Llama al 654 12 89 99.'}
   finally{esperando=false;$('asen').disabled=false}
 }
 function ini(){var l=document.createElement('link');l.rel='stylesheet';l.href='/asistente.css?v=297';document.head.appendChild(l);crea()}

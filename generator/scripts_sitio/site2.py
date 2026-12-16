@@ -228,9 +228,9 @@ var n=nombre.replace(/</g,'');
 if(window.amsEvento)window.amsEvento('generate_lead',{pagina:location.pathname,via:movil?'whatsapp':'correo'});
 var ok=document.createElement('div');ok.className='form-ok';ok.setAttribute('role','status');
 if(movil){window.open(waUrl,'_blank');
-ok.innerHTML='<strong>Gracias, '+n+'. Se abre WhatsApp con tu petición: solo tienes que pulsar enviar.</strong><br>Si no se ha abierto, <a href="'+waUrl+'" target="_blank" rel="noopener">pulsa aquí</a> o llámanos al <a href="tel:+34639788220">639 78 82 20</a>.';}
+ok.innerHTML='<strong>Gracias, '+n+'. Se abre WhatsApp con tu petición: solo tienes que pulsar enviar.</strong><br>Si no se ha abierto, <a href="'+waUrl+'" target="_blank" rel="noopener">pulsa aquí</a> o llámanos al <a href="tel:+34654128999">654 12 89 99</a>.';}
 else{window.location.href=mailUrl;
-ok.innerHTML='<strong>Gracias, '+n+'. Se abre tu programa de correo con la petición preparada: solo tienes que pulsar enviar.</strong><br>Si no se ha abierto, puedes <a href="'+mailUrl+'">escribirnos a info@amscerramientos.es</a>, <a href="'+waUrl+'" target="_blank" rel="noopener">enviarla por WhatsApp</a> o llamarnos al <a href="tel:+34639788220">639 78 82 20</a>.';}
+ok.innerHTML='<strong>Gracias, '+n+'. Se abre tu programa de correo con la petición preparada: solo tienes que pulsar enviar.</strong><br>Si no se ha abierto, puedes <a href="'+mailUrl+'">escribirnos a info@amscerramientos.es</a>, <a href="'+waUrl+'" target="_blank" rel="noopener">enviarla por WhatsApp</a> o llamarnos al <a href="tel:+34654128999">654 12 89 99</a>.';}
 f.replaceWith(ok);});});
 })();
 """
@@ -304,7 +304,7 @@ def header(cur):
 <div class="actions">
 {lectura.BTN}
 <a href="/contacto" class="btn-quote">Presupuesto gratis</a>
-<a href="tel:+34639788220" class="btn-call" aria-label="Llamar al 639 78 82 20">{ICON_PHONE}<span>639 78 82 20</span></a>
+<a href="tel:+34654128999" class="btn-call" aria-label="Llamar al 654 12 89 99">{ICON_PHONE}<span>654 12 89 99</span></a>
 </div>
 </div>
 <nav id="mobile" class="mobile" aria-label="Menú móvil"><div class="mobile-in">{mob}</div></nav>
@@ -314,7 +314,7 @@ def header(cur):
 
 FOOTER = '''<footer class="site-footer">
 <div class="foot">
-<div><a href="/" class="logo logo-foot"><img src="/img/logo-ams-blanco.svg" alt="AMS Cerramientos" width="302" height="100"></a><span>AMS Cerramientos y Servicios S.L.</span><span>C/ Siete Picos 28, 28810 Villalbilla (Madrid)</span><a href="tel:+34918833512">91 883 35 12</a><a href="tel:+34639788220">639 78 82 20</a><a href="mailto:info@amscerramientos.es">info@amscerramientos.es</a></div>
+<div><a href="/" class="logo logo-foot"><img src="/img/logo-ams-blanco.svg" alt="AMS Cerramientos" width="302" height="100"></a><span>AMS Cerramientos y Servicios S.L.</span><span>C/ Siete Picos 28, 28810 Villalbilla (Madrid)</span><a href="tel:+34918833512">91 883 35 12</a><a href="tel:+34654128999">654 12 89 99</a><a href="mailto:info@amscerramientos.es">info@amscerramientos.es</a></div>
 <div><strong>Productos</strong>''' + "".join(f'<a href="{u}">{t}</a>' for u, t in PRODUCTOS) + '''</div>
 <div><strong>Servicios</strong>''' + "".join(f'<a href="{u}">{t}</a>' for u, t in SERVICIOS) + '''</div>
 <div><strong>AMS</strong><a href="/empresa">Quiénes somos</a><a href="/garantia-y-postventa">Garantía y postventa</a><a href="/trabajos">Trabajos realizados</a><a href="/acabados">Acabados y calidades</a><a href="/blog">Blog y guías</a><a href="/revisa-tu-presupuesto">Revisa tu presupuesto</a><a href="/diagnostico">Diagnóstico de ventanas</a><a href="/simulador">Simulador de ahorro</a><a href="/glosario">Glosario</a><a href="/configurador">Calcula tu precio</a><a href="/contacto">Contacto</a></div>
@@ -622,7 +622,7 @@ def write(path_out, cur, title, desc, body):
 {body}
 </main>
 {foot}
-<script src="/web.js?v=302"></script>
+<script src="/web.js?v=303"></script>
 </body>
 </html>
 '''
@@ -663,7 +663,7 @@ DESCS = {
     "/blog/cerrar-terraza-antes-de-navidad": "Cerrar la terraza antes de las fiestas: plazos, pasos y qué preparar para llegar a tiempo.",
     "/blog/ayudas-cambiar-ventanas-madrid": "Ayudas para cambiar ventanas en Madrid en 2026: qué se puede pedir, requisitos y cómo gestionarlo.",
     "/alcala-de-henares": "Ventanas y cerramientos en Alcalá de Henares: fabricantes locales, licencias, plazos y presupuesto gratis. AMS Cerramientos.",
-    "/contacto": "Pide presupuesto gratis a AMS Cerramientos: llama al 639 78 82 20, escribe por WhatsApp o rellena el formulario.",
+    "/contacto": "Pide presupuesto gratis a AMS Cerramientos: llama al 654 12 89 99, escribe por WhatsApp o rellena el formulario.",
 }
 
 NUEVO_CANCELAS = '<section>\n<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 28px">\n<h2 style="margin: 0; font-size: clamp(26px, 5.5vw, 36px); font-weight: 800">Precio de referencia</h2>\n<div style="padding: 28px; background: #FFFFFF; border-radius: 10px; display: flex; flex-direction: column; gap: 8px; max-width: 520px"><h3 style="margin: 0; font-size: 20px">Cancela de aluminio soldado con lama ciega acanalada</h3><span style="font-family: Archivo, sans-serif; font-size: 30px; font-weight: 800; color: #B8430A">desde 400 € el metro cuadrado</span><span style="font-size: 13px; color: #4A5A68">Precio aproximado, a medida. IVA no incluido. El montaje va incluido; el motor se presupuesta aparte.</span></div>\n<h2 style="margin: 16px 0 0; font-size: clamp(24px, 5vw, 32px); font-weight: 800">Nuestros modelos</h2>\n<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 20px"><div style="padding: 24px; background: #FFFFFF; border-radius: 10px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px">Modelo Henares</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A5A68">Lamas anchas ciegas: privacidad total y estilo moderno. Con puerta peatonal integrada si la quieres.</p></div><div style="padding: 24px; background: #FFFFFF; border-radius: 10px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px">Modelo Alcarria</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A5A68">Lama, hueco, lama: perfiles verticales que estilizan la fachada de chalets y fincas.</p></div><div style="padding: 24px; background: #FFFFFF; border-radius: 10px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px">Modelo Claridad</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A5A68">Lama ciega con barrote vertical: privacidad abajo, luz y vista arriba.</p></div><div style="padding: 24px; background: #FFFFFF; border-radius: 10px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px">Modelo Brisa</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A5A68">Lama veneciana o de avión: deja pasar el aire y protege tu intimidad.</p></div><div style="padding: 24px; background: #FFFFFF; border-radius: 10px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px">Modelo Chapa perforada</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A5A68">Más visibilidad sin perder privacidad.</p></div><div style="padding: 24px; background: #FFFFFF; border-radius: 10px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px">Modelo Forja</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A5A68">La elegancia de la forja de hierro, hecha en aluminio soldado: no se oxida nunca.</p></div><div style="padding: 24px; background: #FFFFFF; border-radius: 10px; display: flex; flex-direction: column; gap: 8px"><h3 style="margin: 0; font-size: 20px">Modelo Élite</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #4A5A68">Lama con perfil plata, el acabado más cuidado de la gama.</p></div></div>\n</div>\n</section>'
@@ -978,7 +978,7 @@ for _fp in _g.glob(os.path.join(OUT, "**", "*.html"), recursive=True):
     if "/salida.js?v=302" not in _t: _t = _t.replace("</body>", '<script src="/salida.js?v=302" defer></script></body>', 1)
     if "/reveal.js" not in _t: _t = _t.replace("</body>", '<script src="/reveal.js" defer></script></body>', 1)
     if "/barra.js?v=302" not in _t and os.path.basename(_fp) not in ("guia-javi.html", "acceso-ficha.html", "conversaciones.html", "correos-ejemplo.html", "cuestionario.html", "fotos-web-antigua.html", "calculadora.html", "configurador.html", "visualizador.html") and "guia-javi" not in _fp: _t = _t.replace("</body>", '<script src="/barra.js?v=302" defer></script></body>', 1)
-    if "/asistente.js?v=302" not in _t and os.path.basename(_fp) not in ("cookies.html", "simulador.html"): _t = _t.replace("</body>", '<script src="/asistente.js?v=302" defer></script></body>', 1)
+    if "/asistente.js?v=303" not in _t and os.path.basename(_fp) not in ("cookies.html", "simulador.html"): _t = _t.replace("</body>", '<script src="/asistente.js?v=303" defer></script></body>', 1)
     # rendimiento: los videos que no son la portada (con aria-label) se cargan al acercarse con el scroll
     def _lazyv(m):
         v = m.group(0)

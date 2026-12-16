@@ -83,7 +83,7 @@ def cta(h2, label="Pedir presupuesto"):
     return f'''<section style="background: #12202B; color: #FFFFFF">
 <div style="max-width: 1200px; margin: 0 auto; padding: 56px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
 <h2 style="margin: 0; font-size: clamp(26px, 5.5vw, 32px); font-weight: 800; flex: 999 1 400px">{h2}</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="tel:+34639788220" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 6px; background: #C2410C; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px">639 78 82 20</a><a href="/contacto" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 6px; border: 1px solid #5B6B78; color: #FFFFFF; text-decoration: none; font-weight: 600">{label}</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px"><a href="tel:+34654128999" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 24px; border-radius: 6px; background: #C2410C; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 18px">654 12 89 99</a><a href="/contacto" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 22px; border-radius: 6px; border: 1px solid #5B6B78; color: #FFFFFF; text-decoration: none; font-weight: 600">{label}</a></div>
 </div>
 </section>'''
 

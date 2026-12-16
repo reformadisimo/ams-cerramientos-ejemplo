@@ -15,7 +15,7 @@ NEGOCIO = {
     "logo": DOMAIN + "/img/logo-color.png",
     "image": DOMAIN + "/img/og-ams.jpg",
     "description": "Fabricantes e instaladores de ventanas de aluminio y PVC, cerramientos de terraza, pérgolas, cancelas y automatismos en Alcalá de Henares, el Corredor del Henares, Madrid y Guadalajara.",
-    "telephone": ["+34639788220", "+34918833512"],
+    "telephone": ["+34654128999", "+34918833512"],
     "email": "info@amscerramientos.es",
     "address": {"@type": "PostalAddress", "streetAddress": "C/ Siete Picos 28", "postalCode": "28810", "addressLocality": "Villalbilla", "addressRegion": "Madrid", "addressCountry": "ES"},
     "areaServed": [{"@type": "City", "name": n} for n in ["Alcalá de Henares", "Torrejón de Ardoz", "Villalbilla", "Coslada", "Meco", "Azuqueca de Henares", "Guadalajara", "Madrid"]],
@@ -104,7 +104,7 @@ def llms():
     d = {u: (t, ds) for u, t, ds in PAGES if u not in ("/landing", "/cuestionario", "/fotos-web-antigua")}
     out = ["# AMS Cerramientos", "",
            "> Fabricantes e instaladores de ventanas de aluminio y PVC, cerramientos de terraza, pérgolas, cancelas y automatismos. Taller propio en Villalbilla (Madrid). Trabajan en Alcalá de Henares, el Corredor del Henares, Madrid y Guadalajara. Medición y presupuesto gratis.", "",
-           "Datos de contacto: teléfono 639 78 82 20 y 91 883 35 12; correo info@amscerramientos.es; C/ Siete Picos 28, 28810 Villalbilla (Madrid).", ""]
+           "Datos de contacto: teléfono 654 12 89 99 y 91 883 35 12; correo info@amscerramientos.es; C/ Siete Picos 28, 28810 Villalbilla (Madrid).", ""]
     for g, us in grupos:
         out.append(f"## {g}")
         for u in us:

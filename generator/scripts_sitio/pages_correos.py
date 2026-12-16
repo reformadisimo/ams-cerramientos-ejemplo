@@ -16,7 +16,7 @@ CORREOS = [
       "<b>Dónde:</b> piso en Alcalá de Henares",
       "<b>Precio orientativo:</b> desde 1.980 € + IVA, instalado (ejemplo; el precio final lo confirmamos tras medir)",
       "<b>Lo que pasa ahora:</b> Javi te llamará o te escribirá en menos de 24 horas laborables para proponerte un día de visita, sin compromiso"],
-     "Mandar una foto de mis ventanas", "O llámanos al 639 78 82 20",
+     "Mandar una foto de mis ventanas", "O llámanos al 654 12 89 99",
      "Con una foto de tus ventanas actuales podemos orientarte mejor sin esperar a la visita.", False),
     ("Día 1", "Cómo trabajamos",
      "Marta, así es una visita nuestra (y qué incluye el precio)",
@@ -163,7 +163,7 @@ def _correo(i, c):
 <div class="mhero" style="background-image:linear-gradient(180deg,rgba(18,32,43,.05) 30%,rgba(18,32,43,.82)),url(/img/{foto})"><h3>{titular}</h3></div>
 <div class="mbody">{cuerpo}<ul class="chk">{lis}</ul>
 <p class="cta"><a class="mbtn" href="{WA}">{boton}</a></p>{b2}{psx}
-<div class="firma"><img src="/img/equipo-ams.webp" alt=""><div><b>Javi y el equipo de AMS</b><span>639 78 82 20 · info@amscerramientos.es</span></div></div></div>
+<div class="firma"><img src="/img/equipo-ams.webp" alt=""><div><b>Javi y el equipo de AMS</b><span>654 12 89 99 · info@amscerramientos.es</span></div></div></div>
 <div class="mfoot">AMS Cerramientos · Villalbilla (Madrid)<br>Recibes este correo porque pediste un presupuesto en nuestra web. <u>Darme de baja</u> · <u>Política de privacidad</u></div>
 </div>'''
     return f'''<article class="em" id="correo-{i}">

@@ -19,6 +19,6 @@ module.exports = async (req, res) => {
     return res.status(502).send(pagina('No hemos podido darte de baja', 'Ha habido un fallo nuestro. Contesta a cualquiera de nuestros correos diciéndolo y te quitamos de la lista a mano.'));
   }
   if (req.method === 'POST') return res.status(200).json({ ok: true });
-  return res.status(200).send(pagina('Ya está: no te escribimos más', 'Te hemos quitado de los correos de consejos y ofertas. Si algún día quieres retomar tu precio, estamos en el 639 78 82 20.'));
+  return res.status(200).send(pagina('Ya está: no te escribimos más', 'Te hemos quitado de los correos de consejos y ofertas. Si algún día quieres retomar tu precio, estamos en el 654 12 89 99.'));
 };
 module.exports.default = module.exports;

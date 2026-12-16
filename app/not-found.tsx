@@ -38,7 +38,7 @@ export default function NoEncontrada() {
           ))}
         </ul>
         <p style={{ fontSize: 16, margin: 0 }}>
-          ¿Prefieres hablar? Llámanos al <a href="tel:+34639788220" style={{ color: AZUL, fontWeight: 700 }}>639 78 82 20</a> o vuelve a la <a href="/" style={{ color: AZUL, fontWeight: 700 }}>portada</a>.
+          ¿Prefieres hablar? Llámanos al <a href="tel:+34654128999" style={{ color: AZUL, fontWeight: 700 }}>654 12 89 99</a> o vuelve a la <a href="/" style={{ color: AZUL, fontWeight: 700 }}>portada</a>.
         </p>
       </div>
     </div>

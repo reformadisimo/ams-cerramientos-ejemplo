@@ -51,7 +51,7 @@ def _integrar(OUT, page, body):
     s = s.replace('</head>', '<style>' + style + '</style>' + HERO_CSS + '</head>', 1)
     s = re.sub(r'<main>.*?</main>', lambda m: '<main>' + HERO + '<div class="g">' + body_final(page) + '</div></main>', s, 1, flags=re.S)
     s = re.sub(r'<a href="https://wa\.me/[^"]*" class="wa".*?</a>', '', s, 1, flags=re.S)
-    s = s.replace('</body>', '<script src="/asistente.js?v=302" defer></script></body>', 1)
+    s = s.replace('</body>', '<script src="/asistente.js?v=303" defer></script></body>', 1)
     return s
 
 def body_final(page):

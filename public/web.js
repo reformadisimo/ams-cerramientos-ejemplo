@@ -23,9 +23,9 @@ var n=nombre.replace(/</g,'');
 if(window.amsEvento)window.amsEvento('generate_lead',{pagina:location.pathname,via:movil?'whatsapp':'correo'});
 var ok=document.createElement('div');ok.className='form-ok';ok.setAttribute('role','status');
 if(movil){window.open(waUrl,'_blank');
-ok.innerHTML='<strong>Gracias, '+n+'. Se abre WhatsApp con tu petición: solo tienes que pulsar enviar.</strong><br>Si no se ha abierto, <a href="'+waUrl+'" target="_blank" rel="noopener">pulsa aquí</a> o llámanos al <a href="tel:+34639788220">639 78 82 20</a>.';}
+ok.innerHTML='<strong>Gracias, '+n+'. Se abre WhatsApp con tu petición: solo tienes que pulsar enviar.</strong><br>Si no se ha abierto, <a href="'+waUrl+'" target="_blank" rel="noopener">pulsa aquí</a> o llámanos al <a href="tel:+34654128999">654 12 89 99</a>.';}
 else{window.location.href=mailUrl;
-ok.innerHTML='<strong>Gracias, '+n+'. Se abre tu programa de correo con la petición preparada: solo tienes que pulsar enviar.</strong><br>Si no se ha abierto, puedes <a href="'+mailUrl+'">escribirnos a info@amscerramientos.es</a>, <a href="'+waUrl+'" target="_blank" rel="noopener">enviarla por WhatsApp</a> o llamarnos al <a href="tel:+34639788220">639 78 82 20</a>.';}
+ok.innerHTML='<strong>Gracias, '+n+'. Se abre tu programa de correo con la petición preparada: solo tienes que pulsar enviar.</strong><br>Si no se ha abierto, puedes <a href="'+mailUrl+'">escribirnos a info@amscerramientos.es</a>, <a href="'+waUrl+'" target="_blank" rel="noopener">enviarla por WhatsApp</a> o llamarnos al <a href="tel:+34654128999">654 12 89 99</a>.';}
 f.replaceWith(ok);});});
 /* Desplegables con ratón: se quedan abiertos un momento al salir (el trayecto en diagonal hacia el submenú pasa por fuera del botón) y al entrar en otro se cierra el anterior. */
 (function(){if(!window.matchMedia||!matchMedia('(hover:hover) and (pointer:fine)').matches)return;var all=document.querySelectorAll('.nav .drop'),T=new WeakMap(),S=new WeakMap();
