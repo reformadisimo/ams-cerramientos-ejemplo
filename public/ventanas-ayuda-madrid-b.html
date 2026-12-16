@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,follow">
+<script>if(new URLSearchParams(location.search).get('ams_b')!=='base')document.documentElement.classList.add('b-plus');</script>
 <title>Plan Renove Ventanas Madrid | Calcula tu ayuda | AMS Cerramientos</title>
 <meta name="description" content="Calcula la ayuda orientativa para renovar tus ventanas en Madrid. Hasta 3.000 €, según los requisitos del Plan Renove. Pide tu medición gratuita.">
 <link rel="canonical" href="https://www.amscerramientos.es/ventanas-ayuda-madrid">
@@ -33,6 +34,12 @@
 </style>
 <link rel="stylesheet" href="/contadores-renove.css?v=286">
 <link rel="stylesheet" href="/llamada-renove.css?v=294">
+<style>
+html:not(.b-plus) .wa-hero{display:none}
+.b-plus .hero .wa-hero{display:flex;width:fit-content;max-width:100%;margin-top:14px;gap:8px;background:#12633e;color:white;border:1px solid #80d5a4;font-size:16px;line-height:1.25;padding:12px 16px}
+.wa-hero::before{content:"";flex:none;width:22px;height:22px;background:url('/img/whatsapp-blanco.svg') center/contain no-repeat}
+@media(max-width:640px){.b-plus .hero .wa-hero{width:100%;padding-inline:8px;font-size:15px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -46,6 +53,7 @@
    <p>Somos fabricantes oficiales de ventanas con sistemas <strong class="rc-maker">Kömmerling</strong>. Medimos gratis, instalamos y tramitamos tu solicitud del Plan Renove.</p>
    <a class="btn primary" href="#ayuda" data-event="calculator_cta" data-location="hero">Calcular precio y ayuda <span aria-hidden="true">→</span></a>
    <span class="micro">Gratis · En menos de un minuto · Sin datos personales</span>
+   <a class="btn wa-hero wa-link" href="https://wa.me/34654128999?text=Hola%2C%20quiero%20consultar%20la%20ayuda%20para%20cambiar%20mis%20ventanas." target="_blank" rel="noopener" data-location="hero">Consultar la ayuda por WhatsApp</a>
   </div>
   <div class="hero-photo"><img src="/img/renove-295/terraza-cristal.webp" width="800" height="600" alt="Salón luminoso con grandes ventanales" fetchpriority="high"><video id="hero-film" muted playsinline loop preload="none" aria-label="Una mujer abre el ventanal del salón" poster="/img/renove-295/terraza-cristal.webp">
     <source data-src="/img/terraza-cristal.webm" type="video/webm">
@@ -122,13 +130,14 @@
 <nav class="mobile-cta" aria-label="Acciones rápidas"><a id="sticky-cta" class="btn primary" href="#ayuda" data-event="calculator_cta" data-location="sticky">Calcular mi ayuda →</a><a class="sticky-whatsapp wa-link" href="https://wa.me/34654128999" target="_blank" rel="noopener" aria-label="Escribir a AMS por WhatsApp" data-location="sticky">WhatsApp</a></nav>
 
 <script src="/precio-renove.js?v=281"></script>
-<script src="/contadores-renove.js?v=302"></script>
+<script src="/contadores-renove.js?v=305"></script>
 <script>
 (() => {
 'use strict';
 // Integración A/B: conectar estos eventos con el contenedor existente de AMS tras el consentimiento.
 // No se instala Analytics, cookies ni píxeles aquí. No se envían datos personales.
-const variant='B';
+const variant=document.documentElement.classList.contains('b-plus')?'B+':'B';
+if(variant==='B+')document.querySelector('#ayuda .wa-link').textContent='Quiero saber cuánto me ahorro · WhatsApp';
 const allowed=()=>{try{return ['amscerramientos.es','www.amscerramientos.es'].includes(location.hostname)&&JSON.parse(localStorage.getItem('ams-cookies')||'null')?.medicion===true;}catch(e){return false;}};
 const track=(event,where,extra={})=>{if(!allowed())return;const name='ams_renove_'+event;const p={landing_variant:variant,cta_location:where,pagina:location.pathname,...extra};if(window.amsEvento)window.amsEvento(name,p);if(window.clarity){window.clarity('set','landing_variant',variant);window.clarity('event',name);}};
 let viewTracked=false, previouslyAllowed=allowed();
@@ -167,8 +176,8 @@ updateCountdown();
 </script>
 <script src="/cookies.js?v=c290" defer></script>
 <script src="/medicion.js?v=c290" defer></script>
-<script src="/contador.js?v=c282" defer></script>
-<script src="/origen.js?v=302" defer></script>
+<script src="/contador.js?v=c305" defer></script>
+<script src="/origen.js?v=305" defer></script>
 <script defer src="/llamada-renove.js?v=294"></script>
 </body>
 </html>

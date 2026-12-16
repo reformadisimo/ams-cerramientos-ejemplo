@@ -245,7 +245,9 @@ window.contadoresRenove = function(root, report) {
     // El precio sigue siendo útil aunque no se alcance el mínimo de vidrio.
     quote(!incomplete&&!glassOnly?items:[],aid);
     const selection=count&&!incomplete?'\n'+lines.join('\n')+(valid?'\nAyuda orientativa de '+amount+(special?' (zona especial por confirmar)':'')+'.':''):'';
-    const message='Hola, AMS. Quiero pedir presupuesto y una medición gratuita.'+selection;
+    const message=(document.documentElement.classList.contains('b-plus')
+      ? 'Hola, AMS. Quiero saber cuánto podría ahorrar con la ayuda para cambiar mis ventanas.'
+      : 'Hola, AMS. Quiero pedir presupuesto y una medición gratuita.')+selection;
     callbackText='Me gustaría que me llamarais para cambiar mis ventanas.'+selection;
     whatsApp='https://wa.me/34654128999?text='+encodeURIComponent(message);
     document.querySelectorAll('a[href^="https://wa.me/34654128999"]').forEach(link=>link.href=whatsApp);
