@@ -43,7 +43,7 @@ type Redes = {
 };
 type FilaClarity = { clave: string; sesiones: number; rabia_pct: number | null; muertos_pct: number | null; vuelven_pct: number | null; vaiven_pct: number | null; scroll: number | null; activo: number | null };
 type FilaRebote = { clave: string; sesiones: number; interes: number; eventos: number; segundos: number };
-type RenoveAB = { variante:string; pagina:string; vistas:number; entradas:number; movil:number; tiempo_medio:number|null; rebote:number|null; calculadora:number; scroll25:number; scroll50:number; scroll90:number; video?:number; whatsapp:number; llamadas:number; ga_sesiones:number|null; ga_rebote:number|null; solicitudes:number|null; clarity_sesiones:number|null; clarity_scroll:number|null; clarity_activo:number|null; clarity_clics_fallidos:number|null };
+type RenoveAB = { precio?:number; previo?:number; posterior?:number; salidas?:number; variante:string; pagina:string; vistas:number; entradas:number; movil:number; tiempo_medio:number|null; rebote:number|null; calculadora:number; scroll25:number; scroll50:number; scroll90:number; video?:number; whatsapp:number; llamadas:number; ga_sesiones:number|null; ga_rebote:number|null; solicitudes:number|null; clarity_sesiones:number|null; clarity_scroll:number|null; clarity_activo:number|null; clarity_clics_fallidos:number|null };
 type Detalle = {
   renoveAB?: RenoveAB[];
   estadoMedicion?: { ga:string; clarity:string };
@@ -1045,20 +1045,15 @@ export default function Mesa({ datos, temas, resumenHoy, tareas, relojes, base }
                 <Barras filas={(detalle?.paginas ?? []).slice(0, 12).map((p) => [p.pagina, p.n])} />
               </Caja>
             </div>
-            <Caja titulo="Qué hace la gente en cada página" fuente={cargando ? "Cargando…" : "La lupa · solo quien acepta cookies de analítica"} plegada="Cuánto bajan, cuánto se quedan y quién se va enseguida, página a página">
-              <Tabla
-                filas={detalle?.lupa ?? []}
-                inicial="visitas"
-                cols={[
-                  { k: "pagina", t: "Página", v: (r) => r.pagina, f: (r) => <span className="font-semibold">{r.pagina}</span> },
-                  { k: "visitas", t: "Visitas", v: (r) => r.visitas, num: true },
-                  { k: "movil", t: "En móvil", v: (r) => (r.visitas ? r.movil / r.visitas : 0), num: true, f: (r) => pct((r.movil / Math.max(1, r.visitas)) * 100) },
-                  { k: "scroll", t: "Bajan (mediana)", v: (r) => r.scroll_mediano, num: true, f: (r) => <Medida v={r.scroll_mediano} /> },
-                  { k: "final", t: "Llegan al final", v: (r) => r.llegan_al_final_pct, num: true, f: (r) => pct(r.llegan_al_final_pct) },
-                  { k: "seg", t: "Segundos activos", v: (r) => r.segundos_activos_mediana, num: true },
-                  { k: "rapido", t: "Se van en menos de 10 s", v: (r) => r.se_van_en_menos_de_10s_pct, num: true, f: (r) => <span className={r.se_van_en_menos_de_10s_pct >= 50 ? "font-bold text-[#a3505a]" : ""}>{pct(r.se_van_en_menos_de_10s_pct)}</span> },
-                ]}
-              />
+            <Caja titulo="Qué hace la gente en cada página" fuente={cargando ? "Cargando…" : "Clarity · capturas de 24 horas con consentimiento"} plegada="Sesiones, desplazamiento y tiempo activo por página">
+              <p className="mb-3 text-sm">Las capturas pueden solaparse. Las páginas con pocas sesiones se muestran como referencia. <a className="underline" href="https://clarity.microsoft.com/projects/view/z7cv1h5ti3/heatmaps" target="_blank" rel="noopener noreferrer">Abrir mapas de calor de AMS</a></p>
+              <Tabla filas={detalle?.clarity?.paginas ?? []} inicial="sesiones" cols={[
+                { k: "pagina", t: "Página", v: r => r.clave },
+                { k: "sesiones", t: "Sesiones", v: r => r.sesiones, num: true },
+                { k: "scroll", t: "Desplazamiento medio", v: r => r.scroll ?? -1, num: true, f: r => r.scroll == null ? "—" : pct(r.scroll) },
+                { k: "activo", t: "Tiempo activo medio", v: r => r.activo ?? -1, num: true, f: r => r.activo == null ? "—" : nf1.format(r.activo)+" s" },
+                { k: "muertos", t: "Clics sin respuesta", v: r => r.muertos_pct ?? -1, num: true, f: r => r.muertos_pct == null ? "—" : pct(r.muertos_pct) }
+              ]} />
             </Caja>
             <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:grid-cols-2">
               <Caja titulo="Dónde pulsan WhatsApp y llamar" fuente="Web" plegada="En qué páginas pulsan el botón de WhatsApp o de llamar">
@@ -2315,6 +2310,10 @@ function ComparativaRenove({filas,estado,cargando}:{filas:RenoveAB[];estado?:{ga
     {label:"Tiempo visible medio por página vista",key:"tiempo_medio",suffix:" s",group:"Contador propio"},
     {label:"Rebote de entradas (<10 s)",key:"rebote",suffix:" %",group:"Contador propio"},
     {label:"Inician calculadora",key:"calculadora",group:"Contador propio"},
+    {label:"Precio visible al menos 1 s",key:"precio",group:"Precio instalado por carga de página"},
+    {label:"Ya habían contactado antes del precio",key:"previo",group:"Precio instalado por carga de página"},
+    {label:"Primer contacto después del precio",key:"posterior",group:"Precio instalado por carga de página"},
+    {label:"Salidas tras ver el precio sin contacto",key:"salidas",group:"Precio instalado por carga de página"},
     {label:"Alcanzan el 25 %",key:"scroll25",group:"Contador propio"},
     {label:"Alcanzan el 50 %",key:"scroll50",group:"Contador propio"},
     {label:"Alcanzan el 90 %",key:"scroll90",group:"Contador propio"},
@@ -2332,7 +2331,8 @@ function ComparativaRenove({filas,estado,cargando}:{filas:RenoveAB[];estado?:{ga
   return <Caja titulo="Plan Renove · Comparativa A/B" fuente={cargando?"Cargando…":"Periodo seleccionado · datos reales"}>
     <div className="flex flex-wrap gap-2 text-sm"><span className="rounded-full bg-gray-100 px-3 py-1">GA4: {estado?.ga??"sin verificar"}</span><span className="rounded-full bg-gray-100 px-3 py-1">Clarity: {estado?.clarity??"sin verificar"}</span></div>
     <p className="mt-3 text-[13px] text-ink/70">La comparación se muestra aunque el experimento no esté activo. No son resultados de un reparto aleatorio hasta iniciarlo. — indica dato no disponible. WhatsApp y llamadas son intención de contacto, no un lead confirmado.</p>
-    {filas.length===2?<div className="mt-3 overflow-x-auto"><table className="w-full min-w-[450px] text-sm"><thead><tr className="border-b border-line"><th className="p-2 text-left">Indicador</th>{filas.map(f=><th key={f.variante} className="p-2 text-right"><a href={f.pagina} target="_blank" rel="noopener" className="underline">Versión {f.variante}</a></th>)}</tr></thead><tbody>{items.map((m,i)=><Fragment key={m.key}>{(i===0||items[i-1].group!==m.group)&&<tr><th colSpan={3} className="bg-slate-100 p-2 text-left text-xs">{m.group}</th></tr>}<tr className="border-b border-line"><td className="p-2">{m.label}</td>{filas.map(f=><td key={f.variante} className="p-2 text-right tabular-nums">{fmt(f[m.key] as number|null,m.suffix)}</td>)}</tr></Fragment>)}</tbody></table></div>:<p className="mt-3 text-sm text-ink/50">{cargando?"Cargando…":"Sin datos disponibles para este periodo."}</p>}
+    <p className="mt-2 text-[13px] text-ink/70">Desde v308 se cuenta una vez por carga si al menos la mitad del importe aparece durante un segundo en la pestaña visible. Contacto indica clic de teléfono o WhatsApp, o formulario aceptado en esa página. Solo se cuentan salidas detectadas. Una página abierta o un cierre móvil sin aviso pueden quedar sin clasificar. Las capturas externas de B pueden incluir B+.</p>
+    {filas.length>=2?<div className="mt-3 overflow-x-auto"><table className="w-full min-w-[450px] text-sm"><thead><tr className="border-b border-line"><th className="p-2 text-left">Indicador</th>{filas.map(f=><th key={f.variante} className="p-2 text-right"><a href={f.pagina} target="_blank" rel="noopener" className="underline">Versión {f.variante}</a></th>)}</tr></thead><tbody>{items.map((m,i)=><Fragment key={m.key}>{(i===0||items[i-1].group!==m.group)&&<tr><th colSpan={filas.length+1} className="bg-slate-100 p-2 text-left text-xs">{m.group}</th></tr>}<tr className="border-b border-line"><td className="p-2">{m.label}</td>{filas.map(f=><td key={f.variante} className="p-2 text-right tabular-nums">{fmt(f[m.key] as number|null,m.suffix)}</td>)}</tr></Fragment>)}</tbody></table></div>:<p className="mt-3 text-sm text-ink/50">{cargando?"Cargando…":"Sin datos disponibles para este periodo."}</p>}
     <p className="mt-3 text-[12px] text-ink/50">El contador recoge interacciones de la web; GA4 y Clarity solo con consentimiento. Las capturas de Clarity son ventanas móviles de 24 h almacenadas diariamente; sus medias son descriptivas y sus sesiones por URL no representan usuarios únicos del periodo.</p>
   </Caja>;
 }
