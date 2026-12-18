@@ -151,10 +151,10 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 // Acciones (iguales en los dos modos)
 const A={
  crear(n){
-  const o=OR(n.ok);
-  if(!REAL){D.id++;const x={id:D.id,nombre:n.nombre,tel:n.tel,correo:n.correo,dir:n.dir,ok:n.ok,origen:o.n,tk:n.tk,zona:n.zona,f:hoy(),est:'nuevo',quien:D.yo,h:[{f:hoy(),q:D.yo,x:'Apuntado ('+o.n.toLowerCase()+')'}]};D.L.unshift(x);guarda();return x}
-  const tmp='tmp-'+hoy(),x={id:tmp,nombre:n.nombre,tel:n.tel,correo:n.correo,dir:n.dir,ok:n.ok,origen:o.n,tk:n.tk,zona:n.zona,f:hoy(),est:'nuevo',quien:D.yo,h:[{f:hoy(),q:D.yo,x:'Apuntado ('+o.n.toLowerCase()+')'}]};
-  D.L.unshift(x);encola({fn:'crear',id:tmp,d:{nombre:n.nombre,tel:n.tel,correo:n.correo,dir:n.dir,ok:n.ok,origen:o.n,tk:n.tk,zona:n.zona,quien:D.yo}});return x;
+  const o=n.origen?{n:n.origen}:OR(n.ok);
+  if(!REAL){D.id++;const x={id:D.id,nombre:n.nombre,tel:n.tel,correo:n.correo,dir:n.dir,ok:n.ok,origen:o.n,pide:n.pide||'',tk:n.tk,zona:n.zona,f:hoy(),est:'nuevo',quien:D.yo,h:[{f:hoy(),q:D.yo,x:'Apuntado ('+o.n.toLowerCase()+')'}]};D.L.unshift(x);guarda();return x}
+  const tmp='tmp-'+hoy(),x={id:tmp,nombre:n.nombre,tel:n.tel,correo:n.correo,dir:n.dir,ok:n.ok,origen:o.n,pide:n.pide||'',tk:n.tk,zona:n.zona,f:hoy(),est:'nuevo',quien:D.yo,h:[{f:hoy(),q:D.yo,x:'Apuntado ('+o.n.toLowerCase()+')'}]};
+  D.L.unshift(x);encola({fn:'crear',id:tmp,d:{nombre:n.nombre,tel:n.tel,correo:n.correo,dir:n.dir,ok:n.ok,origen:o.n,pide:n.pide||'',tk:n.tk,zona:n.zona,quien:D.yo}});return x;
  },
  cambiar(x,cambios,evento){
   if('est' in cambios){x.est=cambios.est;if(x.est==='visita'&&!x.fv)x.fv=hoy();if(x.est==='presupuesto'&&!x.fp)x.fp=hoy();delete x.pos;if(REAL)delete LOCAL.pos[x.id];if(x.est!=='si'){delete x.rel}if(x.est!=='no'){delete x.motivo}}
@@ -189,7 +189,7 @@ function card(x,conLlamar,resumen){
  }
  if(conLlamar){
   if(x.ll&&x.est==='nuevo')h+='<div class="preg"><span>¿Hablaste ya con '+esc(nombre(x))+'?</span><button class="si" data-h="'+x.id+'">Sí</button><button data-n="'+x.id+'">Aún no</button></div>';
-  else if(tl)h+='<div class="acts"><a href="tel:'+tl+'" data-ll="'+x.id+'">'+ic('tel')+'Llamar</a><a class="wa" data-ll="'+x.id+'" href="https://wa.me/34'+tl.slice(-9)+'?text='+encodeURIComponent('Hola '+nombre(x)+', soy '+D.yo+' de AMS Cerramientos. ')+'" target="_blank" rel="noopener">'+WA+'WhatsApp</a></div>';
+  else if(tl)h+='<div class="acts"><a href="tel:'+tl+'" data-ll="'+x.id+'">'+ic('tel')+'Llamar</a><a class="wa" data-ll="'+x.id+'" href="https://wa.me/34'+tl.slice(-9)+'?text='+encodeURIComponent('Hola'+(nombre(x)==='WhatsApp'?'':' '+nombre(x))+', soy '+D.yo+' de AMS Cerramientos. ')+'" target="_blank" rel="noopener">'+WA+'WhatsApp</a></div>';
  }
  return h+'</div>';
 }
@@ -227,7 +227,7 @@ function vista(){
   $('tit').textContent='Hola, '+D.yo;
   $('sub').textContent=nuevos.length?(nuevos.length===1?'Una persona espera tu llamada':nuevos.length+' personas esperan tu llamada'):'Nadie esperando. Todo al día.';
   const TH=tocaHacer();
-  h='<button class="big" id="nuevo">'+ic('mas')+'Apuntar a alguien</button>'+
+  h='<button class="big" id="nuevo">'+ic('mas')+'Apuntar a alguien</button>'+botonCaptura+
    (TH.length?'<h2>Toca preguntar<span class="n">'+TH.length+'</span></h2>'+TH.map(cardToca).join(''):'')+
    '<h2>Para llamar'+(nuevos.length?'<span class="n">'+nuevos.length+'</span>':'')+'</h2>'+lista(nuevos,'Nadie esperando. Los que piden presupuesto por la web aparecerán aquí solos.')+
    '<h2>En marcha'+(curso.length?'<span class="n">'+curso.length+'</span>':'')+'</h2>'+lista(curso,'Nada en marcha ahora mismo.','casa')+
@@ -240,7 +240,7 @@ function vista(){
    if(filtro==='si'&&x.est!=='si')return false;
    if(filtro==='no'&&x.est!=='no')return false;
    return busca(x,q)});
-  h='<div class="busca">'+ic('lupa')+'<input class="t" id="q" placeholder="Nombre, teléfono, pueblo o nota" value="'+esc(q)+'"></div>'+
+  h=botonCaptura+'<div class="busca">'+ic('lupa')+'<input class="t" id="q" placeholder="Nombre, teléfono, pueblo o nota" value="'+esc(q)+'"></div>'+
    '<div class="seg">'+[['todos','Todos'],['marcha','En marcha'],['si','Contratados'],['no','No salió']].map(s=>'<button data-fl="'+s[0]+'"'+(filtro===s[0]?' class="on"':'')+'>'+s[1]+'</button>').join('')+'</div>'+
    (a.length?a.map(x=>card(x,false,true)).join(''):'<div class="vacio">'+ic('lupa')+'No hay nadie así.</div>');
  }
@@ -295,6 +295,7 @@ function enlaza(){
  document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{tab=b.dataset.ir;vista();scrollTo(0,0)});
  document.querySelectorAll('[data-fl]').forEach(b=>b.onclick=()=>{filtro=b.dataset.fl;vista()});
  document.querySelectorAll('[data-yo]').forEach(b=>b.onclick=()=>{D.yo=b.dataset.yo;guarda();vista()});
+ if($('captura')){$('captura').onclick=()=>$('imagenWA').click();$('imagenWA').onchange=e=>{const f=e.target.files[0];e.target.value='';capturaWA(f)}}
  const n=$('nuevo');if(n)n.onclick=nuevo;
  const qi=$('q');if(qi)qi.oninput=()=>{q=qi.value;const p=qi.selectionStart;vista();const z=$('q');z.focus();z.setSelectionRange(p,p)};
  if($('npok'))$('npok').onclick=()=>{const v=$('np').value.trim();if(v&&!D.equipo.includes(v)){D.equipo.push(v);guarda();aviso(v+' ya está en el equipo','check');vista()}};
@@ -329,6 +330,97 @@ $('yo').onclick=()=>{
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;vista();scrollTo(0,0)});
 
 // ---------- apuntar a alguien (paso a paso) ----------
+// Lectura local de WhatsApp. No persistir la imagen ni la conversación.
+const botonCaptura='<button class="big verde" id="captura" style="margin:10px 0 16px">'+ic('mas')+'Añadir desde captura</button><input hidden type="file" id="imagenWA" accept="image/*">';
+function telefonoES(s){
+ const t=String(s||'').replace(/[\s().+-]/g,'').replace(/^(?:00)?34(?=\d{9}$)/,'');
+ return /^[6789]\d{8}$/.test(t)?t:'';
+}
+function datosWA(texto){
+ const numeros=new Set();
+ for(const linea of texto.split('\n')){
+  for(const m of linea.matchAll(/(?:^|[^\d])((?:(?:\+|00)?34[ .-]*)?[6789](?:[ .-]*\d){8})(?!\d)/g)){
+   const n=telefonoES(m[1]);if(n)numeros.add(n);
+  }
+ }
+ const refs=new Set();let dudosa=false;
+ for(const m of texto.matchAll(/\bref(?:erencia)?[.:# ]*([a-z]{1,4})\s*[-–—]\s*([0-9goil]{1,8})\b/ig)){
+  const suf=m[2].toLowerCase().replace(/g/g,'9').replace(/o/g,'0').replace(/[il]/g,'1');
+  if(suf!==m[2])dudosa=true;
+  refs.add(m[1].toUpperCase()+'-'+suf);
+ }
+ const plan=/plan\s+renove/i.test(texto),ventanas=/\bventanas?\b/i.test(texto);
+ const pide=[plan?'Ayuda del Plan Renove':ventanas?'Ventanas':'',/medici[oó]n\s+gratis/i.test(texto)?'medición gratuita':''].filter(Boolean).join(' y ');
+ return {numeros:[...numeros],ref:refs.size===1?[...refs][0]:'',dudosa,pide,ventanas};
+}
+async function capturaWA(file){
+ if(!file)return;
+ abre(cab('Leyendo captura','La imagen se procesa en este dispositivo.')+'<p class="por" id="lecturaWA" role="status">Preparando el lector…</p>');
+ const estado=$('lecturaWA'),activo=()=>estado.isConnected&&$('sh').classList.contains('on');
+ let worker,timer,info=datosWA(''),error=false;
+ const url=URL.createObjectURL(file),canvas=document.createElement('canvas');
+ try{
+  if(file.size>15*1024*1024)throw Error('tamaño');
+  const img=new Image();img.src=url;await img.decode();
+  const k=Math.min(1,1800/Math.max(img.width,img.height));
+  canvas.width=Math.round(img.width*k);canvas.height=Math.round(img.height*k);
+  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+  const base=location.origin+'/crm/ocr';
+  const leer=async()=>{
+   if(!window.Tesseract)await new Promise((ok,fail)=>{
+    const s=document.createElement('script');s.src=base+'/tesseract.min.js';s.onload=ok;s.onerror=fail;document.head.appendChild(s);
+   });
+   if(!activo())return;
+   worker=await window.Tesseract.createWorker('spa',1,{workerPath:base+'/worker.min.js',corePath:base,langPath:base,workerBlobURL:false,logger:e=>{
+    if(e.status==='recognizing text')estado.textContent='Leyendo texto… '+Math.round(e.progress*100)+' %';
+   }});
+   if(!activo()){worker.terminate();return}
+   await worker.setParameters({tessedit_pageseg_mode:'11'});
+   info=datosWA((await worker.recognize(canvas)).data.text);
+  };
+  await Promise.race([leer(),new Promise((_,fail)=>{timer=setTimeout(fail,45000)})]);
+ }catch{error=true}
+ finally{clearTimeout(timer);URL.revokeObjectURL(url);canvas.width=0;if(worker)worker.terminate()}
+ if(!activo())return;
+ const varios=info.numeros.length>1;
+ abre(cab('Contacto de WhatsApp',error?'No se pudo leer. Rellena los datos o prueba otra captura.':'Comprueba los datos antes de guardar.')+
+  (varios?'<p class="por">Hay varios números. Elige el del cliente.</p>'+info.numeros.map(n=>'<button class="tile" data-wa="'+n+'">'+n.replace(/(\d{3})(\d{3})/,'$1 $2 ')+'</button>').join(''):'')+
+  '<label class="l" for="waTel">Teléfono del cliente</label><input class="t" id="waTel" type="tel" placeholder="Número español" value="'+(varios?'':info.numeros[0]||'')+'">'+
+  '<label class="l" for="waRef">Referencia'+(info.dudosa?' · comprueba el último dígito':'')+'</label><input class="t" id="waRef" maxlength="30" placeholder="Ej. A-9" value="'+esc(info.ref)+'">'+
+  '<label class="l" for="waNombre">Nombre (opcional)</label><input class="t" id="waNombre" maxlength="80" placeholder="Si no lo sabes, déjalo vacío">'+
+  '<label class="l" for="waPide">Qué pide</label><input class="t" id="waPide" maxlength="480" value="'+esc(info.pide)+'">'+
+  '<p class="por" id="waEstado" role="status"></p><button id="waGuardar" class="big verde">Guardar contacto</button>');
+ const tel=$('waTel'),btn=$('waGuardar'),msg=$('waEstado');
+ const existe=(L,t)=>L.find(x=>telefonoES(x.tel)===t);
+ function revisar(){
+  const t=telefonoES(tel.value),x=t&&existe(D.L,t);
+  msg.textContent=x?'Ya existe · '+x.nombre:!t?'Introduce o elige un teléfono de 9 cifras.':'';
+  btn.textContent=x?'Abrir ficha existente':'Guardar contacto';btn.disabled=!t;
+ }
+ document.querySelectorAll('[data-wa]').forEach(b=>b.onclick=()=>{tel.value=b.dataset.wa;revisar()});
+ tel.oninput=revisar;revisar();
+ btn.onclick=async()=>{
+  const t=telefonoES(tel.value);if(!t||btn.disabled)return;
+  const previo=existe(D.L,t);if(previo){ficha(previo.id);return}
+  btn.disabled=true;tel.disabled=true;msg.textContent='Comprobando contactos…';
+  try{
+   if(REAL){
+    const L=await rpc('crm_listar',{p_token:TOKEN});
+    if(!btn.isConnected||!$('sh').classList.contains('on'))return;
+    if(!Array.isArray(L))throw Error();
+    const x=existe(L,t)||existe(D.L,t);
+    if(x){if(!buscar(x.id))D.L.unshift(deServidor(x));revisar();return}
+   }
+   if(telefonoES(tel.value)!==t){revisar();return}
+   const ref=$('waRef').value.trim().toUpperCase(),pide=$('waPide').value.trim();
+   const nombre=$('waNombre').value.trim()||'WhatsApp '+t;
+   A.crear({nombre,tel:t,ok:'otro',origen:'WhatsApp',tk:/ventana/i.test(pide)||info.ventanas?'ventanas':'otro',pide:[ref?'Ref. '+ref:'',pide].filter(Boolean).join(' · '),correo:'',dir:'',zona:''});
+   cierra();tab='todos';q=t;filtro='todos';vista();aviso(REAL?'Contacto añadido · revisa la sincronización':'Contacto añadido','check');
+  }catch{msg.textContent='No se pudo comprobar la agenda. Revisa la conexión y vuelve a intentarlo.'}
+  finally{tel.disabled=false;btn.disabled=false}
+ };
+}
+
 function nuevo(){
  const N={nombre:'',ok:'',tk:'',tel:'',correo:'',zona:'',dir:''};let paso=0;
  function puntos(){return '<div class="puntos">'+[0,1,2,3].map(i=>'<i'+(i===paso?' class="on"':'')+'></i>').join('')+'</div>'}
@@ -385,7 +477,7 @@ function ficha(id){
   const idx=orden.indexOf(x.est),cerrado=x.est==='si'||x.est==='no';
   let h=cab('¿Cómo va con '+esc(nombre(x))+'?',esc(t.k?t.n:'')+(x.zona?(t.k?' · ':'')+esc(x.zona):'')+(t.k||x.zona?' · ':'')+'entró '+cuando(x.f));
   h+='<div class="caja" style="margin-top:8px">'+ic(o.i)+' <b>'+esc(x.origen||o.n)+'</b>'+(x.pide?'<br>Pide: '+esc(x.pide):'')+'</div>';
-  if(tl)h+='<div class="acts"><a href="tel:'+tl+'">'+ic('tel')+'Llamar</a><a class="wa" href="https://wa.me/34'+tl.slice(-9)+'?text='+encodeURIComponent('Hola '+nombre(x)+', soy '+D.yo+' de AMS Cerramientos. ')+'" target="_blank" rel="noopener">'+WA+'WhatsApp</a><a class="wa chat" href="https://wa.me/34'+tl.slice(-9)+'" target="_blank" rel="noopener">'+WA+'Ver chat</a></div>';
+  if(tl)h+='<div class="acts"><a href="tel:'+tl+'">'+ic('tel')+'Llamar</a><a class="wa" href="https://wa.me/34'+tl.slice(-9)+'?text='+encodeURIComponent('Hola'+(nombre(x)==='WhatsApp'?'':' '+nombre(x))+', soy '+D.yo+' de AMS Cerramientos. ')+'" target="_blank" rel="noopener">'+WA+'WhatsApp</a><a class="wa chat" href="https://wa.me/34'+tl.slice(-9)+'" target="_blank" rel="noopener">'+WA+'Ver chat</a></div>';
   const mapa=x.dir?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.dir+(x.zona?', '+x.zona:'')):'';
   h+='<div class="datos">'+(x.correo?'<a href="mailto:'+esc(x.correo)+'">'+ic('arroba')+esc(x.correo)+'</a>':'')+(x.dir?'<a href="'+mapa+'" target="_blank" rel="noopener">'+ic('mapa')+esc(x.dir)+(x.zona?', '+esc(x.zona):'')+'<span class="ir">Cómo llegar</span></a>':'')+(tl.length>=9?'<button class="peq" id="gtel">'+ic('persona')+'Guardar en mi móvil</button>':'')+'<button class="peq" id="fdat">'+ic('lapiz')+(x.tel&&x.correo&&x.dir?'Cambiar datos':'Añadir '+[!x.tel?'teléfono':'',!x.correo?'correo':'',!x.dir?'dirección':''].filter(Boolean).join(', '))+'</button></div>';
   h+='<label class="l">Marca lo que ya has hecho</label>';
