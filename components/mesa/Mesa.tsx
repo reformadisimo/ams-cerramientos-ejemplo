@@ -1667,7 +1667,7 @@ type Acceso = { t: string; d: string; fondo: string; borde: string; icono: strin
 /** Abre una parte (batería) de la mesa desde cualquier sitio: lo escuchan la vista sencilla y la completa. */
 const abrirParte = (id: string) => window.dispatchEvent(new CustomEvent("mesa-tema", { detail: id }));
 const ACCESOS: Acceso[] = [
-  { t: "La lupa", icono: "lupa", color: "#2a6f86", d: "La web con lo que hace la gente encima: dónde tocan, hasta dónde bajan, conclusiones", fondo: "#e2f1f5", borde: "#1c8caa", href: "/lupa-m7q3x9k2" },
+  { t: "La lupa", icono: "lupa", color: "#2a6f86", d: "Mapas de calor de AMS en Clarity. Elige la página y el periodo para ver dónde tocan y hasta dónde bajan. Requiere acceso a Clarity.", fondo: "#e2f1f5", borde: "#1c8caa", href: "https://clarity.microsoft.com/projects/view/z7cv1h5ti3/heatmaps", fuera: true },
   { t: "Coste por cliente", icono: "moneda", color: "#c79a00", d: "Lo invertido frente a contactos, visitas y trabajos firmados", fondo: "#fbf3df", borde: "#b8924a", pestana: "ventas" },
   { t: "CRM", icono: "persona", color: "#2f6fd0", d: "Contactos, visitas y trabajos, de cada persona", fondo: "#e7efe6", borde: "#5d7a57", href: "/crm-rf2026-x7k2p9" },
   { t: "Plan de marketing", icono: "documento", color: "#7a4fd0", d: "La guía viva del plan, con lo hecho y lo pendiente", fondo: "#f3e6e2", borde: "#a8574a", href: "/plan-fk6o7n1hnhw1r8" },
