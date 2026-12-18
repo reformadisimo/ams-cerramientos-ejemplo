@@ -3,8 +3,8 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node ocr.cjs && next dev",
+    "build": "node ocr.cjs && next build",
     "start": "next start",
     "lint": "next lint"
   },
@@ -13,7 +13,10 @@
     "@vercel/functions": "^1.6.0",
     "next": "^15.5.27",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "@tesseract.js-data/spa": "1.0.0",
+    "tesseract.js": "6.0.1",
+    "tesseract.js-core": "6.1.2"
   },
   "devDependencies": {
     "@types/node": "^20",
