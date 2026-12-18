@@ -100,6 +100,64 @@
     try { if (sessionStorage.getItem(marca)) return; sessionStorage.setItem(marca, '1'); } catch (er) {}
     manda('/api/evento', { tipo: tipo, pagina: ruta, fuente: fuente, disp: disp });
   }, true);
+  // Una observación por carga. Sin identificadores, cantidades ni datos del formulario.
+  if (/^\/ventanas-ayuda-madrid(?:-b)?\/?$/.test(location.pathname.replace(/\.html$/, '')) && window.IntersectionObserver && window.MutationObserver) {
+    (function () {
+      var panel = document.getElementById('precio') || document.getElementById('ahorro');
+      if (!panel) return;
+      var visto = false, contacto = false, fin = false;
+      var cifra, reloj, observador;
+      function anotar(tipo) {
+        manda('/api/evento', { tipo: tipo, pagina: ruta, fuente: fuente, disp: disp });
+      }
+      function parar() {
+        clearTimeout(reloj);
+        if (observador) observador.disconnect();
+        observador = null;
+      }
+      function vigilar() {
+        parar();
+        cifra = panel.querySelector('strong');
+        if (fin || visto || !cifra || panel.hidden || document.visibilityState !== 'visible') return;
+        observador = new IntersectionObserver(function (entries, origen) {
+          if (origen !== observador || fin || visto) return;
+          var dato = entries[entries.length - 1];
+          clearTimeout(reloj);
+          if (dato.intersectionRatio < 0.5 || !dato.isIntersecting) return;
+          reloj = setTimeout(function () {
+            if (fin || visto || panel.hidden || document.visibilityState !== 'visible' ||
+                !cifra.isConnected || !cifra.getClientRects().length || getComputedStyle(cifra).visibility !== 'visible') return;
+            visto = true;
+            parar();
+            cambios.disconnect();
+            anotar('vh_precio');
+            if (contacto) anotar('vh_previo');
+          }, 1000);
+        }, { threshold: [0, 0.5] });
+        observador.observe(cifra);
+      }
+      function contactar() {
+        if (fin || contacto) return;
+        contacto = true;
+        if (visto) anotar('vh_contacto_post');
+      }
+      var cambios = new MutationObserver(vigilar);
+      cambios.observe(panel, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+      document.addEventListener('visibilitychange', vigilar);
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest && e.target.closest('a[href]');
+        if (a && /^(tel:|whatsapp:|https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\/)/i.test(a.href)) contactar();
+      }, true);
+      window.addEventListener('ams-contacto', contactar);
+      window.addEventListener('pagehide', function () {
+        parar();
+        if (visto && !fin && !contacto) anotar('vh_salida_precio');
+        fin = true;
+        cambios.disconnect();
+      });
+      vigilar();
+    })();
+  }
   // Pasos propios de la landing del Plan Renove (sin cookies, una vez por visita cada uno): hasta donde baja y si toca la calculadora.
   if (/ventanas-ayuda/.test(ruta)) {
     var paso = function (t) { try { if (sessionStorage.getItem('ams-' + ruta + ':' + t)) return; sessionStorage.setItem('ams-' + ruta + ':' + t, '1'); } catch (er) {} manda('/api/evento', { tipo: t, pagina: ruta, fuente: fuente, disp: disp }); };

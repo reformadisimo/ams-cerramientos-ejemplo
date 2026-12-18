@@ -123,9 +123,9 @@ export async function detalleReal(desde: string, hasta: string, soloCrm = false)
     q`SELECT fuente, count(*) FILTER (WHERE tipo = 'contacto_wa')::int AS cw, count(*) FILTER (WHERE tipo = 'contacto_tel')::int AS ct FROM pasos_visita WHERE tipo IN ('contacto_wa', 'contacto_tel')
       AND (creado AT TIME ZONE 'Europe/Madrid')::date BETWEEN ${desde}::date AND ${hasta}::date GROUP BY fuente`,
     q`SELECT pagina, tipo, count(*)::int AS n FROM pasos_visita WHERE tipo IN ('contacto_wa','contacto_tel') AND (creado AT TIME ZONE 'Europe/Madrid')::date BETWEEN ${desde}::date AND ${hasta}::date GROUP BY pagina,tipo ORDER BY n DESC`,
-    q`SELECT pagina, count(*)::int AS n, count(*) FILTER(WHERE entrada)::int AS entradas, count(*) FILTER(WHERE disp='movil')::int AS movil FROM vistas WHERE pagina IN ('/ventanas-ayuda-madrid','/ventanas-ayuda-madrid-b') AND (creado AT TIME ZONE 'Europe/Madrid')::date BETWEEN ${desde}::date AND ${hasta}::date GROUP BY pagina`,
-    q`SELECT pagina, sum(segundos)::int AS s, count(*) FILTER(WHERE rebote)::int AS r FROM tiempos WHERE pagina IN ('/ventanas-ayuda-madrid','/ventanas-ayuda-madrid-b') AND (creado AT TIME ZONE 'Europe/Madrid')::date BETWEEN ${desde}::date AND ${hasta}::date GROUP BY pagina`,
-    q`SELECT pagina,tipo,count(*)::int AS n FROM pasos_visita WHERE pagina IN ('/ventanas-ayuda-madrid','/ventanas-ayuda-madrid-b') AND (creado AT TIME ZONE 'Europe/Madrid')::date BETWEEN ${desde}::date AND ${hasta}::date GROUP BY pagina,tipo`,
+    q`SELECT pagina, count(*)::int AS n, count(*) FILTER(WHERE entrada)::int AS entradas, count(*) FILTER(WHERE disp='movil')::int AS movil FROM vistas WHERE pagina IN ('/ventanas-ayuda-madrid','/ventanas-ayuda-madrid-b','/ventanas-ayuda-madrid-bams_bplus') AND (creado AT TIME ZONE 'Europe/Madrid')::date BETWEEN ${desde}::date AND ${hasta}::date GROUP BY pagina`,
+    q`SELECT pagina, sum(segundos)::int AS s, count(*) FILTER(WHERE rebote)::int AS r FROM tiempos WHERE pagina IN ('/ventanas-ayuda-madrid','/ventanas-ayuda-madrid-b','/ventanas-ayuda-madrid-bams_bplus') AND (creado AT TIME ZONE 'Europe/Madrid')::date BETWEEN ${desde}::date AND ${hasta}::date GROUP BY pagina`,
+    q`SELECT pagina,tipo,count(*)::int AS n FROM pasos_visita WHERE pagina IN ('/ventanas-ayuda-madrid','/ventanas-ayuda-madrid-b','/ventanas-ayuda-madrid-bams_bplus') AND (creado AT TIME ZONE 'Europe/Madrid')::date BETWEEN ${desde}::date AND ${hasta}::date GROUP BY pagina,tipo`,
     gaConfigured() ? gaDetalle(desde,hasta).catch(()=>null) : Promise.resolve(null),
     clarityConfigured() ? clarityDetalle(desde,hasta).catch(()=>null) : Promise.resolve(null),
   ]);
@@ -142,18 +142,19 @@ export async function detalleReal(desde: string, hasta: string, soloCrm = false)
     x.n += Number(r.n); x.visitas += Number(r.e); x.personas += Number(r.u);
     if (r.disp === "movil") x.movil += Number(r.n);
   }
-  const renoveAB = ["/ventanas-ayuda-madrid","/ventanas-ayuda-madrid-b"].map((pagina,i)=>{
+  const renoveAB = ["/ventanas-ayuda-madrid","/ventanas-ayuda-madrid-b","/ventanas-ayuda-madrid-bams_bplus"].map((pagina,i)=>{
     const v=abVistas.find(r=>r.pagina===pagina), t=abTiempos.find(r=>r.pagina===pagina);
     const paso=(tipo:string)=>Number(abPasos.find(r=>r.pagina===pagina&&r.tipo===tipo)?.n??0);
     const vistas=Number(v?.n??0),entradas=Number(v?.entradas??0), segundos=Number(t?.s??0);
     const g=ga?.rebote.paginas.find(x=>x.clave===pagina);
     const cl=clarity?.paginas.find(x=>x.clave===pagina);
-    return {variante:i?"B":"A",pagina,vistas,entradas,movil:Number(v?.movil??0),
+    return {variante:["A","B","B+"][i],pagina:i===2?"/ventanas-ayuda-madrid-b?ams_b=plus":i===1?pagina+"?ams_b=base":pagina,
+      precio:paso("vh_precio"),previo:paso("vh_previo"),posterior:paso("vh_contacto_post"),salidas:paso("vh_salida_precio"),vistas,entradas,movil:Number(v?.movil??0),
       tiempo_medio:vistas&&t?segundos/vistas:null,rebote:entradas&&t?100*Number(t.r??0)/entradas:null,
       calculadora:paso("vh_calc"),scroll25:paso("vh_scroll25"),scroll50:paso("vh_scroll50"),scroll90:paso("vh_scroll90"),video:paso("vh_video"),
       whatsapp:paso("contacto_wa"),llamadas:paso("contacto_tel"),
-      ga_sesiones:ga?(g?.sesiones??0):null,ga_rebote:g?.sesiones?100*(1-g.interes/g.sesiones):null,solicitudes:ga?.contactos?.[pagina]??null,
-      clarity_sesiones:clarity?.dias?(cl?.sesiones??0):null,clarity_scroll:cl?.scroll??null,clarity_activo:cl?.activo??null,clarity_clics_fallidos:cl?.muertos_pct??null};
+      ga_sesiones:ga&&i!==2?(g?.sesiones??0):null,ga_rebote:g?.sesiones?100*(1-g.interes/g.sesiones):null,solicitudes:i===2?null:ga?.contactos?.[pagina]??null,
+      clarity_sesiones:clarity?.dias&&i!==2?(cl?.sesiones??0):null,clarity_scroll:cl?.scroll??null,clarity_activo:cl?.activo??null,clarity_clics_fallidos:cl?.muertos_pct??null};
   });
   return {
     renoveAB, estadoMedicion:{ga:!gaConfigured()?"sin credencial":ga?"conectado":"error de lectura",clarity:!clarityConfigured()?"sin credencial":clarity?.dias?"datos guardados":clarity?"sin datos guardados":"error de lectura"},
