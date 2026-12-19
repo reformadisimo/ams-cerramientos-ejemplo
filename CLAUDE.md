@@ -9,6 +9,8 @@
 
 ## Avisos
 
+- 19-dic-2026 (ams·v310, rama `test/whatsapp-priority-bplus-20261219`): B+ prioriza WhatsApp sin alterar A ni B base. El CTA de WhatsApp pasa primero en la portada, con jerarquía visual principal; la calculadora queda como acción secundaria. En la barra móvil B+, WhatsApp ocupa el espacio principal y calcular ayuda queda secundario. Se añade evento GA4 `whatsapp_click` en los CTA de portada, calculadora, contacto y barra móvil, manteniendo el registro propio y las referencias `B+-g`. El teléfono fijo de cabecera se conserva como señal de confianza. Solo rama de pruebas en GitHub; no producción ni Ads. Despliegue Vercel pendiente: el equipo conectado no muestra un proyecto AMS vinculado a este repositorio.
+
 - 17-dic-2026 (ams·v307) Enlaces a la guía de ayudas desde Madrid, aluminio, medición y simulador, textos de enlaces actualizados y registros oficiales de FENERCOM en requisitos.
 
 - 17-dic-2026 (ams·v306) Guía de ayudas en la misma URL. Título, descripción, índice, fechas y límite por beneficiario según FENERCOM. Enlaces contextuales desde PVC o aluminio, rotura de puente térmico, licencia y condensación. Sin cambios en Ads.
