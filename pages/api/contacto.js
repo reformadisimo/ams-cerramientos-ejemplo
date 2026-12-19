@@ -20,8 +20,8 @@ async function rpc(fn, args) {
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const euroSeguro = v => {
-  const s = String(v == null ? '' : v).replace(/\\u00a0/g, ' ').replace(/^[−-]\\s*/, '').trim();
-  return /^(?:\\d{1,3}(?:\\.\\d{3})*|\\d+)(?:,\\d{2})?\\s€$/.test(s) ? s : '';
+  const s = String(v == null ? '' : v).replace(/\u00a0/g, ' ').replace(/^[−-]\s*/, '').trim();
+  return /^(?:\d{1,3}(?:\.\d{3})*|\d+)(?:,\d{2})?\s€$/.test(s) ? s : '';
 };
 
 
