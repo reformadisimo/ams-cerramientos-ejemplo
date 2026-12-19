@@ -9,6 +9,8 @@
 
 ## Avisos
 
+- 19-dic-2026 (ams·v311, rama `test/whatsapp-priority-bplus-20261219`): B+ reduce la fricción de contacto con mensajes centrados en resolver dudas, no solo pedir presupuesto. CTA de portada «¿Tienes dudas? Consúltanos por WhatsApp» y aclaración de que la orientación es gratis y sin compromiso, sin prometer plazos de respuesta. El mensaje preescrito de WhatsApp pregunta por dudas del Plan Renove y conserva la selección de ventanas y ayuda estimada si el usuario ya calculó. Se actualizan CTA de calculadora, contacto y barra móvil; teléfono fijo sigue visible como respaldo de confianza. A y B base no cambian. Solo rama de pruebas; sin producción ni cambios en Ads.
+
 - 19-dic-2026 (ams·v310, rama `test/whatsapp-priority-bplus-20261219`): B+ prioriza WhatsApp sin alterar A ni B base. El CTA de WhatsApp pasa primero en la portada, con jerarquía visual principal; la calculadora queda como acción secundaria. En la barra móvil B+, WhatsApp ocupa el espacio principal y calcular ayuda queda secundario. Se añade evento GA4 `whatsapp_click` en los CTA de portada, calculadora, contacto y barra móvil, manteniendo el registro propio y las referencias `B+-g`. El teléfono fijo de cabecera se conserva como señal de confianza. Solo rama de pruebas en GitHub; no producción ni Ads. Despliegue Vercel pendiente: el equipo conectado no muestra un proyecto AMS vinculado a este repositorio.
 
 - 17-dic-2026 (ams·v307) Enlaces a la guía de ayudas desde Madrid, aluminio, medición y simulador, textos de enlaces actualizados y registros oficiales de FENERCOM en requisitos.
