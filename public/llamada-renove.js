@@ -2,7 +2,7 @@
   const box = document.getElementById('llamada-renove');
   const result = document.getElementById('resultado');
   if (!box || !result || !window.amsOrigen) return;
-  const variant = document.body.dataset.landingVariant || (document.getElementById('rows') ? 'B' : 'A');
+  const variant = document.getElementById('rows') ? 'B' : 'A';
   const track = name => window.amsEvento?.(name, {landing_variant:variant, pagina:location.pathname});
   // El formulario general de origen.js busca campos "nombre" y "telefono".
   // Este formulario tiene su propio envío y espera confirmación del CRM.
