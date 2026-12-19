@@ -39,7 +39,7 @@
         return fila?.querySelector('strong')?.textContent?.trim() || '';
       };
       const precio = importe('Precio instalado con IVA');
-      const ayuda = importe('Ayuda estimada').replace(/^[−-]\\s*/, '');
+      const ayuda = importe('Ayuda estimada').replace(/^[−-]\s*/, '');
       const neto = importe('Coste si se concede');
       const estimacion = precio ? {
         precio_estimado: precio,
@@ -50,7 +50,7 @@
           ayuda ? 'Ayuda estimada (se abona al cliente si se concede; no se descuenta de la factura): ' + ayuda : '',
           neto ? 'Coste neto orientativo para el cliente si se concede la ayuda: ' + neto : '',
           'Estimación del configurador, no es un presupuesto definitivo. Pendiente de medición y confirmación de AMS.'
-        ].filter(Boolean).join('\\n')
+        ].filter(Boolean).join('\n')
       } : {};
       const resumen = 'Plan Renove '+variant+'. '+result.dataset.resumen;
       const precioEnPide = precio ? ' Precio total orientativo instalado (IVA incluido): '+precio+'. Ayuda estimada: '+ayuda+'. Coste neto si se concede: '+neto+'.' : '';
