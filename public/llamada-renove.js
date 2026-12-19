@@ -30,8 +30,32 @@
     const timer = setTimeout(() => controller.abort(), 15000);
     let response;
     try {
-      const data = {...window.amsOrigen(), tipo:'contacto', canal:'formulario', trabajo:'ventanas',
-        nombre:name.value.trim(), telefono:tel, pide:'Plan Renove '+variant+'. '+result.dataset.resumen};
+      // Si el configurador ha podido cerrar una estimación, se adjunta al CRM y al aviso.
+      // Si requiere valoración manual, no se inventa ningún precio.
+      const panelPrecio = document.getElementById('precio');
+      const filasPrecio = panelPrecio && !panelPrecio.hidden ? [...panelPrecio.querySelectorAll('span')] : [];
+      const importe = etiqueta => {
+        const fila = filasPrecio.find(x => x.textContent.trim().startsWith(etiqueta));
+        return fila?.querySelector('strong')?.textContent?.trim() || '';
+      };
+      const precio = importe('Precio instalado con IVA');
+      const ayuda = importe('Ayuda estimada').replace(/^[−-]\\s*/, '');
+      const neto = importe('Coste si se concede');
+      const estimacion = precio ? {
+        precio_estimado: precio,
+        ayuda_estim: ayuda,
+        coste_neto_estimado: neto,
+        detalle: [
+          'Precio orientativo del proyecto, instalado e IVA incluido: ' + precio,
+          ayuda ? 'Ayuda estimada (se abona al cliente si se concede; no se descuenta de la factura): ' + ayuda : '',
+          neto ? 'Coste neto orientativo para el cliente si se concede la ayuda: ' + neto : '',
+          'Estimación del configurador, no es un presupuesto definitivo. Pendiente de medición y confirmación de AMS.'
+        ].filter(Boolean).join('\\n')
+      } : {};
+      const resumen = 'Plan Renove '+variant+'. '+result.dataset.resumen;
+      const precioEnPide = precio ? ' Precio total orientativo instalado (IVA incluido): '+precio+'. Ayuda estimada: '+ayuda+'. Coste neto si se concede: '+neto+'.' : '';
+      const data = {...window.amsOrigen(), ...estimacion, tipo:'contacto', canal:'formulario', trabajo:'ventanas',
+        nombre:name.value.trim(), telefono:tel, pide:resumen+precioEnPide};
       const r = await fetch('/api/contacto', {method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify(data), signal:controller.signal});
       if (!r.ok || !(response = await r.json())?.ok) throw Error();
