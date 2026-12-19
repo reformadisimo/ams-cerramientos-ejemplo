@@ -26,12 +26,22 @@
     if (!form.reportValidity()) return;
     submit.disabled = true;
     status.textContent = 'Enviando…';
+    const panel = document.getElementById(variant === 'B' ? 'precio' : 'ahorro');
+    const summary = result.dataset.resumen;
+    const pending = panel?.amsQuote;
+    const quote = await pending;
+    if (pending !== panel?.amsQuote || summary !== result.dataset.resumen) {
+      submit.disabled = false;
+      status.textContent = 'La selección ha cambiado. Revisa los datos y vuelve a enviar.';
+      return;
+    }
+    const plan = variant === 'B' && document.documentElement.classList.contains('b-plus') ? 'B+' : variant;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
     let response;
     try {
       const data = {...window.amsOrigen(), tipo:'contacto', canal:'formulario', trabajo:'ventanas',
-        nombre:name.value.trim(), telefono:tel, pide:'Plan Renove '+variant+'. '+result.dataset.resumen};
+        nombre:name.value.trim(), telefono:tel, pide:'Plan Renove '+plan+'. '+summary, renoveQuote:quote};
       const r = await fetch('/api/contacto', {method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify(data), signal:controller.signal});
       if (!r.ok || !(response = await r.json())?.ok) throw Error();

@@ -1,8 +1,10 @@
 // Tarifa de AMS compartida por las dos páginas del Plan Renove.
 window.amsPrecioRenove = function (element) {
-  let timer, revision=0, controller;
+  let finish, timer, revision=0, controller;
   const euro=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'});
   return function (windows, grant) {
+    finish?.();
+    element.amsQuote = null;
     clearTimeout(timer);
     controller?.abort();
     const current=++revision;
@@ -19,6 +21,8 @@ window.amsPrecioRenove = function (element) {
     function unavailable(){
       if(current===revision)element.textContent='Necesitamos confirmar el precio de esta selección. Pide un presupuesto sin compromiso.';
     }
+    element.amsQuote = new Promise(resolve => { finish = resolve; });
+    const done = finish;
     timer=setTimeout(async()=>{
       const request=controller=new AbortController();
       const timeout=setTimeout(()=>request.abort(),9000);
@@ -47,7 +51,8 @@ window.amsPrecioRenove = function (element) {
         const note=document.createElement('small');
         note.textContent='Precio orientativo para PVC blanco con doble cristal.'+(aid?' La ayuda se cobra después, si se concede.':'');
         element.append(note);
-      }catch{unavailable();}finally{clearTimeout(timeout);}
+        done({price, aid});
+      }catch{unavailable();}finally{done();clearTimeout(timeout);}
     },350);
   };
 };

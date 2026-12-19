@@ -64,13 +64,13 @@ function deDonde(origen, d) {
   if (d && d.pagina_entrada) t += ' · entró por ' + String(d.pagina_entrada).slice(0, 120);
   return t;
 }
-async function aviso(d, res, detalle) {
+async function aviso(d, res, detalle, importes) {
   const clave = require('../../lib/remitente').CLAVE;
   if (!clave || !res || !res.ok || res.repetido) return;
   const tel = String(d.telefono || '').replace(/\D/g, '');
   const filas = [
     ['Encaje', d.encaje], ['Nombre', d.nombre], ['Teléfono', d.telefono], ['Correo', d.correo], ['Pueblo', d.zona],
-    ['Qué pide', d.pide], ['De dónde viene', deDonde(res.origen, d)], ['Campaña', d.utm_campaign], ['Palabra buscada', d.utm_term],
+    ['Qué pide', d.pide], ...importes, ['De dónde viene', deDonde(res.origen, d)], ['Campaña', d.utm_campaign], ['Palabra buscada', d.utm_term],
     ['Desde', (d.canal || 'formulario') + ' · ' + (d.pagina_envio || '') + ' · ' + (d.dispositivo || '')]
   ].filter(f => f[1]);
   const html = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#1F2A36;max-width:560px">' +
@@ -110,8 +110,21 @@ module.exports = async (req, res) => {
       d.encaje = nivel + ' (' + motivo + ')';
       d.pide = '[' + nivel + '] ' + String(d.pide || '');
       const detalle = String(d.detalle || '').slice(0, 4000); delete d.detalle; // texto largo solo para el correo a Javi
-      const r = await rpc('web_contacto', { d });
-      if (nivel !== 'No encaja') await aviso(d, r, detalle); // lo que no encaja queda en la libreta, sin correo a Javi
+      const q = d.renoveQuote;
+      delete d.renoveQuote;
+      const importes = [];
+      if (q && Number.isSafeInteger(q.price) && q.price > 0 && q.price <= 100000000 &&
+          Number.isSafeInteger(q.aid) && q.aid >= 0 && q.aid <= q.price) {
+        const euros = n => n.toLocaleString('es-ES', {useGrouping:'always'}) + ' €';
+        importes.push(['Precio orientativo instalado con IVA', euros(q.price)]);
+        if (q.aid) {
+          d.pide = d.pide.replace(/\s*Ayuda orientativa de [\d.,\s]+€\.?(?=\s|$)/, '');
+          importes.push(['Ayuda estimada', euros(q.aid)], ['Coste neto si se concede', euros(q.price - q.aid)]);
+        }
+      }
+      const crm = importes.length ? {...d, pide: d.pide + '\n' + importes.map(([k,v]) => k + ': ' + v).join('\n')} : d;
+      const r = await rpc('web_contacto', { d: crm });
+      if (nivel !== 'No encaja') await aviso(d, r, detalle, importes); // lo que no encaja queda en la libreta, sin correo a Javi
       return res.json({ ok: !!(r && r.ok), nuevo: !!(r && r.ok && !r.repetido) });
     }
     return res.status(400).json({ ok: false });
