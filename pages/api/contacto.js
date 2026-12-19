@@ -19,6 +19,10 @@ async function rpc(fn, args) {
   return r.json();
 }
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const euroSeguro = v => {
+  const s = String(v == null ? '' : v).replace(/\\u00a0/g, ' ').replace(/^[−-]\\s*/, '').trim();
+  return /^(?:\\d{1,3}(?:\\.\\d{3})*|\\d+)(?:,\\d{2})?\\s€$/.test(s) ? s : '';
+};
 
 
 // Filtro para que Javi vaya primero a las visitas que le compensan (reglas que él nos ha contado, 31-oct-2026).
@@ -64,13 +68,17 @@ function deDonde(origen, d) {
   if (d && d.pagina_entrada) t += ' · entró por ' + String(d.pagina_entrada).slice(0, 120);
   return t;
 }
-async function aviso(d, res, detalle) {
+async function aviso(d, res, detalle, precioInfo) {
   const clave = require('../../lib/remitente').CLAVE;
   if (!clave || !res || !res.ok || res.repetido) return;
   const tel = String(d.telefono || '').replace(/\D/g, '');
   const filas = [
     ['Encaje', d.encaje], ['Nombre', d.nombre], ['Teléfono', d.telefono], ['Correo', d.correo], ['Pueblo', d.zona],
-    ['Qué pide', d.pide], ['De dónde viene', deDonde(res.origen, d)], ['Campaña', d.utm_campaign], ['Palabra buscada', d.utm_term],
+    ['Qué pide', d.pide],
+    ['Precio total orientativo (instalado, IVA incluido)', precioInfo && precioInfo.precio],
+    ['Ayuda estimada (la recibe el cliente si se concede)', precioInfo && precioInfo.ayuda],
+    ['Coste neto orientativo si se concede', precioInfo && precioInfo.coste],
+    ['De dónde viene', deDonde(res.origen, d)], ['Campaña', d.utm_campaign], ['Palabra buscada', d.utm_term],
     ['Desde', (d.canal || 'formulario') + ' · ' + (d.pagina_envio || '') + ' · ' + (d.dispositivo || '')]
   ].filter(f => f[1]);
   const html = '<div style="font-family:Arial,sans-serif;font-size:15px;color:#1F2A36;max-width:560px">' +
@@ -110,8 +118,19 @@ module.exports = async (req, res) => {
       d.encaje = nivel + ' (' + motivo + ')';
       d.pide = '[' + nivel + '] ' + String(d.pide || '');
       const detalle = String(d.detalle || '').slice(0, 4000); delete d.detalle; // texto largo solo para el correo a Javi
+      const precioInfo = {
+        precio: euroSeguro(d.precio_estimado),
+        ayuda: euroSeguro(d.ayuda_estim),
+        coste: euroSeguro(d.coste_neto_estimado)
+      };
+      delete d.precio_estimado; delete d.ayuda_estim; delete d.coste_neto_estimado;
+      if (precioInfo.precio && !d.pide.includes('Precio total orientativo')) {
+        d.pide = (d.pide + ' Precio total orientativo instalado (IVA incluido): ' + precioInfo.precio +
+          (precioInfo.ayuda ? '. Ayuda estimada: ' + precioInfo.ayuda : '') +
+          (precioInfo.coste ? '. Coste neto orientativo si se concede: ' + precioInfo.coste : '') + '.').slice(0, 1800);
+      }
       const r = await rpc('web_contacto', { d });
-      if (nivel !== 'No encaja') await aviso(d, r, detalle); // lo que no encaja queda en la libreta, sin correo a Javi
+      if (nivel !== 'No encaja') await aviso(d, r, detalle, precioInfo); // lo que no encaja queda en la libreta, sin correo a Javi
       return res.json({ ok: !!(r && r.ok), nuevo: !!(r && r.ok && !r.repetido) });
     }
     return res.status(400).json({ ok: false });
