@@ -246,7 +246,7 @@ window.contadoresRenove = function(root, report) {
     quote(!incomplete&&!glassOnly?items:[],aid);
     const selection=count&&!incomplete?'\n'+lines.join('\n')+(valid?'\nAyuda orientativa de '+amount+(special?' (zona especial por confirmar)':'')+'.':''):'';
     const message=(document.documentElement.classList.contains('b-plus')
-      ? 'Hola, AMS. Quiero saber cuánto podría ahorrar con la ayuda para cambiar mis ventanas.'
+      ? 'Hola, AMS. Estoy valorando cambiar mis ventanas y tengo dudas sobre el Plan Renove. ¿Podéis orientarme sin compromiso?'
       : 'Hola, AMS. Quiero pedir presupuesto y una medición gratuita.')+selection;
     callbackText='Me gustaría que me llamarais para cambiar mis ventanas.'+selection;
     whatsApp='https://wa.me/34654128999?text='+encodeURIComponent(message);
