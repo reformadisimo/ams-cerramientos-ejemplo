@@ -4,6 +4,7 @@
 const SB_URL = process.env.CRM_SUPABASE_URL || 'https://jrfqllllhweswhvwylog.supabase.co';
 const SB_KEY = process.env.CRM_SUPABASE_KEY || 'sb_publishable_6w-UFyFVPWAvq7OOr9F-BQ_8e7HMvuP';
 const AV = require('../../lib/avisos.js');
+const { horquilla } = require('../../lib/horquillaMedidas.js');
 const AVISO_PARA = AV.PARA_TXT;
 const DE = require('../../lib/remitente').DE;
 const CRM_URL = process.env.CRM_URL || 'https://www.amscerramientos.es/mis-contactos/';
@@ -124,7 +125,11 @@ module.exports = async (req, res) => {
       }
       const crm = importes.length ? {...d, pide: d.pide + '\n' + importes.map(([k,v]) => k + ': ' + v).join('\n')} : d;
       const r = await rpc('web_contacto', { d: crm });
-      if (nivel !== 'No encaja') await aviso(d, r, detalle, importes); // lo que no encaja queda en la libreta, sin correo a Javi
+      if (nivel !== 'No encaja') {
+        // Horquilla solo en el correo a Javi (nunca en el CRM) y solo si no vio ya un precio en la calculadora
+        const hq = importes.length ? null : horquilla(d);
+        await aviso(d, r, detalle, hq ? importes.concat([['Horquilla orientativa', hq]]) : importes);
+      } // lo que no encaja queda en la libreta, sin correo a Javi
       return res.json({ ok: !!(r && r.ok), nuevo: !!(r && r.ok && !r.repetido) });
     }
     return res.status(400).json({ ok: false });
