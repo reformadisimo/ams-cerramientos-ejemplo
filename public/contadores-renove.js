@@ -231,7 +231,7 @@ window.contadoresRenove = function(root, report) {
     const valid=!outside&&!incomplete&&area>=2;
     const aid=valid?Math.min(3000,area*(special?180:120)+motors*40):0;
     const amount=money.format(aid), units=count+(count===1?' ventana':' ventanas');
-    const hint=!count?'Pulsa + en cada modelo que tengas. Aquí verás el precio instalado y la ayuda que podrías recibir.':incomplete?'Revisa las medidas introducidas.':outside?'Esta ayuda solo se aplica en la Comunidad de Madrid.':!valid?'Llevas '+surface(area)+' m² de vidrio. El mínimo para la ayuda es 2 m².':'';
+    const hint=!count&&variantB?'Añade una ventana con + para ver el precio.':!count?'Pulsa + en cada modelo que tengas. Aquí verás el precio instalado y la ayuda que podrías recibir.':incomplete?'Revisa las medidas introducidas.':outside?'Esta ayuda solo se aplica en la Comunidad de Madrid.':!valid?'Llevas '+surface(area)+' m² de vidrio. El mínimo para la ayuda es 2 m².':'';
     motorsBox.hidden=!count;
     motorsBox.querySelector('summary').textContent=motors?'Persianas con motor · '+motors:'Añadir motores de persiana (opcional)';
     total.textContent=valid?(glassOnly?'Ver ayuda para ':'Ver precio y ayuda para ')+units+' ↓':hint+' ↓';

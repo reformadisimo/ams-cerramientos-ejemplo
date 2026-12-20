@@ -40,6 +40,26 @@ html:not(.b-plus) .wa-hero{display:none}
 .wa-hero::before{content:"";flex:none;width:22px;height:22px;background:url('/img/whatsapp-blanco.svg') center/contain no-repeat}
 @media(max-width:640px){.b-plus .hero .wa-hero{width:100%;padding-inline:8px;font-size:15px}}
 </style>
+<style>
+#ayuda .quote-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+#ayuda .quote-actions .btn{font-size:15px;min-height:48px;padding:10px 4px;margin:0}
+#ayuda .quote-actions .outline{border:1.5px solid var(--navy)}
+#ayuda .quote-actions:has(+ #llamada-renove[hidden]){grid-template-columns:1fr}
+#ayuda .quote-actions:has(+ #llamada-renove[hidden]) .outline{display:none}
+#llamada-renove{margin:12px 0;padding:14px}
+#llamada-renove h3{font-size:18px}
+#llamada-renove p{font-size:14px}
+#ayuda #precio span{gap:12px}
+#ayuda #precio span:last-of-type:not(:first-child){border-top:1px solid #d5e4dc;margin-top:6px;padding-top:6px;color:#12633e;font-weight:700}
+#ayuda #precio small{display:block;margin-top:8px}
+#rows{scroll-margin-top:12px}
+#quote-link{display:none}
+.mobile-cta #sticky-cta[href="#resultado"]:has(+ #quote-link:not([hidden])){display:none}
+.mobile-cta #sticky-cta[href="#resultado"] + #quote-link:not([hidden]){display:flex;flex-direction:column;gap:2px;min-width:0;padding:6px 3px;font-size:14px;line-height:1.25}
+#quote-link small{font-size:12px;font-weight:600}
+@media(max-width:365px){#ayuda .quote-actions .btn{font-size:14px}.mobile-cta .sticky-whatsapp{padding-inline:7px}.mobile-cta .sticky-whatsapp:before{display:none}}
+@media(max-width:850px){.mobile-cta{padding-bottom:max(8px,env(safe-area-inset-bottom))}#llamada-renove input{scroll-margin-bottom:105px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -63,7 +83,7 @@ html:not(.b-plus) .wa-hero{display:none}
 </section>
 <div class="proof-strip"><div class="wrap proof-grid"><div><span aria-hidden="true">✓</span>Fabricación propia</div><div><span aria-hidden="true">✓</span>Medición gratuita</div><div><span aria-hidden="true">✓</span>3 años de garantía</div></div></div>
 <section id="ayuda" class="section light">
- <div class="wrap"><span class="eyebrow" style="color:#4c6b7c">TU AYUDA, SIN COMPLICACIONES</span><h2>¿Cuántas ventanas quieres cambiar?</h2><p class="intro">Pulsa <strong>+</strong> para añadir ventanas de cada tipo y <strong>−</strong> para quitarlas. Usa la lupa para verlas en grande.</p>
+ <div class="wrap"><span class="eyebrow" style="color:#4c6b7c">TU AYUDA, SIN COMPLICACIONES</span><h2>¿Cuántas ventanas quieres cambiar?</h2><p class="intro">Elige tu zona y pulsa <strong>+</strong> en cada modelo. Con <strong>−</strong> puedes quitar unidades.</p>
  <div class="calc-layout">
   <div class="panel">
 
@@ -80,19 +100,21 @@ html:not(.b-plus) .wa-hero{display:none}
    <p class="result-head" id="resultado-title">Tu ayuda orientativa</p>
    <div class="amount-card" aria-live="polite" aria-atomic="true"><div class="rc-number"><output id="amount">—</output></div><p id="amount-copy">Añade tus ventanas para calcularla.</p><p id="rc-rate" hidden></p></div>
    <p class="micro" id="price-note" hidden>Para calcular el precio necesitamos el ancho y el alto. Con los m² de vidrio solo podemos estimar la ayuda.</p><div id="precio" aria-live="polite" hidden></div>
+   <div class="quote-actions">
+   <a class="btn whatsapp wa-link" href="https://wa.me/34654128999" target="_blank" rel="noopener" data-location="calculator">WhatsApp</a>
+    <a class="btn outline" href="#llamada-renove" data-event="callback_open" data-location="calculator">Que me llamen</a>
+   </div>
    <section id="llamada-renove" hidden aria-labelledby="rn-title">
-    <h3 id="rn-title">¿Revisamos tu ayuda?</h3>
+    <h3 id="rn-title">Te llamamos gratis</h3>
     <form id="rn-form" method="post" data-clarity-mask="true">
-      <p>Te llamamos para comprobar los requisitos y preparar tu presupuesto sin compromiso. Si cambias tus ventanas con AMS, tramitamos tu solicitud.</p>
+      <p>Revisamos la ayuda y te damos presupuesto sin compromiso.</p>
       <label>Nombre<input name="rnNombre" autocomplete="given-name" maxlength="80" required></label>
       <label>Teléfono<input name="rnTelefono" type="tel" autocomplete="tel" maxlength="22" required></label>
       <label class="rn-ok"><input type="checkbox" required><span>Acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a></span></label>
-      <button type="submit">Quiero que me llaméis</button>
+      <button type="submit">Solicitar llamada</button>
     </form>
     <p role="status"></p>
    </section>
-   <a class="btn whatsapp wa-link" href="https://wa.me/34654128999" target="_blank" rel="noopener" data-location="calculator">Pedir presupuesto por WhatsApp</a>
-   <p class="cta-sub" style="margin:0 0 12px;font-size:13px;color:#52606d;text-align:center">Medición gratuita y sin compromiso. Revisa el mensaje antes de enviarlo.</p>
    <a class="btn outline" href="/contacto" id="result-cta" data-event="contact_form_click" data-location="calculator">Prefiero que me llaméis →</a>
    <p class="rc-verification">AMS · <a href="https://www.kommerling.es/red-oficial/madrid/villalbilla/ams-cerramientos" target="_blank" rel="noopener noreferrer">Ver ficha oficial en Kömmerling</a></p>
    <details class="calc-help"><summary>Ver medidas y motores</summary><div class="summary"><div class="line"><span>Ventanas seleccionadas</span><b id="count">0</b></div><div class="line"><span>Vidrio estimado</span><b id="area">0 m²</b></div><div class="line"><span>Motores de persiana</span><b id="motors">0</b></div></div></details>
@@ -127,19 +149,19 @@ html:not(.b-plus) .wa-hero{display:none}
 </div></section>
 </main>
 <footer class="foot"><div class="wrap"><p><strong>AMS Cerramientos</strong> · Villalbilla, Madrid · 91 883 35 12</p><p style="margin-top:8px"><a href="https://www.amscerramientos.es/">Página principal</a><a href="/contacto">Contacto</a><a href="/cookies">Cookies</a><a href="/cookies" data-ck-open>Configurar cookies</a><a href="https://www.fenercom.com/actuacion/plan-renove-de-ventanas-2026/" target="_blank" rel="noopener">Fuente oficial FENERCOM</a></p><p style="margin-top:8px">Simulador informativo. Calcula una estimación, no sustituye la medición profesional ni acredita el derecho a la ayuda.</p></div></footer>
-<nav class="mobile-cta" aria-label="Acciones rápidas"><a id="sticky-cta" class="btn primary" href="#ayuda" data-event="calculator_cta" data-location="sticky">Calcular mi ayuda →</a><a class="sticky-whatsapp wa-link" href="https://wa.me/34654128999" target="_blank" rel="noopener" aria-label="Escribir a AMS por WhatsApp" data-location="sticky">WhatsApp</a></nav>
+<nav class="mobile-cta" aria-label="Acciones rápidas"><a id="sticky-cta" class="btn primary" href="#ayuda" data-event="calculator_cta" data-location="sticky">Calcular mi ayuda →</a><a id="quote-link" hidden class="btn primary" href="#resultado" data-event="calculator_cta" data-location="sticky"><span></span><small></small></a><a class="sticky-whatsapp wa-link" href="https://wa.me/34654128999" target="_blank" rel="noopener" aria-label="Escribir a AMS por WhatsApp" data-location="sticky">WhatsApp</a></nav>
 
 <script src="/precio-renove.js?v=313"></script>
-<script src="/contadores-renove.js?v=305"></script>
+<script src="/contadores-renove.js?v=314"></script>
 <script>
 (() => {
 'use strict';
 // Integración A/B: conectar estos eventos con el contenedor existente de AMS tras el consentimiento.
 // No se instala Analytics, cookies ni píxeles aquí. No se envían datos personales.
 const variant=document.documentElement.classList.contains('b-plus')?'B+':'B';
-if(variant==='B+')document.querySelector('#ayuda .wa-link').textContent='Quiero saber cuánto me ahorro · WhatsApp';
+
 const allowed=()=>{try{return ['amscerramientos.es','www.amscerramientos.es'].includes(location.hostname)&&JSON.parse(localStorage.getItem('ams-cookies')||'null')?.medicion===true;}catch(e){return false;}};
-const track=(event,where,extra={})=>{if(!allowed())return;const name='ams_renove_'+event;const p={landing_variant:variant,cta_location:where,pagina:location.pathname,...extra};if(window.amsEvento)window.amsEvento(name,p);if(window.clarity){window.clarity('set','landing_variant',variant);window.clarity('event',name);}};
+const track=(event,where,extra={})=>{if(!allowed())return;const name='ams_renove_'+event;const p={landing_variant:variant,landing_revision:"B314",cta_location:where,pagina:location.pathname,...extra};if(window.amsEvento)window.amsEvento(name,p);if(window.clarity){window.clarity('set','landing_variant',variant);window.clarity('event',name);}};
 let viewTracked=false, previouslyAllowed=allowed();
 function setupAnalytics(){const consent=allowed();if(previouslyAllowed&&!consent){location.reload();return;}previouslyAllowed=consent;if(consent&&!viewTracked&&window.amsEvento){viewTracked=true;track('landing_view','page');}}
 window.addEventListener('DOMContentLoaded',setupAnalytics);
@@ -151,6 +173,37 @@ window.contadoresRenove(document.getElementById('rows'),(selection,interacted)=>
  if(!interacted)return;
  if(!started){started=true;track('calculator_start','calculator');}
  if(selection.ok&&!completed){completed=true;track('calculator_valid_result','calculator');}
+});
+// Solo B. La barra usa el mismo cálculo que el formulario y descarta respuestas anteriores.
+const pricePanel=document.getElementById('precio'), quoteLink=document.getElementById('quote-link');
+const euros=new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0,useGrouping:'always'});
+async function refreshQuote(){
+ const request=pricePanel.amsQuote;
+ quoteLink.hidden=true;
+ if(!request)return;
+ const q=await request;
+ if(!q||request!==pricePanel.amsQuote||pricePanel.hidden)return;
+ quoteLink.firstElementChild.textContent=euros.format(q.price)+' con IVA';
+ quoteLink.lastElementChild.textContent=q.aid?'Ayuda est. '+euros.format(q.aid)+' →':'Ver cálculo →';
+ quoteLink.setAttribute('aria-label','Ver cálculo. Precio estimado instalado con IVA '+euros.format(q.price)+(q.aid?', ayuda estimada '+euros.format(q.aid):''));
+ quoteLink.hidden=false;
+}
+new MutationObserver(refreshQuote).observe(pricePanel,{childList:true,attributes:true,attributeFilter:['hidden']});
+refreshQuote();
+if(window.IntersectionObserver){
+ const dock=document.querySelector(".mobile-cta");
+ const seenActions=new Set();
+ const watcher=new IntersectionObserver(entries=>{
+  for(const entry of entries){if(entry.isIntersecting)seenActions.add(entry.target);else seenActions.delete(entry.target);}
+  dock.hidden=seenActions.size>0;
+ });
+ document.querySelectorAll(".quote-actions,#llamada-renove").forEach(el=>watcher.observe(el));
+}
+document.querySelector('.quote-actions .outline').addEventListener('click',e=>{
+ e.preventDefault();
+ const box=document.getElementById('llamada-renove');
+ box.scrollIntoView({block:'center'});
+ if(!box.querySelector('form').hidden)box.querySelector('input').focus({preventScroll:true});
 });
 // A los clics de contacto se les considera intención, no lead confirmado.
 document.addEventListener('click',e=>{const link=e.target.closest('[data-event]');if(link)track(link.dataset.event,link.dataset.location||'unknown');});
