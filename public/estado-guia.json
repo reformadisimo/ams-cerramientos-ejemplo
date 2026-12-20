@@ -1,8 +1,12 @@
 {
- "version": "2026-12-20T19:45",
+ "version": "2026-12-20T23:40",
  "fecha": "20 de diciembre de 2026",
  "aviso": "Gracias por tu lista de contactos. Te hemos dejado unas ideas en las tareas.",
  "ultimo": [
+  {
+   "f": "20 dic",
+   "t": "Zona norte: cuándo se aplica el 25 % y quién lo ve\n- **Qué hemos hecho:** los avisos de contactos con las medidas escritas a mano llevan ahora una horquilla orientativa solo para ti. No se guarda en tu libreta de contactos\n- **Qué debes saber:** quien usa la calculadora con un código postal de zona norte ve el precio ya con el 25 % más. Quien escribe en el formulario no ve ningún precio\n- **Te toca a ti:** cuando llames, decides el precio que le das (mira la tarea)"
+  },
   {
    "f": "20 dic",
    "t": "Tu semana: 22 contactos y 10 presupuestos\n- **Qué nos cuentas:** has entrado en contacto con 22 personas y 10 ya tienen tu presupuesto. Gracias por la lista y por lo del teléfono bajo el nombre\n- **Cómo lo vemos:** las campañas acaban de arrancar, es poco tiempo para valorar y que comparen es lo normal. No te proponemos bajar precios: se gana con confianza y con recomendados\n- **Te proponemos:** tus ideas, un mensaje para tus clientes de siempre y tres WhatsApp listos (mira las tareas)"
@@ -76,6 +80,10 @@
  },
  "enlace": "#tareas",
  "tareas": [
+  {
+   "t": "Contacto de Sanchinarro (28050): tú decides el precio cuando la llames\n- Es un contacto que ha llegado por la web, con 18 ventanas y un motor de persiana, en Ana de Austria (Madrid, zona norte). Ella no ha visto ningún precio: escribió las medidas a mano en el formulario\n- Con tus tarifas y el 25 % de zona norte que nos dijiste, sale entre **6.300 y 10.200 € + IVA**. Sin ese 25 %, entre 5.100 y 8.200 € + IVA. Falta saber si quiere aluminio o PVC\n- Las medidas son aproximadas y hay ventanas muy pequeñas (45 x 26, 38 x 70): conviene medir\n- Ana de Austria parece una zona de pisos y no de chalets, así que **tú decides** si aplicas el 25 % o no\n> Regla de las zonas norte: si alguien pone en la calculadora un código postal de esa zona (28050, 28109, 28043, 28042, 28860, 28120, 28707), el precio que ve ya lleva el 25 % más. Si te llega un contacto de ahí sin haber usado la calculadora, no ha visto ese precio y lo dices tú.",
+   "prio": "Importante"
+  },
   {
    "t": "Cuéntanos tus ideas, las que sean\n- Tú conoces tu negocio mejor que nadie, y puede que se te ocurra esa idea que lo cambie todo\n- Cualquier idea o sueño que tengas, por grande o rara que te parezca: casi cualquier cosa se puede desarrollar\n- Nosotros seguiremos pensando ideas y haciéndote propuestas, y nos encantaría que tú también nos las hicieras\n> Vale por escrito, por voz o por audio. No hace falta que esté pensada del todo.",
    "prio": "Importante"
