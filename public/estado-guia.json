@@ -1,8 +1,12 @@
 {
- "version": "2026-12-17T18:05",
- "fecha": "17 de diciembre de 2026",
- "aviso": "Seguimos con los anuncios hasta final de mes y vamos a publicar el artículo de Madridiario. Gracias por contarnos cómo van los contactos.",
+ "version": "2026-12-20T19:45",
+ "fecha": "20 de diciembre de 2026",
+ "aviso": "Gracias por tu lista de contactos. Te hemos dejado unas ideas en las tareas.",
  "ultimo": [
+  {
+   "f": "20 dic",
+   "t": "Tu semana: 22 contactos y 10 presupuestos\n- **Qué nos cuentas:** has entrado en contacto con 22 personas y 10 ya tienen tu presupuesto. Gracias por la lista y por lo del teléfono bajo el nombre\n- **Cómo lo vemos:** las campañas acaban de arrancar, es poco tiempo para valorar y que comparen es lo normal. No te proponemos bajar precios: se gana con confianza y con recomendados\n- **Te proponemos:** tus ideas, un mensaje para tus clientes de siempre y tres WhatsApp listos (mira las tareas)"
+  },
   {
    "f": "17 dic",
    "t": "Anuncios y artículo de prensa: tu sí\n- **Qué nos cuentas:** entran más peticiones de presupuesto; algunas solo preguntan, otras son de 1 ventana y alguna buena de 6 o más. Ayer te llegaron 3 nuevas por WhatsApp. Has dado unos 5 presupuestos y tienes otros 5 pendientes\n- **Google Ads:** nos dices que adelante; seguimos hasta final de mes con hasta 500 € más\n- **Madridiario:** has dado el OK al artículo sobre el Plan Renove; son 150 € + IVA en un solo pago, aparte de los anuncios"
@@ -72,6 +76,17 @@
  },
  "enlace": "#tareas",
  "tareas": [
+  {
+   "t": "Cuéntanos tus ideas, las que sean\n- Tú conoces tu negocio mejor que nadie, y puede que se te ocurra esa idea que lo cambie todo\n- Cualquier idea o sueño que tengas, por grande o rara que te parezca: casi cualquier cosa se puede desarrollar\n- Nosotros seguiremos pensando ideas y haciéndote propuestas, y nos encantaría que tú también nos las hicieras\n> Vale por escrito, por voz o por audio. No hace falta que esté pensada del todo.",
+   "prio": "Importante"
+  },
+  {
+   "t": "Recomendados: un mensaje bonito para tus clientes de siempre (decides tú)\n- Tu mejor aliado es la gente a la que ya le has cambiado las ventanas y está contenta\n- Si te parece bien, te preparamos un correo y un WhatsApp bonitos para que los reenvíen a familiares y vecinos. Dinos solo «sí» y nos ponemos\n- Si quisieras un detalle para quien te recomiende, lo pensamos juntos; eso lo decides tú\n- Mientras tanto, tres mensajes cortos para copiar y pegar:\n> **Con presupuesto:** «Hola, soy Javier de AMS. ¿Has podido mirar el presupuesto? Si tienes otro, mándamelo y lo vemos juntos, sin compromiso. Si te encaja, también te cuento opciones de pago y de ayudas.»\n> **Sin medidas:** «Hola, soy Javier de AMS. Para darte el precio me basta con unas fotos de las ventanas desde dentro. Con eso lo calculo yo.»\n> **Para saber por qué no sigue:** «Hola, soy Javier de AMS. ¿Al final lo has decidido? Si ha sido por precio, plazo u otra cosa, dímelo con confianza. Me ayuda mucho a mejorar. Gracias.»",
+   "prio": "Importante"
+  },
+  {
+   "t": "Un número de tu lista: ¿550 o 5.500?\n- En el contacto 697 352 382 pone «unas 6 ventanas y 1 cerramiento, unos 550 más IVA». Creemos que será un despiste y que son 5.500\n- Confírmanoslo y lo dejamos bien apuntado"
+  },
   {
    "t": "Artículo en Madridiario: dijiste que sí\n- Hemos visto tu OK al artículo del Plan Renove (150 € + IVA, un solo pago)\n- Te avisamos cuando esté publicado",
    "hecho": true
