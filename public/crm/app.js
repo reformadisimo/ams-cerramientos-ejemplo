@@ -95,7 +95,8 @@ function aviso(txt,ico){const t=$('toast');t.innerHTML=(ico?ic(ico):'')+'<span>'
 function fiesta(){const c=$('cf'),ctx=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;c.style.display='block';const col=['#E8742A','#C2410C','#1FA855','#F5C542','#3B82F6','#ffffff'];const Q=[];for(let i=0;i<150;i++)Q.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,r:5+Math.random()*5,c:col[i%col.length],v:2.5+Math.random()*3.5,a:Math.random()*6.28,s:(Math.random()-.5)*.25});let t=0;(function f(){ctx.clearRect(0,0,c.width,c.height);Q.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.a)*1.4;p.a+=p.s;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);ctx.restore()});if(++t<150)requestAnimationFrame(f);else c.style.display='none'})()}
 
 // ---------- capturas de la conversación: solo en este móvil ----------
-// Se guardan en el navegador (IndexedDB), comprimidas. No se suben a ningún servidor.
+// Se guardan en el navegador (IndexedDB), comprimidas, y en el modo real también en la base de datos de AMS (copia de seguridad y para otro móvil).
+// Local primero: cada captura lleva `sid` (id en el servidor) cuando ya está subida, y `del` si hay que borrarla allí.
 const CAP=new Set();let _bd=null,URLS=[];
 function bd(){return _bd||(_bd=new Promise((ok,fail)=>{
  if(!window.indexedDB){fail(Error('sin bd'));return}
@@ -109,9 +110,9 @@ const idb=(modo,fn)=>bd().then(db=>new Promise((ok,fail)=>{
  t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>fail(t.error);
 }));
 const rango=id=>IDBKeyRange.bound(id+'|',id+'|\uffff');
-const capLista=id=>idb('readonly',s=>s.getAll(rango(String(id))));
-const capGuarda=(id,blob)=>{const f=hoy();return idb('readwrite',s=>s.put({k:id+'|'+f+Math.random().toString(36).slice(2,6),id:String(id),f,b:blob})).then(()=>CAP.add(String(id)))};
-const capBorra=(id,k)=>idb('readwrite',s=>s.delete(k)).then(()=>capLista(id)).then(L=>{if(!L.length)CAP.delete(String(id))});
+const capLista=id=>idb('readonly',s=>s.getAll(rango(String(id)))).then(L=>(L||[]).filter(c=>!c.del));
+const capGuarda=(id,blob,extra)=>{const f=hoy();return idb('readwrite',s=>s.put(Object.assign({k:id+'|'+f+Math.random().toString(36).slice(2,6),id:String(id),f,b:blob},extra||{}))).then(()=>CAP.add(String(id)))};
+const capBorra=(id,c)=>idb('readwrite',s=>{if(REAL&&c.sid)s.put(Object.assign({},c,{del:true}));else s.delete(c.k)}).then(()=>capLista(id)).then(L=>{if(!L.length&&!(CAPS_SRV[String(id)]>0&&!c.sid))CAP.delete(String(id))}).then(()=>{if(REAL)capSync()});
 function capMueve(a,b){ // al sincronizar un contacto nuevo, sus capturas pasan a su identificador definitivo
  return bd().then(db=>{const t=db.transaction('c','readwrite'),s=t.objectStore('c'),r=s.getAll(rango(String(a)));
   r.onsuccess=()=>r.result.forEach(c=>{s.delete(c.k);c.id=String(b);c.k=b+'|'+c.k.split('|').slice(1).join('|');s.put(c)});
@@ -122,11 +123,40 @@ async function comprime(file){
  const url=URL.createObjectURL(file);
  try{
   const img=new Image();img.src=url;await img.decode();
-  const k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  const k=Math.min(1,1280/Math.max(img.width,img.height)),c=document.createElement('canvas');
   c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
   c.getContext('2d').drawImage(img,0,0,c.width,c.height);
-  return await new Promise((ok,fail)=>c.toBlob(b=>b?ok(b):fail(Error('jpeg')),'image/jpeg',.72));
+  return await new Promise((ok,fail)=>c.toBlob(b=>b?ok(b):fail(Error('jpeg')),'image/jpeg',.7));
  }finally{URL.revokeObjectURL(url)}
+}
+const aDataUrl=b=>new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>fail(r.error);r.readAsDataURL(b)});
+let CAPS_SRV={},capOcupado=false;
+// Sincroniza las capturas con el servidor: sube las que faltan, borra las quitadas y baja las de otro móvil (solo del contacto abierto).
+async function capSync(idAbierto){
+ if(!REAL||!TOKEN||(typeof COLA!=='undefined'&&COLA.length&&!idAbierto))return;
+ if(capOcupado){if(idAbierto)setTimeout(()=>capSync(idAbierto),2500);return}
+ capOcupado=true;let cambio=false;
+ try{
+  const todas=await idb('readonly',s=>s.getAll());
+  for(const c of todas||[]){
+   if(String(c.id).startsWith('tmp-'))continue;
+   if(c.del){try{await rpc('crm_captura_borrar',{p_token:TOKEN,p_cid:c.sid});await idb('readwrite',s=>s.delete(c.k));cambio=true}catch(e){if(e.status===400||e.status===404)await idb('readwrite',s=>s.delete(c.k))}continue}
+   if(!c.sid){try{const r=await rpc('crm_captura_subir',{p_token:TOKEN,p_id:c.id,p_img:await aDataUrl(c.b)});await idb('readwrite',s=>s.put(Object.assign({},c,{sid:r.id})));cambio=true}catch(e){}}
+  }
+  const ids=await rpc('crm_capturas_ids',{p_token:TOKEN});
+  const por={};(ids||[]).forEach(r=>{por[r.c]=(por[r.c]||0)+1});CAPS_SRV=por;
+  Object.keys(por).forEach(k=>CAP.add(k));
+  if(idAbierto){
+   const tengo=new Set((await idb('readonly',s=>s.getAll())||[]).map(c=>c.sid).filter(Boolean));
+   for(const r of ids||[]){
+    if(String(r.c)!==String(idAbierto)||tengo.has(r.i))continue;
+    try{const v=await rpc('crm_captura_ver',{p_token:TOKEN,p_cid:r.i});const blob=await (await fetch(v.img)).blob();await capGuarda(String(r.c),blob,{sid:v.i,f:v.f});cambio=true}catch(e){}
+   }
+  }
+ }catch(e){}
+ finally{capOcupado=false}
+ if(cambio&&typeof window.__capRepinta==='function')window.__capRepinta();
+ if(cambio&&D&&!$('sh').classList.contains('on'))vista();
 }
 const telBonito=t=>{const d=String(t||'').replace(/\D/g,'').slice(-9);return d.length===9?d.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3'):String(t||'').trim()};
 
@@ -524,8 +554,8 @@ function ficha(id){
     const f=e.target.files[0];e.target.value='';if(!f)return;
     const sc=$('pan').scrollTop;
     try{await capGuarda(x.id,await comprime(f))}catch(err){aviso('No se pudo guardar la captura. Prueba otra vez.','x');return}
-    A.cambiar(x,{},'Captura de la conversación guardada');vibra();aviso('Captura guardada en este móvil','check');
-    pinta();vista();$('pan').scrollTop=sc;
+    A.cambiar(x,{},'Captura de la conversación guardada');vibra();aviso(REAL?'Captura guardada':'Captura guardada en este móvil','check');
+    pinta();vista();$('pan').scrollTop=sc;capSync(x.id);
    };
    z.querySelectorAll('[data-cv]').forEach(b=>b.onclick=()=>{
     const c=L[+b.dataset.cv],o=document.createElement('div');o.className='vcap';
@@ -534,7 +564,7 @@ function ficha(id){
     $('vcx').onclick=()=>o.remove();
     $('vcq').onclick=async()=>{
      if(!seguro){seguro=true;$('vcq').textContent='¿Seguro? Toca otra vez';return}
-     try{await capBorra(x.id,c.k)}catch(err){}
+     try{await capBorra(x.id,c)}catch(err){}
      o.remove();aviso('Captura quitada','check');pintaCap();vista();
     };
    });
@@ -547,7 +577,7 @@ function ficha(id){
   if(tl)h+='<div class="acts"><a href="tel:'+tl+'">'+ic('tel')+'Llamar</a><a class="wa" href="https://wa.me/34'+tl.slice(-9)+'?text='+encodeURIComponent('Hola'+(nombre(x)==='WhatsApp'?'':' '+nombre(x))+', soy '+D.yo+' de AMS Cerramientos. ')+'" target="_blank" rel="noopener">'+WA+'WhatsApp</a><a class="wa chat" href="https://wa.me/34'+tl.slice(-9)+'" target="_blank" rel="noopener">'+WA+'Ver chat</a></div>';
   const mapa=x.dir?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.dir+(x.zona?', '+x.zona:'')):'';
   h+='<div class="datos">'+(x.correo?'<a href="mailto:'+esc(x.correo)+'">'+ic('arroba')+esc(x.correo)+'</a>':'')+(x.dir?'<a href="'+mapa+'" target="_blank" rel="noopener">'+ic('mapa')+esc(x.dir)+(x.zona?', '+esc(x.zona):'')+'<span class="ir">Cómo llegar</span></a>':'')+(tl.length>=9?'<button class="peq" id="gtel">'+ic('persona')+'Guardar en mi móvil</button>':'')+'<button class="peq" id="fdat">'+ic('lapiz')+(x.tel&&x.correo&&x.dir?'Cambiar datos':'Añadir '+[!x.tel?'teléfono':'',!x.correo?'correo':'',!x.dir?'dirección':''].filter(Boolean).join(', '))+'</button></div>';
-  h+='<label class="l">Capturas de la conversación</label><div id="fcap"></div><p class="pista">Se guardan solo en este móvil, no en internet.</p>';
+  h+='<label class="l">Capturas de la conversación</label><div id="fcap"></div><p class="pista">'+(REAL?'Se guardan en este móvil y también en la base de datos de AMS, con copia de seguridad. Solo las ve tu equipo.':'Se guardan solo en este móvil, no en internet.')+'</p>';
   h+='<label class="l">Marca lo que ya has hecho</label>';
   PASOS.forEach((p,i)=>{const k=i+1;const hecho=cerrado||idx>=k,sig=!cerrado&&idx===k-1;
    h+='<button class="paso'+(hecho?' hecho':sig?' sig':'')+'" data-p="'+p.k+'"><div class="ic">'+ic(hecho?'check':p.i)+'</div><div><b>'+p.n+'</b><small>'+p.d+'</small></div>'+(sig?'<span class="tag">Siguiente</span>':'')+'</button>'});
@@ -560,7 +590,7 @@ function ficha(id){
   if(D.equipo.length>1)h+='<label class="l">¿Quién lo lleva?</label>'+chips('fq',D.equipo,x.quien||'');
   h+='<label class="l">Apuntar algo</label><textarea class="t" id="fnt" placeholder="Ej.: chalet, 8 ventanas viejas, lo quieren antes de Navidad"></textarea><p class="pista">'+ic('mic')+'O díctalo con el micrófono del teclado.</p><button class="big gris" id="fntok" style="margin-top:10px">Guardar la nota</button>';
   h+='<h2>Lo que ha pasado</h2><div class="hist">'+x.h.slice().reverse().map(e=>'<div>'+esc(e.x)+'<small>'+fecha(e.f)+' · '+esc(e.q)+'</small></div>').join('')+'</div>';
-  abre(h);pintaCap();
+  abre(h);pintaCap();window.__capRepinta=()=>{if($('fcap')&&$('fcap').isConnected)pintaCap()};if(REAL)capSync(x.id);
   document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p,i=orden.indexOf(k);
    if(x.est===k)A.cambiar(x,{est:orden[i-1]},'Vuelve a «'+ETN[orden[i-1]]+'»');else A.cambiar(x,{est:k},ETN[k]);
    A.llamado(x,0);vibra();aviso('Guardado','check');pinta();vista()});
@@ -616,13 +646,13 @@ async function arranca(){
   if(!yo.ok){try{localStorage.removeItem(K+'-token');localStorage.removeItem(K+'-copia')}catch(e){}sinAcceso('Este enlace ya no vale');return}
   D.yo=yo.nombre;D.rol=yo.rol;D.equipo=yo.equipo||[yo.nombre];
   if(!COLA.length){const L=await rpc('crm_listar',{p_token:TOKEN});D.L=L.map(deServidor)}
-  guarda();vista();vaciaCola();
+  guarda();vista();vaciaCola();capSync();
   if(!D.tour)tour(0);
  }catch(e){
   if(copia){aviso('Sin conexión. Te enseño lo último que había.','nube')}
   else $('v').innerHTML='<div class="vacio">'+ic('nube')+'No hay conexión ahora mismo. Prueba en un momento.</div>';
  }
- setInterval(()=>{if(document.visibilityState==='visible'){vaciaCola();recarga(true)}},60000);
+ setInterval(()=>{if(document.visibilityState==='visible'){vaciaCola();recarga(true);capSync()}},60000);
 }
 capCarga();
 arranca();
