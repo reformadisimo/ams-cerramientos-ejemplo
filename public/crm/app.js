@@ -38,6 +38,7 @@ const P={
  nube:'<path d="M7 18a5 5 0 0 1-.5-10A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/>',
  mapa:'<path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/>',
  arroba:'<circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/>',
+ camara:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
  llave:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/>'
 };
 const ic=(n,c)=>'<svg class="i'+(c?' '+c:'')+'" viewBox="0 0 24 24">'+P[n]+'</svg>';
@@ -93,6 +94,42 @@ function txtRel(rel){if(!rel)return '';const p=Math.round(rel-100);return p===0?
 function aviso(txt,ico){const t=$('toast');t.innerHTML=(ico?ic(ico):'')+'<span>'+txt+'</span>';t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
 function fiesta(){const c=$('cf'),ctx=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;c.style.display='block';const col=['#E8742A','#C2410C','#1FA855','#F5C542','#3B82F6','#ffffff'];const Q=[];for(let i=0;i<150;i++)Q.push({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,r:5+Math.random()*5,c:col[i%col.length],v:2.5+Math.random()*3.5,a:Math.random()*6.28,s:(Math.random()-.5)*.25});let t=0;(function f(){ctx.clearRect(0,0,c.width,c.height);Q.forEach(p=>{p.y+=p.v;p.x+=Math.sin(p.a)*1.4;p.a+=p.s;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle=p.c;ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);ctx.restore()});if(++t<150)requestAnimationFrame(f);else c.style.display='none'})()}
 
+// ---------- capturas de la conversación: solo en este móvil ----------
+// Se guardan en el navegador (IndexedDB), comprimidas. No se suben a ningún servidor.
+const CAP=new Set();let _bd=null,URLS=[];
+function bd(){return _bd||(_bd=new Promise((ok,fail)=>{
+ if(!window.indexedDB){fail(Error('sin bd'));return}
+ const r=indexedDB.open('ams-crm-capturas-'+(REAL?'real':'demo'),1);
+ r.onupgradeneeded=()=>{r.result.createObjectStore('c',{keyPath:'k'})};
+ r.onsuccess=()=>ok(r.result);r.onerror=()=>fail(r.error);
+}))}
+const idb=(modo,fn)=>bd().then(db=>new Promise((ok,fail)=>{
+ const t=db.transaction('c',modo);let r;
+ try{r=fn(t.objectStore('c'))}catch(e){fail(e);return}
+ t.oncomplete=()=>ok(r&&r.result);t.onerror=t.onabort=()=>fail(t.error);
+}));
+const rango=id=>IDBKeyRange.bound(id+'|',id+'|\uffff');
+const capLista=id=>idb('readonly',s=>s.getAll(rango(String(id))));
+const capGuarda=(id,blob)=>{const f=hoy();return idb('readwrite',s=>s.put({k:id+'|'+f+Math.random().toString(36).slice(2,6),id:String(id),f,b:blob})).then(()=>CAP.add(String(id)))};
+const capBorra=(id,k)=>idb('readwrite',s=>s.delete(k)).then(()=>capLista(id)).then(L=>{if(!L.length)CAP.delete(String(id))});
+function capMueve(a,b){ // al sincronizar un contacto nuevo, sus capturas pasan a su identificador definitivo
+ return bd().then(db=>{const t=db.transaction('c','readwrite'),s=t.objectStore('c'),r=s.getAll(rango(String(a)));
+  r.onsuccess=()=>r.result.forEach(c=>{s.delete(c.k);c.id=String(b);c.k=b+'|'+c.k.split('|').slice(1).join('|');s.put(c)});
+  return new Promise(ok=>{t.oncomplete=ok;t.onerror=t.onabort=ok})}).then(()=>{if(CAP.delete(String(a)))CAP.add(String(b))}).catch(()=>{});
+}
+function capCarga(){return idb('readonly',s=>s.getAllKeys()).then(K=>{CAP.clear();(K||[]).forEach(k=>CAP.add(String(k).split("|")[0]));if(D)vista()}).catch(()=>{})}
+async function comprime(file){
+ const url=URL.createObjectURL(file);
+ try{
+  const img=new Image();img.src=url;await img.decode();
+  const k=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+  c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  return await new Promise((ok,fail)=>c.toBlob(b=>b?ok(b):fail(Error('jpeg')),'image/jpeg',.72));
+ }finally{URL.revokeObjectURL(url)}
+}
+const telBonito=t=>{const d=String(t||'').replace(/\D/g,'').slice(-9);return d.length===9?d.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3'):String(t||'').trim()};
+
 // ---------- datos ----------
 let D;            // {yo, equipo, media, tour, L, rol}
 let TOKEN='';
@@ -127,6 +164,7 @@ async function vaciaCola(){
     const tmp=op.id,x=D.L.find(y=>y.id===tmp);
     COLA.forEach(o=>{if(o.id===tmp)o.id=r.id});
     if(LOCAL.imp[tmp]){LOCAL.imp[r.id]=LOCAL.imp[tmp];delete LOCAL.imp[tmp]}
+    if(CAP.has(String(tmp)))await capMueve(tmp,r.id);
     if(x){Object.assign(x,deServidor(r))}
    }else{
     r=await rpc('crm_cambiar',{p_token:TOKEN,p_id:op.id,d:op.d});
@@ -177,9 +215,11 @@ let tab='hoy',filtro='todos',q='';
 const mes=()=>D.L.filter(x=>hoy()-x.f<30*864e5);
 
 // ---------- tarjetas ----------
+// El teléfono va junto al nombre; si el nombre ya es el número (contactos de WhatsApp sin nombre) no se repite.
+function telVis(x){const d=String(x.tel||'').replace(/\D/g,'');if(d.length<9)return '';if(String(x.nombre||'').replace(/\D/g,'').includes(d.slice(-9)))return '';return esc(telBonito(x.tel))}
 function card(x,conLlamar,resumen){
  const o=OR(x.ok),t=TR(x.tk),tl=String(x.tel||'').replace(/\D/g,'');
- let h='<div class="card"><div class="top" data-f="'+x.id+'"><div class="ic '+(esWeb(x)?'web':x.est==='si'?'si':x.est==='no'?'no':'')+'">'+ic(x.est==='si'?'check':x.est==='no'?'x':o.i)+'</div><div class="t"><b>'+esc(x.nombre)+'</b><small>'+esc(t.k?t.n:(x.pide||t.n))+(x.zona?' · '+esc(x.zona):'')+'</small><small>'+esc(x.origen||o.n)+' · '+cuando(x.f)+'</small>'+(x.est==='nuevo'&&diasDe(x.f)>=1?'<small class="tarde">Lleva '+(diasDe(x.f)===1?'un día':diasDe(x.f)+' días')+' esperando tu llamada</small>':'')+'</div><span class="st '+x.est+'">'+ETN[x.est]+'</span></div>';
+ let h='<div class="card"><div class="top" data-f="'+x.id+'"><div class="ic '+(esWeb(x)?'web':x.est==='si'?'si':x.est==='no'?'no':'')+'">'+ic(x.est==='si'?'check':x.est==='no'?'x':o.i)+'</div><div class="t"><b>'+esc(x.nombre)+'</b>'+(telVis(x)?'<small class="tf">'+ic('tel')+telVis(x)+(CAP.has(String(x.id))?'<span class="cam">'+ic('camara')+'Captura</span>':'')+'</small>':(CAP.has(String(x.id))?'<small class="tf"><span class="cam">'+ic('camara')+'Captura</span></small>':''))+'<small>'+esc(t.k?t.n:(x.pide||t.n))+(x.zona?' · '+esc(x.zona):'')+'</small><small>'+esc(x.origen||o.n)+' · '+cuando(x.f)+'</small>'+(x.est==='nuevo'&&diasDe(x.f)>=1?'<small class="tarde">Lleva '+(diasDe(x.f)===1?'un día':diasDe(x.f)+' días')+' esperando tu llamada</small>':'')+'</div><span class="st '+x.est+'">'+ETN[x.est]+'</span></div>';
  if(resumen){
   const hh=x.h||[],u=hh.length?hh[hh.length-1]:null,rec=t=>{t=String(t||'');return t.length>150?t.slice(0,147)+'...':t},ex=[];
   if(x.pide)ex.push('<div><span class="k">Pide:</span> '+esc(x.pide)+'</div>');
@@ -472,6 +512,33 @@ function guardaEnMovil(x){
 function ficha(id){
  const x=buscar(id);if(!x)return;
  const orden=['nuevo','hablado','visita','presupuesto'];
+  async function pintaCap(){
+   const z=$('fcap');if(!z)return;
+   let L;try{L=await capLista(x.id)}catch(e){z.innerHTML='<p class="pista">Este navegador no deja guardar capturas.</p>';return}
+   if(!z.isConnected)return;
+   L.sort((a,b)=>b.f-a.f);URLS.forEach(u=>URL.revokeObjectURL(u));URLS=L.map(c=>URL.createObjectURL(c.b));
+   z.innerHTML=(L.length?'<div class="caps">'+L.map((c,i)=>'<button class="cp" data-cv="'+i+'"><img src="'+URLS[i]+'" alt="Captura del '+fecha(c.f)+'"><small>'+fecha(c.f)+'</small></button>').join('')+'</div>':'')+
+    '<button class="peq" id="fcapb" style="width:100%;margin-top:8px">'+ic('camara')+(L.length?' Añadir otra captura':' Añadir captura')+'</button><input hidden type="file" id="fcapi" accept="image/*">';
+   $('fcapb').onclick=()=>$('fcapi').click();
+   $('fcapi').onchange=async e=>{
+    const f=e.target.files[0];e.target.value='';if(!f)return;
+    const sc=$('pan').scrollTop;
+    try{await capGuarda(x.id,await comprime(f))}catch(err){aviso('No se pudo guardar la captura. Prueba otra vez.','x');return}
+    A.cambiar(x,{},'Captura de la conversación guardada');vibra();aviso('Captura guardada en este móvil','check');
+    pinta();vista();$('pan').scrollTop=sc;
+   };
+   z.querySelectorAll('[data-cv]').forEach(b=>b.onclick=()=>{
+    const c=L[+b.dataset.cv],o=document.createElement('div');o.className='vcap';
+    o.innerHTML='<img src="'+URLS[+b.dataset.cv]+'" alt="Captura"><div class="vb"><button class="peq" id="vcq">Quitar captura</button><button class="peq" id="vcx">Cerrar</button></div>';
+    document.body.appendChild(o);let seguro=false;
+    $('vcx').onclick=()=>o.remove();
+    $('vcq').onclick=async()=>{
+     if(!seguro){seguro=true;$('vcq').textContent='¿Seguro? Toca otra vez';return}
+     try{await capBorra(x.id,c.k)}catch(err){}
+     o.remove();aviso('Captura quitada','check');pintaCap();vista();
+    };
+   });
+  }
  function pinta(){
   const o=OR(x.ok),t=TR(x.tk),tl=String(x.tel||'').replace(/\D/g,'');
   const idx=orden.indexOf(x.est),cerrado=x.est==='si'||x.est==='no';
@@ -480,6 +547,7 @@ function ficha(id){
   if(tl)h+='<div class="acts"><a href="tel:'+tl+'">'+ic('tel')+'Llamar</a><a class="wa" href="https://wa.me/34'+tl.slice(-9)+'?text='+encodeURIComponent('Hola'+(nombre(x)==='WhatsApp'?'':' '+nombre(x))+', soy '+D.yo+' de AMS Cerramientos. ')+'" target="_blank" rel="noopener">'+WA+'WhatsApp</a><a class="wa chat" href="https://wa.me/34'+tl.slice(-9)+'" target="_blank" rel="noopener">'+WA+'Ver chat</a></div>';
   const mapa=x.dir?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.dir+(x.zona?', '+x.zona:'')):'';
   h+='<div class="datos">'+(x.correo?'<a href="mailto:'+esc(x.correo)+'">'+ic('arroba')+esc(x.correo)+'</a>':'')+(x.dir?'<a href="'+mapa+'" target="_blank" rel="noopener">'+ic('mapa')+esc(x.dir)+(x.zona?', '+esc(x.zona):'')+'<span class="ir">Cómo llegar</span></a>':'')+(tl.length>=9?'<button class="peq" id="gtel">'+ic('persona')+'Guardar en mi móvil</button>':'')+'<button class="peq" id="fdat">'+ic('lapiz')+(x.tel&&x.correo&&x.dir?'Cambiar datos':'Añadir '+[!x.tel?'teléfono':'',!x.correo?'correo':'',!x.dir?'dirección':''].filter(Boolean).join(', '))+'</button></div>';
+  h+='<label class="l">Capturas de la conversación</label><div id="fcap"></div><p class="pista">Se guardan solo en este móvil, no en internet.</p>';
   h+='<label class="l">Marca lo que ya has hecho</label>';
   PASOS.forEach((p,i)=>{const k=i+1;const hecho=cerrado||idx>=k,sig=!cerrado&&idx===k-1;
    h+='<button class="paso'+(hecho?' hecho':sig?' sig':'')+'" data-p="'+p.k+'"><div class="ic">'+ic(hecho?'check':p.i)+'</div><div><b>'+p.n+'</b><small>'+p.d+'</small></div>'+(sig?'<span class="tag">Siguiente</span>':'')+'</button>'});
@@ -492,7 +560,7 @@ function ficha(id){
   if(D.equipo.length>1)h+='<label class="l">¿Quién lo lleva?</label>'+chips('fq',D.equipo,x.quien||'');
   h+='<label class="l">Apuntar algo</label><textarea class="t" id="fnt" placeholder="Ej.: chalet, 8 ventanas viejas, lo quieren antes de Navidad"></textarea><p class="pista">'+ic('mic')+'O díctalo con el micrófono del teclado.</p><button class="big gris" id="fntok" style="margin-top:10px">Guardar la nota</button>';
   h+='<h2>Lo que ha pasado</h2><div class="hist">'+x.h.slice().reverse().map(e=>'<div>'+esc(e.x)+'<small>'+fecha(e.f)+' · '+esc(e.q)+'</small></div>').join('')+'</div>';
-  abre(h);
+  abre(h);pintaCap();
   document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p,i=orden.indexOf(k);
    if(x.est===k)A.cambiar(x,{est:orden[i-1]},'Vuelve a «'+ETN[orden[i-1]]+'»');else A.cambiar(x,{est:k},ETN[k]);
    A.llamado(x,0);vibra();aviso('Guardado','check');pinta();vista()});
@@ -556,5 +624,6 @@ async function arranca(){
  }
  setInterval(()=>{if(document.visibilityState==='visible'){vaciaCola();recarga(true)}},60000);
 }
+capCarga();
 arranca();
 })();
