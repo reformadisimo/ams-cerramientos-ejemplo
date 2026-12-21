@@ -3,7 +3,8 @@
   const result = document.getElementById('resultado');
   if (!box || !result || !window.amsOrigen) return;
   const variant = document.getElementById('rows') ? 'B' : 'A';
-  const track = name => window.amsEvento?.(name, {landing_variant:variant, pagina:location.pathname});
+  const source = box.dataset.planSource || variant;
+  const track = name => window.amsEvento?.(name, {landing_variant:source, pagina:location.pathname});
   // El formulario general de origen.js busca campos "nombre" y "telefono".
   // Este formulario tiene su propio envío y espera confirmación del CRM.
   const form = box.querySelector('form');
@@ -35,7 +36,7 @@
       status.textContent = 'La selección ha cambiado. Revisa los datos y vuelve a enviar.';
       return;
     }
-    const plan = variant === 'B' && document.documentElement.classList.contains('b-plus') ? 'B+' : variant;
+    const plan = box.dataset.planSource || (variant === 'B' && document.documentElement.classList.contains('b-plus') ? 'B+' : variant);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
     let response;
@@ -55,7 +56,7 @@
     status.textContent = 'Solicitud recibida. Te llamaremos para revisar tus ventanas y la ayuda.';
     window.dispatchEvent(new Event('ams-contacto'));
     if (response.nuevo === true) window.amsEvento?.('solicitud_recibida', {
-      canal:'formulario', landing_variant:variant, pagina:location.pathname
+      canal:'formulario', landing_variant:source, pagina:location.pathname
     });
   });
   document.querySelectorAll('a[href="/contacto#renove"], .vb-b').forEach(link => {

@@ -1,0 +1,33 @@
+[hidden]{display:none!important}
+main{align-items:start;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);gap:4%}
+article,aside{min-width:0}
+.plan-service{font-weight:650;color:#13573f;font-size:16px;margin:12px 0}
+.plan-actions,.plan-dock{display:flex;gap:8px;align-items:stretch}
+.plan-actions a,.plan-dock a{display:flex;align-items:center;justify-content:center;text-align:center;padding:11px 6px;min-height:48px;line-height:1.2;font-size:16px;border-radius:11px;text-decoration:none;flex:1;font-weight:750}
+.plan-wa{color:white;background:#10623f}
+.plan-call{background:#ff993d;color:#102637}
+#ayuda{margin:12px 0 24px;scroll-margin-top:12px;border:1px solid #aec4cc;border-radius:12px;background:white}
+#ayuda>summary{cursor:pointer;list-style:none;padding:13px;font-size:16px;text-align:center;font-weight:750}
+#ayuda>summary::-webkit-details-marker{display:none}
+#ayuda>summary:after{content:" ＋";color:#166646}
+#ayuda[open]>summary:after{content:" −"}
+.plan-calc{padding:10px 14px 14px}
+.plan-calc p{font-size:14px;margin:8px 0}
+.plan-calc small{letter-spacing:normal;color:inherit;font-weight:500}
+#resultado{background:#edf6f1;padding:14px;border-radius:12px;scroll-margin-top:20px}
+#resultado .rc-number{font-weight:750;color:#105739}
+#precio{font-size:15px;margin-top:12px}
+#precio strong{white-space:nowrap}
+#precio small{display:block;font-size:13px;margin:10px 0}
+#llamada-renove{margin:0 0 18px;background:white}
+#llamada-renove h3{line-height:1.2}
+figure{margin:0}figcaption{margin-top:5px}
+.plan-dock{position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:30;background:white;width:min(100%,520px);box-shadow:0 -4px 24px #1026371a;padding:10px 12px max(10px,env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
+body:has(#ck) .plan-dock,body:has(#llamada-renove:focus-within) .plan-dock{display:none}
+@media(min-width:751px){aside{position:sticky;top:15px}}
+@media(max-width:750px){header{padding-block:10px}main{margin-top:22px}.plan-calc{padding:8px}#resultado{padding:10px}.plan-actions a,.plan-dock a{font-size:15px}#ayuda .rc-total{scroll-margin-bottom:90px}}
+@media(max-width:380px){.plan-actions a,.plan-dock a{font-size:14px}#ayuda .rc-grid{gap:5px}#ayuda .rc-card{padding:4px}}
+#resultado .rc-number{font:800 36px/1.12 system-ui,sans-serif;letter-spacing:-.04em}
+#resultado .rc-number:before{content:"Ayuda estimada";display:block;font:700 15px/1.5 system-ui,sans-serif;letter-spacing:normal}
+#resultado .rc-number .rc-roll{top:22.5px}
+#precio span:last-of-type:not(:first-child){color:#105739;font-weight:750;border-top:1px solid #c0d8c8;margin-top:6px;padding-top:6px}

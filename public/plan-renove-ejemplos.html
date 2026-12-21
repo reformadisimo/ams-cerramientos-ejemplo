@@ -1,13 +1,53 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>¿Cuánto podrías recibir? | Plan Renove Madrid · AMS</title><meta name="robots" content="noindex,follow">
-<link rel="stylesheet" href="/plan-ams.css?v=294"></head>
+<link rel="stylesheet" href="/plan-ams.css?v=294"><link rel="stylesheet" href="/contadores-renove.css?v=322">
+<link rel="stylesheet" href="/llamada-renove.css?v=322">
+<link rel="stylesheet" href="/plan-contacto.css?v=322"></head>
 <body><header><a href="/ventanas-ayuda-madrid"><img src="/img/logo-ams-blanco.svg" width="135" height="49" alt="AMS Cerramientos"></a><a href="tel:+34918833512">91 883 35 12</a></header>
 <main><article><small>PLAN RENOVE VENTANAS · MADRID 2026</small><h1>¿Cuánto podrías recibir?</h1><p>Tres ejemplos con 1,20 m² de vidrio por ventana, sin motores y con la tarifa general de 120 €/m². La superficie de vidrio excluye el marco.</p>
-<nav><a href="/ventanas-ayuda-madrid#ayuda">Calcular mi ayuda</a><a href="/ventanas-ayuda-madrid#llamada-renove">Pedir llamada</a></nav>
+<p class="plan-service">Si cambias las ventanas con AMS, tramitamos tu solicitud de ayuda.</p>
+<div class="plan-actions"><a class="plan-wa" href="https://wa.me/34654128999?text=Hola%2C%20AMS.%20Quiero%20calcular%20el%20precio%20y%20la%20posible%20ayuda%20para%20mis%20ventanas." target="_blank" rel="noopener">WhatsApp</a><a class="plan-call" href="#llamada-renove">Que me llamen</a></div>
+<details id="ayuda">
+ <summary>Calcular precio y ayuda</summary>
+ <div class="plan-calc">
+  <label class="rc-zone">Ubicación de la vivienda<select id="zone"><option value="general">Comunidad de Madrid</option><option value="special">Sierra Oeste · Zona especial</option><option value="outside">Fuera de la Comunidad de Madrid</option></select></label>
+  <p id="zone-note" hidden>Solo para determinadas zonas afectadas por incendios. AMS confirmará tu dirección.</p>
+  <p>Pulsa <b>+</b> en cada modelo para añadir ventanas.</p>
+  <div id="rows" data-wa-intro="Hola, AMS. Quiero calcular el precio y la posible ayuda para mis ventanas."></div>
+  <div id="resultado" tabindex="-1">
+   <div aria-live="polite"><div class="rc-number"><output id="amount" aria-label="Ayuda estimada">—</output></div><p id="amount-copy"></p><p id="rc-rate" hidden></p></div>
+   <div id="precio" aria-live="polite" hidden></div>
+   <p id="price-note" hidden>Con los m² de vidrio solo podemos calcular la ayuda.</p>
+   <p id="eligibility" hidden></p>
+   <div hidden><span id="count"></span><span id="area"></span><span id="motors"></span></div>
+   <p class="nota">Estimación sujeta a medición, requisitos y fondos disponibles. La ayuda no se descuenta de la factura.</p>
+   <div class="plan-actions"><a class="plan-wa" href="https://wa.me/34654128999?text=Hola%2C%20AMS.%20Quiero%20calcular%20el%20precio%20y%20la%20posible%20ayuda%20para%20mis%20ventanas." target="_blank" rel="noopener">WhatsApp</a><a class="plan-call" href="#llamada-renove">Que me llamen</a></div>
+   <a id="result-cta" href="/contacto#renove">Pedir presupuesto</a>
+  </div>
+ </div>
+</details>
+<noscript><a href="/ventanas-ayuda-madrid#ayuda">Abrir la calculadora de AMS</a></noscript>
 <section><h2>2 ventanas · 288 €</h2><p>2,40 m² de vidrio en total. Si las dos ventanas tienen marcos más anchos, la superficie y la ayuda pueden ser menores.</p></section><section><h2>4 ventanas · 576 €</h2><p>4,80 m² de vidrio. Si las cuatro incorporan un motor subvencionable, el ejemplo subiría a 736 €.</p></section><section><h2>6 ventanas · 864 €</h2><p>7,20 m² de vidrio. Para calcular tu caso concreto hay que medir cada hueco y descontar el marco. El máximo de la convocatoria es de 3.000 € por actuación.</p></section>
 <p class="nota">Estimación orientativa, sujeta a requisitos y fondos disponibles. <a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2026/12/09/BOCM-20261209-17.PDF">Convocatoria oficial (PDF)</a></p>
 <a href="/ventanas-ayuda-madrid">Ver la calculadora y las obras de AMS →</a></article>
-<aside><img src="/img/obras/ventana-07.webp" width="1400" height="787" alt="Ventana de dos hojas con persiana instalada por AMS"><p>Instalación de AMS Cerramientos · Madrid</p></aside></main>
+<aside>
+<section id="llamada-renove" data-plan-source="Ejemplos" hidden aria-labelledby="rn-title">
+    <h3 id="rn-title">¿Quieres que te llamemos?</h3>
+    <form id="rn-form" method="post" data-clarity-mask="true">
+      <p>Revisamos la ayuda y te damos presupuesto sin compromiso.</p>
+      <label>Nombre<input name="rnNombre" autocomplete="given-name" maxlength="80" required></label>
+      <label>Teléfono<input name="rnTelefono" type="tel" autocomplete="tel" maxlength="22" required></label>
+      <label class="rn-ok"><input type="checkbox" required><span>Acepto la <a href="/privacidad" target="_blank" rel="noopener">política de privacidad</a></span></label>
+      <button type="submit">Solicitar llamada</button>
+    </form>
+    <p role="status"></p>
+   </section>
+<figure><img src="/img/obras/ventana-04.webp" width="1400" height="1050" alt="Ventanas y puerta acristalada instaladas por AMS"><figcaption>Instalación de AMS Cerramientos en Madrid</figcaption></figure>
+</aside></main>
+<div class="plan-dock"><a class="plan-wa" href="https://wa.me/34654128999?text=Hola%2C%20AMS.%20Quiero%20calcular%20el%20precio%20y%20la%20posible%20ayuda%20para%20mis%20ventanas." target="_blank" rel="noopener">WhatsApp</a><a class="plan-call" href="#llamada-renove">Que me llamen</a></div>
 <footer><a href="/privacidad">Privacidad</a> · <a href="/aviso-legal">Aviso legal</a></footer>
-<script defer src="/cookies.js?v=c290"></script><script defer src="/medicion.js?v=c290"></script><script defer src="/origen.js?v=302"></script><script defer src="/contador.js?v=c282"></script></body></html>
+<script defer src="/cookies.js?v=c290"></script><script defer src="/medicion.js?v=c290"></script><script defer src="/origen.js?v=302"></script><script defer src="/contador.js?v=c282"></script><script defer src="/precio-renove.js?v=313"></script>
+<script defer src="/contadores-renove.js?v=322"></script>
+<script defer src="/plan-contacto.js?v=322"></script>
+<script defer src="/llamada-renove.js?v=322"></script></body></html>

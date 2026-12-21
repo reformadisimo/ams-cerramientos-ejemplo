@@ -249,7 +249,7 @@ window.contadoresRenove = function(root, report) {
       ? 'Hola, AMS. Quiero saber cuánto podría ahorrar con la ayuda para cambiar mis ventanas.'
       : 'Hola, AMS. Quiero pedir presupuesto y una medición gratuita.')+selection;
     callbackText='Me gustaría que me llamarais para cambiar mis ventanas.'+selection;
-    whatsApp='https://wa.me/34654128999?text='+encodeURIComponent(message);
+    whatsApp='https://wa.me/34654128999?text='+encodeURIComponent(root.dataset.waIntro ? root.dataset.waIntro+selection : message);
     document.querySelectorAll('a[href^="https://wa.me/34654128999"]').forEach(link=>link.href=whatsApp);
     byId('resultado').dataset.resumen=callbackText+(outside?' Fuera de la Comunidad de Madrid.':incomplete?' Medidas pendientes de confirmar.':'');
     summary=count?(valid?units+' · '+amount+' de ayuda':!incomplete&&!outside?surface(area)+' m² de vidrio · Mínimo 2 m²':units+' · Ver detalle'):'';
