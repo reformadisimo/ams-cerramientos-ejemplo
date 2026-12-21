@@ -1,8 +1,12 @@
 {
- "version": "2026-12-20T23:50",
- "fecha": "20 de diciembre de 2026",
- "aviso": "Gracias por tu lista de contactos. Te hemos dejado unas ideas en las tareas.",
+ "version": "2026-12-21T14:20",
+ "fecha": "21 de diciembre de 2026",
+ "aviso": "Google Ads pide un último paso de verificación antes del 16 de enero. Lo tienes en las tareas.",
  "ultimo": [
+  {
+   "f": "21 dic",
+   "t": "Dos consultas tuyas de esta mañana\n- **Señora que pide muchos presupuestos:** nos preguntaste si atenderla o si es perder el tiempo. Te dijimos que sí, con un correo corto; con el correo completo vimos que merece una visita. Ya le has escrito y esperas su respuesta (mira las tareas)\n- **Google Ads:** nos dices que haces la verificación de documentos en estos días. Fecha límite: 16 de enero (mira las tareas)"
+  },
   {
    "f": "20 dic",
    "t": "Zona norte: cuándo se aplica el 25 % y quién lo ve\n- **Qué hemos hecho:** los avisos de contactos con las medidas escritas a mano llevan ahora una horquilla orientativa solo para ti. No se guarda en tu libreta de contactos\n- **Qué debes saber:** quien usa la calculadora con un código postal de zona norte ve el precio ya con el 25 % más. Quien escribe en el formulario no ve ningún precio\n- **Te toca a ti:** cuando llames, decides el precio que le das (mira la tarea)"
@@ -22,22 +26,10 @@
   {
    "f": "16 dic",
    "t": "Tu número nuevo, en todos los sitios\n- **Hecho:** el 654 12 89 99 ya está en la web, en los anuncios, en tu ficha de Google y en Bing. También en Facebook, Instagram y LinkedIn, con sus publicaciones. El fijo se queda igual\n- **Vídeo de empresa:** lo hemos cambiado en las redes por la versión con el número nuevo y hemos retirado las copias antiguas\n- **Te toca a ti:** terminar la verificación de Google y dejar listo tu WhatsApp Business (mira las tareas)"
-  },
-  {
-   "f": "16 dic",
-   "t": "Tus dudas de esta mañana\n- **Vídeo:** no sabías dónde verlo; te lo hemos mandado adjunto en el correo\n- **WhatsApp con Facebook:** te dice que la página no existe; seguramente estás en otra cuenta de Facebook. Mándanos un pantallazo y lo vemos, no corre prisa\n- **Verificación de Google:** el número DUNS es opcional, déjalo en blanco"
-  },
-  {
-   "f": "15 dic",
-   "t": "Tus números de WhatsApp\n- **Qué nos cuentas:** el de WhatsApp Business es el 654 12 89 99 y quieres que los clientes escriban ahí. El 639 78 82 20 es tu WhatsApp personal. Los chats borrados no tenían copia y los das por perdidos\n- **Qué hacemos:** cambiamos el número en la web, los anuncios y las redes"
-  },
-  {
-   "f": "15 dic",
-   "t": "Contactos: cada tarjeta enseña cómo va el cliente\n- **Lo que nos contaste:** querías poner un teléfono o nombre y ver la tarjeta entera del cliente: si le has llamado, si te dijo que no, si eran 5 ventanas\n- **Hecho:** ahora cada persona de la lista enseña, sin tocarla, cómo va, lo que pide, por qué no salió y el último apunte con su fecha. La lupa busca también ahí\n- **Si no lo ves:** cierra la app del todo y vuelve a abrirla"
   }
  ],
  "cuentas": {
-  "ads": "Tu cuenta de Google Ads (con tu Gmail amscerramientos@gmail.com) está conectada con Casiopea 360 y la sigues controlando tú. Desde el 1 de diciembre están en marcha los anuncios de ventanas, con unos 500 € al mes repartidos de lunes a jueves, de 8:00 a 22:00; desde el 10 de diciembre llevan el Plan Renove como gancho y apuntan a la página de la ayuda. Las cancelas están en pausa. Quien paga ya es AMS CERRAMIENTOS Y SERVICIOS, S.L., con tu tarjeta de siempre. El 17 de diciembre nos confirmaste que sigamos hasta final de mes, con hasta 500 € más. La verificación del anunciante que pedía Google está hecha (16 de diciembre). La extensión de llamada de la campaña Zona norte ya marca tu móvil nuevo, el 654 12 89 99. Facebook e Instagram: la página de Facebook nueva la creas tú (la de Raúl se elimina) y luego nos das acceso como socio.",
+  "ads": "Tu cuenta de Google Ads (con tu Gmail amscerramientos@gmail.com) está conectada con Casiopea 360 y la sigues controlando tú. Desde el 1 de diciembre están en marcha los anuncios de ventanas, con unos 500 € al mes repartidos de lunes a jueves, de 8:00 a 22:00; desde el 10 de diciembre llevan el Plan Renove como gancho y apuntan a la página de la ayuda. Las cancelas están en pausa. Quien paga ya es AMS CERRAMIENTOS Y SERVICIOS, S.L., con tu tarjeta de siempre. El 17 de diciembre nos confirmaste que sigamos hasta final de mes, con hasta 500 € más. La verificación del anunciante del 16 de diciembre está hecha, pero el 17 Google pidió un paso más, «Enviar los documentos», con fecha límite el 16 de enero de 2027; Javi lo hará en estos días (si no, Google pausaría los anuncios). La extensión de llamada de la campaña Zona norte ya marca tu móvil nuevo, el 654 12 89 99. Facebook e Instagram: la página de Facebook nueva la creas tú (la de Raúl se elimina) y luego nos das acceso como socio.",
   "analytics": "Ya tienes tu propia cuenta de Google Analytics, creada por ti con tu correo de Gmail de empresa, y nos has dado acceso de administrador. Nos has pasado el código de medición para conectarla con la web nueva.",
   "dominio": "Tuyo, en DonDominio, a tu nombre, y se renueva solo. Tu web nueva está en amscerramientos.es desde el 2 de noviembre. Tu correo info@amscerramientos.es también está ya en DonDominio (desde el 3 de noviembre), a tu nombre, y desde el 11 de noviembre lo recibes bien en tu Outlook.",
   "search": "Search Console: ya eres propietario con amscerramientos@gmail.com. Le hemos enviado a Google el mapa de tu web nueva (70 páginas). Clarity (cómo se mueve la gente por la web): ya estás dentro como administrador. Bing: entra una vez en bing.com/webmasters con tu Gmail y pulsa «Importar».",
@@ -80,6 +72,14 @@
  },
  "enlace": "#tareas",
  "tareas": [
+  {
+   "t": "Google Ads: envía los documentos de verificación antes del 16 de enero\n- Nos dices que lo haces en estos días: perfecto\n- La verificación que hiciste el 16 de diciembre quedó completada; el 17 Google pidió un paso más: **«Enviar los documentos»**\n- Si no se completa a tiempo, **Google pausará los anuncios**. La fecha límite es el **16 de enero de 2027**: mejor esta semana, para dejar margen a la revisión\n1. Entra en **ads.google.com** y elige la cuenta de AMS\n2. Ve a **Administrador > Política > Cuenta > Verificación del anunciante**\n3. En «Enviar los documentos», pulsa **«Iniciar tarea»** y sigue las indicaciones\n- Ten a mano la tarjeta del NIF de la empresa y el DNI o pasaporte del representante, por si Google los pide\n- Sube **solo lo que te pida Google y directamente en Google Ads**: no hace falta mandarnos documentos por correo\n> Avísanos cuando lo hayas hecho y comprobamos que queda bien. Si algo se atasca, mándanos una captura.",
+   "prio": "Muy importante"
+  },
+  {
+   "t": "Olga (dos viviendas en Madrid): ya le has escrito, ahora toca esperar su respuesta\n- Es un correo que te llegó directo, enviado a varias empresas a la vez: **quiere comparar**. Con el correo completo vimos que sabe lo que quiere y **pide una visita**, así que sí merece la pena ir a verlo\n- Pide cambiar ventanas y puertas exteriores en dos viviendas (9 y 5 piezas), PVC o aluminio con rotura de puente térmico, y acogerse al Plan Renove con el presupuesto separado y con IVA\n- Horquilla solo para ti, sin el recargo de zona norte (no sabemos el código postal): **8.200 a 13.300 € + IVA** las dos juntas, más unos 250 € por los 2 motores de persiana\n- Cuando conteste: acuerda día y hora para medir, y **no bajes el precio para competir**. El precio lo decides tú al medir\n> Nos cuentas lo que te diga y lo apuntamos.",
+   "prio": "Importante"
+  },
   {
    "t": "Contacto de Sanchinarro (28050): tú decides el precio cuando la llames\n- Es un aviso puntual: no te vamos a escribir cada vez que entre un contacto bueno; esta vez queríamos ir coordinados\n- Es un contacto que ha llegado por la web, con 18 ventanas y un motor de persiana, en Ana de Austria (Madrid, zona norte). Ella no ha visto ningún precio: escribió las medidas a mano en el formulario\n- Con tus tarifas y el 25 % de zona norte que nos dijiste, sale entre **6.300 y 10.200 € + IVA**. Sin ese 25 %, entre 5.100 y 8.200 € + IVA. Falta saber si quiere aluminio o PVC\n- Las medidas son aproximadas y hay ventanas muy pequeñas (45 x 26, 38 x 70): conviene medir\n- Ana de Austria parece una zona de pisos y no de chalets, así que **tú decides** si aplicas el 25 % o no\n> Regla de las zonas norte: si alguien pone en la calculadora un código postal de esa zona (28050, 28109, 28043, 28042, 28860, 28120, 28707), el precio que ve ya lleva el 25 % más. Si te llega un contacto de ahí sin haber usado la calculadora, no ha visto ese precio y lo dices tú.",
    "prio": "Importante"
