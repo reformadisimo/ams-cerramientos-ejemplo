@@ -550,6 +550,12 @@ function guiaLlamada(x){
   visita:'Te llamo por la visita. ¿Te viene bien hablar un minuto? Antes de cerrar la propuesta, ¿hay algún detalle que quieras que tengamos en cuenta?',
   presupuesto:'Te llamo por el presupuesto. ¿Te viene bien hablar un minuto? ¿Qué te ha parecido?'
  };
+ const esJavi=agente.toLowerCase()==='javier';
+ const presentacion=(esJavi?'Hola, soy Javier Ramírez, de AMS Cerramientos.':saludo)+' Te llamo por tu consulta. Si te viene bien, déjame que te cuente en un minuto quiénes somos y cómo trabajamos. ¿Te parece?';
+ const relato=(esJavi?'Llevo 27 años instalando ventanas y, si algo he aprendido, es que antes de hablar de precios hay que entender qué quieres mejorar en casa.':'Antes de hablar de precios, nos gusta entender qué quieres mejorar en casa.')+' Por ejemplo, si te molesta el ruido de la calle, me interesa saber en qué habitaciones lo notas y a qué horas. Eso nos ayuda a elegir el vidrio y a ver cómo conviene hacer el montaje. En AMS tenemos taller propio. Te explicamos qué opciones tienes, qué incluye la instalación y cuánto cuesta cada cosa. Así puedes comparar y decidir con tranquilidad. Y ahora cuéntame, ¿qué te ha hecho pensar en cambiar las ventanas?';
+ const opciones='<details style="margin-top:10px"><summary style="cursor:pointer;padding:9px 0;font-weight:700">B · Presentar AMS en un minuto · Ventanas</summary><p>'+presentacion+'</p><em>Espera a que te diga que sí. Si tiene prisa, pasa a su consulta.</em><p>'+relato+'</p></details>'+
+ '<details><summary style="cursor:pointer;padding:9px 0;font-weight:700">C · Mi propia presentación</summary><label for="guia-texto">Escribe tu versión sin datos de clientes.</label><textarea id="guia-texto" rows="5" maxlength="1600" style="width:100%;font-size:16px" placeholder="¿Cómo te presentarías tú?"></textarea><button type="button" class="peq" id="guia-save">Guardar en este dispositivo</button><small id="guia-info" role="status" style="display:block">Solo en este navegador.</small></details>'+
+ '<p class="pista">Anota en la ficha qué opción usaste y qué paso acordaste. Si la persona empieza a contarte su caso, escucha.</p>';
  const respuestas=[
   ['Me parece caro','¿Qué te preocupa más, el importe total o la diferencia con otra oferta? Si quieres, repasamos qué incluye cada una.'],
   ['Tengo otra oferta más barata','¿Comparamos las mismas medidas, materiales y montaje? A veces la diferencia está en la retirada o los remates.'],
@@ -560,7 +566,7 @@ function guiaLlamada(x){
  ];
  return '<details id="guia-llamada" style="border:1px solid var(--ln);border-radius:14px;background:#f4f8fc;margin:10px 0;color:var(--navy2);font-size:15px;line-height:1.45">'+
  '<summary style="padding:12px;cursor:pointer;font-weight:750">Guía para la llamada</summary>'+
- '<div style="padding:0 12px 12px"><div style="background:white;padding:11px;border-radius:10px">'+saludo+' '+(inicio[x.est]||inicio.hablado)+'</div>'+
+ '<div style="padding:0 12px 12px"><b>A · Entrada breve</b><div style="background:white;padding:11px;border-radius:10px">'+saludo+' '+(inicio[x.est]||inicio.hablado)+'</div>'+opciones+
  '<p style="margin:10px 0">'+(x.est==='presupuesto'?'Deja que responda antes de explicar el precio.':'Escucha primero. Si procede, pregunta dónde es el trabajo y para cuándo lo necesita.')+'</p>'+
  '<b>Si te dice…</b>'+respuestas.map(([obj,resp])=>'<details style="border-top:1px solid var(--ln)"><summary style="padding:11px 0;cursor:pointer;font-weight:650">'+obj+'</summary><div style="padding:0 0 12px">'+resp+'</div></details>').join('')+
  '<div style="padding-top:10px;border-top:1px solid var(--ln)"><b>Para terminar</b><br>Si hay interés, acordad un paso concreto y una fecha. Por ejemplo, «¿Te parece que lo revisemos el jueves por la tarde?». Si no quiere continuar, agradécele su tiempo.</div></div></details>';
@@ -617,7 +623,19 @@ function ficha(id){
   if(D.equipo.length>1)h+='<label class="l">¿Quién lo lleva?</label>'+chips('fq',D.equipo,x.quien||'');
   h+='<label class="l">Apuntar algo</label><textarea class="t" id="fnt" placeholder="Ej.: chalet, 8 ventanas viejas, lo quieren antes de Navidad"></textarea><p class="pista">'+ic('mic')+'O díctalo con el micrófono del teclado.</p><button class="big gris" id="fntok" style="margin-top:10px">Guardar la nota</button>';
   h+='<h2>Lo que ha pasado</h2><div class="hist">'+x.h.slice().reverse().map(e=>'<div>'+esc(e.x)+'<small>'+fecha(e.f)+' · '+esc(e.q)+'</small></div>').join('')+'</div>';
-  abre(h);pintaCap();window.__capRepinta=()=>{if($('fcap')&&$('fcap').isConnected)pintaCap()};if(REAL)capSync(x.id);
+  abre(h);
+  if($('guia-texto')){
+   const key=K+'-guion-'+String(D.yo||'');
+   $('guia-texto').value=lsg(key,'')||'';
+   $('guia-save').onclick=()=>{
+    const valor=$('guia-texto').value.trim();
+    try{
+     if(valor)localStorage.setItem(key,JSON.stringify(valor));else localStorage.removeItem(key);
+     $('guia-info').textContent=valor?'Guardado en este navegador.':'Versión eliminada.';
+    }catch(e){$('guia-info').textContent='No se pudo guardar en este navegador.'}
+   };
+  }
+  pintaCap();window.__capRepinta=()=>{if($('fcap')&&$('fcap').isConnected)pintaCap()};if(REAL)capSync(x.id);
   document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const k=b.dataset.p,i=orden.indexOf(k);
    if(x.est===k)A.cambiar(x,{est:orden[i-1]},'Vuelve a «'+ETN[orden[i-1]]+'»');else A.cambiar(x,{est:k},ETN[k]);
    A.llamado(x,0);vibra();aviso('Guardado','check');pinta();vista()});
