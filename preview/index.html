@@ -60,12 +60,13 @@ main .hero{background:linear-gradient(120deg,#fff1d9,#e2f4ff);color:#163552;padd
 #reader summary{color:#195172;font-weight:bold;cursor:pointer}.entry{background:#f7fafc;border-radius:10px;padding:10px}
 @media(max-width:540px){.entry{grid-template-columns:repeat(3,minmax(0,1fr))}.entry input{padding:9px 5px}main nav button{padding:8px 10px}.grid label{overflow-wrap:anywhere}button{white-space:normal}summary{font-size:16px}article{padding:14px}.row button{flex-grow:1}}
 }`
-const advice=[['Empieza por el presupuesto del proveedor','Elige un PDF o pulsa «Probar con 18 partidas ficticias». Comprueba los importes antes de aplicar tu incremento.'],['Compara lo mismo','Introduce las dos ofertas sin IVA y añade solo los extras que falten en cada una.'],['Calcula el precio mensual','Ajusta los datos de ejemplo. La cuota objetivo se calcula por puerta y mes.'],['Prepara el reparto','Puedes traer tu presupuesto a la opción B. Añade la reparación y elige cuotas iguales o un coeficiente.'],['Organiza la próxima llamada','Añade una referencia, una fecha y la acción pendiente. Guarda una copia antes de cerrar.']]
+const advice=[['Empieza por el presupuesto del proveedor','1. Abre el PDF o una foto y pulsa «Leer documento».<br>2. Revisa y añade las partidas. Aplica tu incremento y confirma el IVA.<br>3. Completa el cliente y la referencia. Revisa la copia y guarda el PDF.'],['Compara lo mismo','Introduce las dos ofertas sin IVA y añade solo los extras que falten en cada una.'],['Calcula el precio mensual','Ajusta los datos de ejemplo. La cuota objetivo se calcula por puerta y mes.'],['Prepara el reparto','Puedes traer tu presupuesto a la opción B. Añade la reparación y elige cuotas iguales o un coeficiente.'],['Organiza la próxima llamada','Añade una referencia, una fecha y la acción pendiente. Guarda una copia antes de cerrar.']]
 function stylePage(t,id){
 let w=t.contentWindow,d=t.contentDocument,s=d.createElement('style');s.textContent=styles;d.head.append(s)
 if(id==='taller'){
  d.querySelector('section h1').textContent='Presupuesto'
  d.querySelector('section .notice').hidden=true
+ d.querySelector('#reader p').textContent='El PDF original permite comprobar el total en formatos compatibles. Con una foto o captura, revisa las cantidades y precios sugeridos. Si falta algo, abre «Revisar texto» y corrígelo. La lectura se hace en tu dispositivo.'
  d.querySelector('#clean').className='primary'
  d.querySelector('button[onclick="save()"]').className='light'
  let tips=d.createElement('div');tips.id='tips';d.querySelector('nav').after(tips)
