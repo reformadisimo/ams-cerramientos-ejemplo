@@ -19,7 +19,7 @@ module.exports=async(req,res)=>{
  const fail=(status,error)=>res.status(status).json({error})
  if(process.env.VERCEL_ENV!=='preview'||process.env.VERCEL_GIT_COMMIT_REF!=='prueba-ig')return fail(404,'Solo pruebas')
  if(req.method!=='POST'||req.headers.origin!=='https://'+req.headers.host||!timingSafeEqual(createHash('sha256').update(req.headers['x-ams']||'').digest(),Buffer.from(digest,'hex')))return fail(403,'Abre el enlace privado completo.')
- const token=process.env.AI_GATEWAY_API_KEY||process.env.VERCEL_OIDC_TOKEN
+ const token=process.env.AI_GATEWAY_API_KEY||req.headers['x-vercel-oidc-token']||process.env.VERCEL_OIDC_TOKEN
  if(!token)return fail(503,'Conexión de IA no configurada. Usa la lectura local.')
  const photos=req.body?.photos
  if(!Array.isArray(photos)||!photos.length||photos.length>4||photos.some(x=>typeof x!=='string'||!x.startsWith('data:image/jpeg;base64,/9j/')||x.length<100)||photos.reduce((s,x)=>s+x.length,0)>3850000)return fail(400,'Revisa el tamaño y el formato de las fotos.')
