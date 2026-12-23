@@ -1,5 +1,4 @@
 const fs=require('fs')
 if(process.env.VERCEL_ENV==='production')throw Error('Preview only')
-const parts=fs.readdirSync('chunks').sort().map(p=>fs.readFileSync('chunks/'+p))
-fs.writeFileSync('preview/taller.bin',Buffer.concat(parts))
-if(fs.readdirSync('preview').length!==12)throw Error('Missing file')
+fs.mkdirSync('preview',{recursive:true})
+fs.copyFileSync('comunidades.html','preview/index.html')
