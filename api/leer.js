@@ -1,5 +1,5 @@
 const {createHash,timingSafeEqual}=require('node:crypto')
-const digest='34ff1b618ec9497ba28efed251d88c1cdd9fbb327c71608e80fd3d01b53e1837'
+const digest='c1acb2ae969b1b13f7529e6fe1a39e0811d8433be273fade9a1712b4cfa9b7cf'
 const nullable={type:['number','null']}
 const object=properties=>({type:'object',properties,required:Object.keys(properties),additionalProperties:false})
 const schema=object({partidas:{type:'array',items:object({concepto:{type:'string'},cantidad:nullable,unitario:nullable,importe:nullable})},base:nullable,ivaPorcentaje:nullable,cuota:nullable,total:nullable,avisos:{type:'array',items:{type:'string'}}})
@@ -17,7 +17,7 @@ const counts=new Map()
 module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','private, no-store')
  const fail=(status,error)=>res.status(status).json({error})
- if(process.env.VERCEL_ENV!=='preview'||process.env.VERCEL_GIT_COMMIT_REF!=='prueba-ig')return fail(404,'Solo pruebas')
+ if(process.env.VERCEL_ENV!=='preview'||process.env.VERCEL_GIT_COMMIT_REF!=='javi-ig')return fail(404,'Solo pruebas')
  if(req.method!=='POST'||req.headers.origin!=='https://'+req.headers.host||!timingSafeEqual(createHash('sha256').update(req.headers['x-ams']||'').digest(),Buffer.from(digest,'hex')))return fail(403,'Abre el enlace privado completo.')
  const token=process.env.AI_GATEWAY_API_KEY||req.headers['x-vercel-oidc-token']||process.env.VERCEL_OIDC_TOKEN
  if(!token)return fail(503,'Conexión de IA no configurada. Usa la lectura local.')
