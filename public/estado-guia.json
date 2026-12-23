@@ -1,8 +1,12 @@
 {
-  "version": "2026-12-22T09:00",
-  "fecha": "22 de diciembre de 2026",
-  "aviso": "Google Ads ya está verificado, gracias. Te queda el ingreso del artículo de Madridiario (mira las tareas).",
+  "version": "2026-12-23T09:00",
+  "fecha": "23 de diciembre de 2026",
+  "aviso": "Gracias por tu resumen de la campaña. Lo estamos analizando y te contestamos en breve con propuestas.",
   "ultimo": [
+    {
+      "f": "23 dic",
+      "t": "Tu resumen de la campaña de ventanas de PVC\n- **Qué nos cuentas:** unos 30 contactos entre WhatsApp y web y 5 correos, unos 25 presupuestos y ninguno contratado de momento. Unos 5 te dicen que se lo piensan y unos 10 no contestaron a tu petición de medidas. Casi todo eran pisos y ventanas pequeñas, gente que buscaba sobre todo precio. Unos 5 solo querían información de la subvención\n- **Tu sensación:** el mensaje de las ayudas atrajo a gente que te veía como tramitador y no como fabricante e instalador, y los contactos de noviembre, cuando salió la página, te parecieron mejores\n- **Qué hacemos nosotros:** analizamos las búsquedas que trajeron los contactos, damos menos protagonismo a las ayudas y estudiamos tu idea de potenciar las cancelas de aluminio. Te respondemos en breve\n- **Tu idea de la herramienta:** una herramienta que ya lleve tu cabecera y, con un pantallazo del presupuesto de un proveedor, te saque el tuyo en PDF. Nos parece estupenda y la vamos a mirar"
+    },
     {
       "f": "22 dic",
       "t": "Verificación de Google Ads hecha y pago del artículo\n- **Qué nos cuentas:** has enviado los documentos y Google ha dado el OK. Ya no hay riesgo de pausa de los anuncios por este motivo\n- **Madridiario:** preguntas a qué cuenta ingresar y si son 181,50 €: sí, es el total con IVA (150 € + IVA). Los datos van en el correo de hoy\n- **Te toca a ti:** hacer el ingreso y avisarnos (mira las tareas)"
@@ -22,10 +26,6 @@
     {
       "f": "17 dic",
       "t": "Anuncios y artículo de prensa: tu sí\n- **Qué nos cuentas:** entran más peticiones de presupuesto; algunas solo preguntan, otras son de 1 ventana y alguna buena de 6 o más. Ayer te llegaron 3 nuevas por WhatsApp. Has dado unos 5 presupuestos y tienes otros 5 pendientes\n- **Google Ads:** nos dices que adelante; seguimos hasta final de mes con hasta 500 € más\n- **Madridiario:** has dado el OK al artículo sobre el Plan Renove; son 150 € + IVA en un solo pago, aparte de los anuncios"
-    },
-    {
-      "f": "16 dic",
-      "t": "Verificación de Google, hecha\n- **Qué has contado:** has terminado la verificación y Google la da por buena\n- **Qué significa:** tus anuncios saldrán con el nombre de la empresa y la ubicación; no hizo falta el certificado ni el DNI\n- **Te queda:** dejar listo tu WhatsApp Business y la opción de contacto de Instagram (mira las tareas)"
     }
   ],
   "cuentas": {
@@ -70,7 +70,7 @@
       }
     ]
   },
-  "enlace": "#tareas",
+  "enlace": "#ultimo",
   "tareas": [
     {
       "t": "Google Ads: documentos de verificación enviados, ya está\n- Nos dices el 22 de diciembre que la verificación está hecha y que Google ha dado el OK: gracias, y por hacerlo con margen\n- Ya no hay riesgo de que Google pause los anuncios por este motivo\n> No tienes que hacer nada más con esto.",
