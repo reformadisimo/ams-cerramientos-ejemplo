@@ -539,6 +539,32 @@ function guardaEnMovil(x){
 }
 
 // ---------- ficha ----------
+// Ayuda de consulta en la ficha. Abrirla no cambia el estado del contacto.
+function guiaLlamada(x){
+ const nombreAgente=String(D.yo||'').trim().split(/\s+/)[0];
+ const agente=nombreAgente==='Javi'?'Javier':nombreAgente;
+ const saludo='Hola, '+(agente?'soy '+esc(agente)+' de AMS Cerramientos':'te llamo de AMS Cerramientos')+'.';
+ const inicio={
+  nuevo:'Te llamo por tu consulta. ¿Te viene bien hablar un minuto? En AMS primero vemos qué necesitas y luego te explicamos las opciones y el precio. Cuéntame, ¿qué te gustaría resolver?',
+  hablado:'Retomo lo que hablamos. ¿Te viene bien ahora? ¿Qué te falta por aclarar para poder avanzar?',
+  visita:'Te llamo por la visita. ¿Te viene bien hablar un minuto? Antes de cerrar la propuesta, ¿hay algún detalle que quieras que tengamos en cuenta?',
+  presupuesto:'Te llamo por el presupuesto. ¿Te viene bien hablar un minuto? ¿Qué te ha parecido?'
+ };
+ const respuestas=[
+  ['Me parece caro','¿Qué te preocupa más, el importe total o la diferencia con otra oferta? Si quieres, repasamos qué incluye cada una.'],
+  ['Tengo otra oferta más barata','¿Comparamos las mismas medidas, materiales y montaje? A veces la diferencia está en la retirada o los remates.'],
+  ['Me lo tengo que pensar','Claro. ¿Hay algo que te ayudaría a decidir o prefieres que lo dejemos para más adelante?'],
+  ['Solo quiero saber la ayuda','¿Tienes ya contratada la instalación o estás valorando cambiar las ventanas? Si aún lo estás mirando, podemos revisar qué ayuda podría encajar.'],
+  ['No tengo las medidas','¿Te viene bien enviarme una foto y unas medidas aproximadas? Para empezar me sirven de orientación.'],
+  ['Ahora no puedo hablar','Sin problema. ¿Prefieres que te llame en otro momento o lo dejamos aquí?']
+ ];
+ return '<details id="guia-llamada" style="border:1px solid var(--ln);border-radius:14px;background:#f4f8fc;margin:10px 0;color:var(--navy2);font-size:15px;line-height:1.45">'+
+ '<summary style="padding:12px;cursor:pointer;font-weight:750">Guía para la llamada</summary>'+
+ '<div style="padding:0 12px 12px"><div style="background:white;padding:11px;border-radius:10px">'+saludo+' '+(inicio[x.est]||inicio.hablado)+'</div>'+
+ '<p style="margin:10px 0">'+(x.est==='presupuesto'?'Deja que responda antes de explicar el precio.':'Escucha primero. Si procede, pregunta dónde es el trabajo y para cuándo lo necesita.')+'</p>'+
+ '<b>Si te dice…</b>'+respuestas.map(([obj,resp])=>'<details style="border-top:1px solid var(--ln)"><summary style="padding:11px 0;cursor:pointer;font-weight:650">'+obj+'</summary><div style="padding:0 0 12px">'+resp+'</div></details>').join('')+
+ '<div style="padding-top:10px;border-top:1px solid var(--ln)"><b>Para terminar</b><br>Si hay interés, acordad un paso concreto y una fecha. Por ejemplo, «¿Te parece que lo revisemos el jueves por la tarde?». Si no quiere continuar, agradécele su tiempo.</div></div></details>';
+}
 function ficha(id){
  const x=buscar(id);if(!x)return;
  const orden=['nuevo','hablado','visita','presupuesto'];
@@ -575,6 +601,7 @@ function ficha(id){
   let h=cab('¿Cómo va con '+esc(nombre(x))+'?',esc(t.k?t.n:'')+(x.zona?(t.k?' · ':'')+esc(x.zona):'')+(t.k||x.zona?' · ':'')+'entró '+cuando(x.f));
   h+='<div class="caja" style="margin-top:8px">'+ic(o.i)+' <b>'+esc(x.origen||o.n)+'</b>'+(x.pide?'<br>Pide: '+esc(x.pide):'')+'</div>';
   if(tl)h+='<div class="acts"><a href="tel:'+tl+'">'+ic('tel')+'Llamar</a><a class="wa" href="https://wa.me/34'+tl.slice(-9)+'?text='+encodeURIComponent('Hola'+(nombre(x)==='WhatsApp'?'':' '+nombre(x))+', soy '+D.yo+' de AMS Cerramientos. ')+'" target="_blank" rel="noopener">'+WA+'WhatsApp</a><a class="wa chat" href="https://wa.me/34'+tl.slice(-9)+'" target="_blank" rel="noopener">'+WA+'Ver chat</a></div>';
+  if(!cerrado)h+=guiaLlamada(x);
   const mapa=x.dir?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x.dir+(x.zona?', '+x.zona:'')):'';
   h+='<div class="datos">'+(x.correo?'<a href="mailto:'+esc(x.correo)+'">'+ic('arroba')+esc(x.correo)+'</a>':'')+(x.dir?'<a href="'+mapa+'" target="_blank" rel="noopener">'+ic('mapa')+esc(x.dir)+(x.zona?', '+esc(x.zona):'')+'<span class="ir">Cómo llegar</span></a>':'')+(tl.length>=9?'<button class="peq" id="gtel">'+ic('persona')+'Guardar en mi móvil</button>':'')+'<button class="peq" id="fdat">'+ic('lapiz')+(x.tel&&x.correo&&x.dir?'Cambiar datos':'Añadir '+[!x.tel?'teléfono':'',!x.correo?'correo':'',!x.dir?'dirección':''].filter(Boolean).join(', '))+'</button></div>';
   h+='<label class="l">Capturas de la conversación</label><div id="fcap"></div><p class="pista">'+(REAL?'Se guardan en este móvil y también en la base de datos de AMS, con copia de seguridad. Solo las ve tu equipo.':'Se guardan solo en este móvil, no en internet.')+'</p>';
