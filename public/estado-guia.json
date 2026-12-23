@@ -1,8 +1,12 @@
 {
-  "version": "2026-12-23T09:00",
+  "version": "2026-12-23T18:10",
   "fecha": "23 de diciembre de 2026",
-  "aviso": "Gracias por tu resumen de la campaña. Lo estamos analizando y te contestamos en breve con propuestas.",
+  "aviso": "Ig te ha mandado hoy el plan para enero y unas herramientas para probar. Mira lo que te toca.",
   "ultimo": [
+    {
+      "f": "23 dic",
+      "t": "Plan para enero y herramientas\n- **Qué te mandó Ig:** qué aprendimos (de 496 búsquedas que Google nos dejó ver, 438 eran de ayudas) y qué proponemos: empezar el 7 de enero por Alcalá, Villalbilla y alrededores, hablando primero de ventanas y sin subir el presupuesto\n- **Herramientas:** seis para probar (crear presupuesto, comparar ofertas, seguimiento, comunidades, mantenimiento y preparar una junta) y una guía para tus llamadas\n- **Te toca a ti:** contestar dos preguntas y probar (mira las tareas)"
+    },
     {
       "f": "23 dic",
       "t": "Tu resumen de la campaña de ventanas de PVC\n- **Qué nos cuentas:** unos 30 contactos entre WhatsApp y web y 5 correos, unos 25 presupuestos y ninguno contratado de momento. Unos 5 te dicen que se lo piensan y unos 10 no contestaron a tu petición de medidas. Casi todo eran pisos y ventanas pequeñas, gente que buscaba sobre todo precio. Unos 5 solo querían información de la subvención\n- **Tu sensación:** el mensaje de las ayudas atrajo a gente que te veía como tramitador y no como fabricante e instalador, y los contactos de noviembre, cuando salió la página, te parecieron mejores\n- **Qué hacemos nosotros:** analizamos las búsquedas que trajeron los contactos, damos menos protagonismo a las ayudas y estudiamos tu idea de potenciar las cancelas de aluminio. Te respondemos en breve\n- **Tu idea de la herramienta:** una herramienta que ya lleve tu cabecera y, con un pantallazo del presupuesto de un proveedor, te saque el tuyo en PDF. Nos parece estupenda y la vamos a mirar"
@@ -22,10 +26,6 @@
     {
       "f": "20 dic",
       "t": "Tu semana: 22 contactos y 10 presupuestos\n- **Qué nos cuentas:** has entrado en contacto con 22 personas y 10 ya tienen tu presupuesto. Gracias por la lista y por lo del teléfono bajo el nombre\n- **Cómo lo vemos:** las campañas acaban de arrancar, es poco tiempo para valorar y que comparen es lo normal. No te proponemos bajar precios: se gana con confianza y con recomendados\n- **Te proponemos:** tus ideas, un mensaje para tus clientes de siempre y tres WhatsApp listos (mira las tareas)"
-    },
-    {
-      "f": "17 dic",
-      "t": "Anuncios y artículo de prensa: tu sí\n- **Qué nos cuentas:** entran más peticiones de presupuesto; algunas solo preguntan, otras son de 1 ventana y alguna buena de 6 o más. Ayer te llegaron 3 nuevas por WhatsApp. Has dado unos 5 presupuestos y tienes otros 5 pendientes\n- **Google Ads:** nos dices que adelante; seguimos hasta final de mes con hasta 500 € más\n- **Madridiario:** has dado el OK al artículo sobre el Plan Renove; son 150 € + IVA en un solo pago, aparte de los anuncios"
     }
   ],
   "cuentas": {
@@ -70,11 +70,28 @@
       }
     ]
   },
-  "enlace": "#ultimo",
+  "enlace": "#tareas",
   "tareas": [
     {
       "t": "Google Ads: documentos de verificación enviados, ya está\n- Nos dices el 22 de diciembre que la verificación está hecha y que Google ha dado el OK: gracias, y por hacerlo con margen\n- Ya no hay riesgo de que Google pause los anuncios por este motivo\n> No tienes que hacer nada más con esto.",
       "hecho": true
+    },
+    {
+      "t": "Enero: dinos si te encaja el plan y dos preguntas\n- Nos dices que el mensaje de las ayudas no fue acertado: tienes razón, nos pasamos con la subvención. Ig te ha contado qué proponemos\n- Empezar el **7 de enero** por Alcalá, Villalbilla y alrededores, **sin subir el presupuesto** y hablando primero de cambiar las ventanas; la ayuda se comenta después, cuando hables con la persona\n- Reparto orientativo: 40 % ventanas, 25 % puertas de garaje, 20 % cancelas de aluminio (idea tuya), 15 % comunidades y mantenimiento\n- Pregunta 1: ¿qué trabajos te gustaría que te llegaran más en enero?\n- Pregunta 2: en comunidades, ¿te interesa también el mantenimiento o prefieres instalaciones y sustituciones?\n> Contesta por correo, por voz o por audio. Antes de gastar nada, lo decidimos contigo.",
+      "prio": "Importante"
+    },
+    {
+      "t": "Prueba las herramientas para presupuestar (sin prisa)\n- Nos contaste que presupuestar 5 ventanas te lleva más de media hora. Hemos empezado por ahí\n- El enlace al panel privado va en el correo de Ig de hoy. Guárdalo solo para ti: quien lo tenga puede abrirlo\n- Pulsa «Probar un presupuesto de ejemplo» y verás 18 partidas inventadas. Luego prueba con una oferta de proveedor que ya conozcas (usa copias sin datos personales ni bancarios) y, si tienes tres de la misma obra, el comparador\n- Revisa siempre los importes antes de enseñar nada\n> Dinos qué te ahorra tiempo y qué falla. Lo que sobre lo quitamos y lo que falte lo añadimos.",
+      "prio": "Importante"
+    },
+    {
+      "t": "Guía para tus llamadas: abre una ficha y pulsa «Guía para la llamada»\n- Hay tres opciones: A (entrada corta para escuchar al cliente), B (un minuto para presentar AMS) y C (tu propia versión, que se guarda en el móvil)\n- Los guiones son ejemplos: el que vale es el tuyo. Quien te llama no sabe que llevas 27 años instalando ventanas\n- En «Apuntar algo» anota cuál usaste, por ejemplo «B · me manda medidas». Así vemos qué te funciona mejor\n> Si te pide acceso, usa tu enlace personal.",
+      "prio": "Importante",
+      "u": "https://www.amscerramientos.es/mis-contactos/",
+      "b": "Abrir Mis contactos"
+    },
+    {
+      "t": "Retoma los 5 presupuestos que están pensándose\n- Una pregunta sencilla, sin presionar: «¿Te quedó alguna duda? Si quieres, repasamos juntos lo que incluye»\n- Es lo primero que haríamos antes de enero"
     },
     {
       "t": "Madridiario: haz el ingreso de 181,50 € (150 € + IVA)\n- Nos preguntas a qué cuenta y cuánto: el total del artículo del Plan Renove es **181,50 € con IVA incluido**\n- Los datos para la transferencia y la factura van en el correo de hoy que te ha mandado Ig\n- Cuando lo hagas, avísanos con un «hecho»",
