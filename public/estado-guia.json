@@ -1,8 +1,21 @@
 {
-  "version": "2026-12-23T18:10",
-  "fecha": "23 de diciembre de 2026",
-  "aviso": "Ig te ha mandado hoy el plan para enero y unas herramientas para probar. Mira lo que te toca.",
+  "version": "2026-12-24-respuestas-ig",
+  "fecha": "24 de diciembre de 2026",
+  "aviso": "Javi, gracias por responder. Tienes nuestras respuestas y tus mensajes de WhatsApp guardados en la guía.",
   "ultimo": [
+    {
+      "f": "24 dic",
+      "t": "**Ig te responde: el plan de enero**\n- Perfecto, Javi. Arrancaremos a partir del 15 de enero, con ventanas y cancelas de aluminio soldado como prioridades. Proponemos 65 % y 35 %, sin subir el presupuesto, y ajustaremos según resultados.\n- Coincidimos contigo en que el enfoque de subvenciones no fue acertado. Las ayudas serán un argumento adicional, no el reclamo del anuncio.\n- Dejamos aparcados los garajes, las comunidades y el Colegio. Entendemos tu decisión. Las campañas están pausadas."
+    },
+    {
+      "f": "24 dic",
+      "t": "**¿Dónde guardar tus mensajes?**\n- En WhatsApp Business, Herramientas → Respuestas rápidas: pulsa +, pega el texto y ponle un atajo. Escribe / en un chat para recuperar tus mensajes y editarlos antes de enviar.\n- Los textos también están guardados en «Recomendados», en la primera tarea de la guía.",
+      "u": "#tareas"
+    },
+    {
+      "f": "24 dic",
+      "t": "**El resto de tus respuestas**\n- Olga: de acuerdo, no insistimos más por ahora.\n- El número de tu lista: gracias por aclararlo.\n- Madridiario: gracias por avisar del ingreso; comprobamos la recepción.\n- Plan Renove: gracias por ir anotando los contactos y su evolución.\n- Herramientas: prueba las que te sirvan. Si hay alguna tarea diaria que te quite tiempo, cuéntanosla. Podemos desarrollar algo para ayudarte. Cualquier cosa que quieras adaptar, quitar o mejorar, nos lo dices."
+    },
     {
       "f": "23 dic",
       "t": "Plan para enero y herramientas\n- **Qué te mandó Ig:** qué aprendimos (de 496 búsquedas que Google nos dejó ver, 438 eran de ayudas) y qué proponemos: empezar el 7 de enero por Alcalá, Villalbilla y alrededores, hablando primero de ventanas y sin subir el presupuesto\n- **Herramientas:** seis para probar (crear presupuesto, comparar ofertas, seguimiento, comunidades, mantenimiento y preparar una junta) y una guía para tus llamadas\n- **Te toca a ti:** contestar dos preguntas y probar (mira las tareas)"
@@ -29,7 +42,7 @@
     }
   ],
   "cuentas": {
-    "ads": "Tu cuenta de Google Ads (con tu Gmail amscerramientos@gmail.com) está conectada con Casiopea 360 y la sigues controlando tú. Desde el 1 de diciembre están en marcha los anuncios de ventanas, con unos 500 € al mes repartidos de lunes a jueves, de 8:00 a 22:00; desde el 10 de diciembre llevan el Plan Renove como gancho y apuntan a la página de la ayuda. Las cancelas están en pausa. Quien paga ya es AMS CERRAMIENTOS Y SERVICIOS, S.L., con tu tarjeta de siempre. El 17 de diciembre nos confirmaste que sigamos hasta final de mes, con hasta 500 € más. La verificación del anunciante está completa: el 22 de diciembre Javi nos dijo que envió los documentos que pidió Google y que Google dio el OK. La extensión de llamada de la campaña Zona norte ya marca tu móvil nuevo, el 654 12 89 99. Facebook e Instagram: la página de Facebook nueva la creas tú (la de Raúl se elimina) y luego nos das acceso como socio.",
+    "ads": "Tu cuenta de Google Ads está a nombre de AMS y conectada con Casiopea 360; tú la sigues controlando. El 24 de diciembre hemos verificado que las siete campañas están pausadas, sin cambiar sus presupuestos. Prepararemos el nuevo enfoque de ventanas y cancelas de aluminio soldado para el 15 de enero, sin activar nada de momento. La verificación del anunciante está completa. Quien paga es AMS CERRAMIENTOS Y SERVICIOS, S.L., con tu tarjeta de siempre. Facebook e Instagram: la página de Facebook nueva la creas tú (la de Raúl se elimina) y luego nos das acceso como socio.",
     "analytics": "Ya tienes tu propia cuenta de Google Analytics, creada por ti con tu correo de Gmail de empresa, y nos has dado acceso de administrador. Nos has pasado el código de medición para conectarla con la web nueva.",
     "dominio": "Tuyo, en DonDominio, a tu nombre, y se renueva solo. Tu web nueva está en amscerramientos.es desde el 2 de noviembre. Tu correo info@amscerramientos.es también está ya en DonDominio (desde el 3 de noviembre), a tu nombre, y desde el 11 de noviembre lo recibes bien en tu Outlook.",
     "search": "Search Console: ya eres propietario con amscerramientos@gmail.com. Le hemos enviado a Google el mapa de tu web nueva (70 páginas). Clarity (cómo se mueve la gente por la web): ya estás dentro como administrador. Bing: entra una vez en bing.com/webmasters con tu Gmail y pulsa «Importar».",
@@ -48,40 +61,40 @@
   ],
   "nuevas": [],
   "popup": {
-    "etiqueta": "Hola de nuevo, Javi",
-    "titulo": "Todo es tuyo. Tú tienes el control.",
-    "intro": "Todo lo de AMS está a tu nombre y lo pagas tú directamente. Nosotros solo entramos porque tú nos invitas, y nos puedes quitar cuando quieras:",
+    "etiqueta": "Hola, Javi",
+    "titulo": "Ya tienes nuestras respuestas",
+    "intro": "Gracias por contestar. Hemos adaptado el plan de enero y te dejamos tus mensajes a mano.",
     "items": [
       {
-        "t": "Tu guía de control: todo lo tuyo, en una página (guárdala en PDF).",
-        "h": "https://www.amscerramientos.es/todo-es-tuyo"
+        "t": "Ver las respuestas de Ig",
+        "h": "#est-n"
       },
       {
-        "t": "Tu correo ya está en DonDominio, a tu nombre. Ya no dependes de Raúl.",
-        "h": "#tareas"
-      },
-      {
-        "t": "Tus contactos, en Excel cuando quieras, desde tu libreta.",
-        "h": "#tareas"
-      },
-      {
-        "t": "Lo que te toca a ti, en una lista.",
+        "t": "Guardar y recuperar tus mensajes de WhatsApp",
         "h": "#tareas"
       }
     ]
   },
-  "enlace": "#tareas",
+  "enlace": "#est-n",
   "tareas": [
+    {
+      "t": "Recomendados: un mensaje bonito para tus clientes de siempre (decides tú)\n**Respuesta de Ig: dónde guardar los mensajes**\n1. En tu iPhone abre WhatsApp Business y entra en Herramientas → Respuestas rápidas.\n2. Pulsa +, pega uno de los mensajes de abajo, asigna un atajo (presupuesto, medidas, seguimiento o recomendados) y guarda.\n3. Cuando estés en un chat, escribe / y elige el mensaje que quieres. Puedes adaptarlo antes de enviarlo. No se envía solo.\n- También los dejamos guardados aquí, en esta misma tarea, para que siempre puedas recuperarlos.\n> Si se te atasca, dinos dónde y te ayudamos.\n- Mientras tanto, tres mensajes cortos para copiar y pegar:\n> **Con presupuesto:** «Hola, soy Javier de AMS. ¿Has podido mirar el presupuesto? Si tienes otro, mándamelo y lo vemos juntos, sin compromiso. Si te encaja, también te cuento opciones de pago y de ayudas.»\n> **Sin medidas:** «Hola, soy Javier de AMS. Para darte el precio me basta con unas fotos de las ventanas desde dentro. Con eso lo calculo yo.»\n> **Para saber por qué no sigue:** «Hola, soy Javier de AMS. ¿Al final lo has decidido? Si ha sido por precio, plazo u otra cosa, dímelo con confianza. Me ayuda mucho a mejorar. Gracias.»\n> **Recomendados:** «Hola, soy Javier de AMS. Si conoces a alguien que esté pensando en cambiar sus ventanas o instalar una cancela, estaremos encantados de ayudarle. Muchas gracias por recomendarnos y por confiar en nosotros.»",
+      "prio": "Importante",
+      "hecho": false,
+      "u": "https://faq.whatsapp.com/1791149784551042/?cms_platform=iphone",
+      "b": "Ayuda de WhatsApp Business"
+    },
     {
       "t": "Google Ads: documentos de verificación enviados, ya está\n- Nos dices el 22 de diciembre que la verificación está hecha y que Google ha dado el OK: gracias, y por hacerlo con margen\n- Ya no hay riesgo de que Google pause los anuncios por este motivo\n> No tienes que hacer nada más con esto.",
       "hecho": true
     },
     {
-      "t": "Enero: dinos si te encaja el plan y dos preguntas\n- Nos dices que el mensaje de las ayudas no fue acertado: tienes razón, nos pasamos con la subvención. Ig te ha contado qué proponemos\n- Empezar el **7 de enero** por Alcalá, Villalbilla y alrededores, **sin subir el presupuesto** y hablando primero de cambiar las ventanas; la ayuda se comenta después, cuando hables con la persona\n- Reparto orientativo: 40 % ventanas, 25 % puertas de garaje, 20 % cancelas de aluminio (idea tuya), 15 % comunidades y mantenimiento\n- Pregunta 1: ¿qué trabajos te gustaría que te llegaran más en enero?\n- Pregunta 2: en comunidades, ¿te interesa también el mantenimiento o prefieres instalaciones y sustituciones?\n> Contesta por correo, por voz o por audio. Antes de gastar nada, lo decidimos contigo.",
-      "prio": "Importante"
+      "t": "Enero: dinos si te encaja el plan y dos preguntas\n**Respuesta de Ig (24 de diciembre)**\n- Perfecto, Javi. Empezamos a partir del **15 de enero**. Nos centraremos en ventanas y cancelas de aluminio soldado. Como punto de partida proponemos 65 % ventanas y 35 % cancelas, sin subir el presupuesto; lo ajustaremos según los resultados y lo que nos digas.\n- Coincidimos contigo: el mensaje de las ayudas no fue acertado. Las subvenciones seguirán en los contenidos de la web, pero la publicidad se orientará a quienes buscan una instalación, calidad y buen servicio.\n- Dejamos aparcados los garajes, las comunidades y el contacto con el Colegio. No tiene sentido generar trabajo que no quieras atender o para el que no tengas equipo.\n> Todas las campañas están pausadas. Nada se activará de momento.",
+      "prio": "Importante",
+      "hecho": true
     },
     {
-      "t": "Prueba las herramientas para presupuestar (sin prisa)\n- Nos contaste que presupuestar 5 ventanas te lleva más de media hora. Hemos empezado por ahí\n- El enlace al panel privado va en el correo de Ig de hoy. Guárdalo solo para ti: quien lo tenga puede abrirlo\n- Pulsa «Probar un presupuesto de ejemplo» y verás 18 partidas inventadas. Luego prueba con una oferta de proveedor que ya conozcas (usa copias sin datos personales ni bancarios) y, si tienes tres de la misma obra, el comparador\n- Revisa siempre los importes antes de enseñar nada\n> Dinos qué te ahorra tiempo y qué falla. Lo que sobre lo quitamos y lo que falte lo añadimos.",
+      "t": "Prueba las herramientas para presupuestar (sin prisa)\n- Nos contaste que presupuestar 5 ventanas te lleva más de media hora. Hemos empezado por ahí\n- El enlace al panel privado va en el correo de Ig de hoy. Guárdalo solo para ti: quien lo tenga puede abrirlo\n- Pulsa «Probar un presupuesto de ejemplo» y verás 18 partidas inventadas. Luego prueba con una oferta de proveedor que ya conozcas (usa copias sin datos personales ni bancarios) y, si tienes tres de la misma obra, el comparador\n- Revisa siempre los importes antes de enseñar nada\n> Dinos qué te ahorra tiempo y qué falla. Lo que sobre lo quitamos y lo que falte lo añadimos.\n**Respuesta de Ig:** Ve probando el presupuestador, el comparador y el seguimiento cuando tengas tiempo. Si hay una tarea que te quite mucho tiempo o te falta alguna herramienta, cuéntanosla. Seguramente podamos desarrollarte algo para automatizarla o simplificarla. Cualquier cosa que quieras cambiar, quitar o mejorar nos lo dices.",
       "prio": "Importante"
     },
     {
@@ -94,12 +107,14 @@
       "t": "Retoma los 5 presupuestos que están pensándose\n- Una pregunta sencilla, sin presionar: «¿Te quedó alguna duda? Si quieres, repasamos juntos lo que incluye»\n- Es lo primero que haríamos antes de enero"
     },
     {
-      "t": "Madridiario: haz el ingreso de 181,50 € (150 € + IVA)\n- Nos preguntas a qué cuenta y cuánto: el total del artículo del Plan Renove es **181,50 € con IVA incluido**\n- Los datos para la transferencia y la factura van en el correo de hoy que te ha mandado Ig\n- Cuando lo hagas, avísanos con un «hecho»",
-      "prio": "Importante"
+      "t": "Madridiario: haz el ingreso de 181,50 € (150 € + IVA)\n**Respuesta de Ig:** Perfecto, Javi, gracias por avisarnos de que has realizado el ingreso. Comprobaremos la recepción; por ahora no tienes que hacer nada más.",
+      "prio": "Importante",
+      "hecho": true
     },
     {
-      "t": "Olga (dos viviendas en Madrid): ya le has escrito, ahora toca esperar su respuesta\n- Es un correo que te llegó directo, enviado a varias empresas a la vez: **quiere comparar**. Con el correo completo vimos que sabe lo que quiere y **pide una visita**, así que sí merece la pena ir a verlo\n- Pide cambiar ventanas y puertas exteriores en dos viviendas (9 y 5 piezas), PVC o aluminio con rotura de puente térmico, y acogerse al Plan Renove con el presupuesto separado y con IVA\n- Horquilla solo para ti, sin el recargo de zona norte (no sabemos el código postal): **8.200 a 13.300 € + IVA** las dos juntas, más unos 250 € por los 2 motores de persiana\n- Cuando conteste: acuerda día y hora para medir, y **no bajes el precio para competir**. El precio lo decides tú al medir\n> Nos cuentas lo que te diga y lo apuntamos.",
-      "prio": "Importante"
+      "t": "Olga (dos viviendas en Madrid): ya le has escrito, ahora toca esperar su respuesta\n**Respuesta de Ig:** De acuerdo, Javi. Ya le has pedido el teléfono dos veces y no contesta. Lo dejamos en espera, sin insistir ni desplazarte. Si vuelve a contactar, lo retomamos.",
+      "prio": "Importante",
+      "hecho": true
     },
     {
       "t": "Contacto de Sanchinarro (28050): tú decides el precio cuando la llames\n- Es un aviso puntual: no te vamos a escribir cada vez que entre un contacto bueno; esta vez queríamos ir coordinados\n- Es un contacto que ha llegado por la web, con 18 ventanas y un motor de persiana, en Ana de Austria (Madrid, zona norte). Ella no ha visto ningún precio: escribió las medidas a mano en el formulario\n- Con tus tarifas y el 25 % de zona norte que nos dijiste, sale entre **6.300 y 10.200 € + IVA**. Sin ese 25 %, entre 5.100 y 8.200 € + IVA. Falta saber si quiere aluminio o PVC\n- Las medidas son aproximadas y hay ventanas muy pequeñas (45 x 26, 38 x 70): conviene medir\n- Ana de Austria parece una zona de pisos y no de chalets, así que **tú decides** si aplicas el 25 % o no\n> Regla de las zonas norte: si alguien pone en la calculadora un código postal de esa zona (28050, 28109, 28043, 28042, 28860, 28120, 28707), el precio que ve ya lleva el 25 % más. Si te llega un contacto de ahí sin haber usado la calculadora, no ha visto ese precio y lo dices tú.",
@@ -110,11 +125,8 @@
       "prio": "Importante"
     },
     {
-      "t": "Recomendados: un mensaje bonito para tus clientes de siempre (decides tú)\n- Tu mejor aliado es la gente a la que ya le has cambiado las ventanas y está contenta\n- Si te parece bien, te preparamos un correo y un WhatsApp bonitos para que los reenvíen a familiares y vecinos. Dinos solo «sí» y nos ponemos\n- Si quisieras un detalle para quien te recomiende, lo pensamos juntos; eso lo decides tú\n- Mientras tanto, tres mensajes cortos para copiar y pegar:\n> **Con presupuesto:** «Hola, soy Javier de AMS. ¿Has podido mirar el presupuesto? Si tienes otro, mándamelo y lo vemos juntos, sin compromiso. Si te encaja, también te cuento opciones de pago y de ayudas.»\n> **Sin medidas:** «Hola, soy Javier de AMS. Para darte el precio me basta con unas fotos de las ventanas desde dentro. Con eso lo calculo yo.»\n> **Para saber por qué no sigue:** «Hola, soy Javier de AMS. ¿Al final lo has decidido? Si ha sido por precio, plazo u otra cosa, dímelo con confianza. Me ayuda mucho a mejorar. Gracias.»",
-      "prio": "Importante"
-    },
-    {
-      "t": "Un número de tu lista: ¿550 o 5.500?\n- En el contacto 697 352 382 pone «unas 6 ventanas y 1 cerramiento, unos 550 más IVA». Creemos que será un despiste y que son 5.500\n- Confírmanoslo y lo dejamos bien apuntado"
+      "t": "Un número de tu lista: ¿550 o 5.500?\n**Respuesta de Ig:** Perfecto, gracias por aclararnos que son 5.500 €. Queda confirmado.",
+      "hecho": true
     },
     {
       "t": "Artículo en Madridiario: dijiste que sí\n- Hemos visto tu OK al artículo del Plan Renove (150 € + IVA, un solo pago)\n- Te avisamos cuando esté publicado",
@@ -133,7 +145,7 @@
       "prio": "Importante"
     },
     {
-      "t": "Decide tú: ¿probamos los anuncios con el Plan Renove?\n- Dijiste que sí y ya están en marcha\n- Gracias por avisarnos de la ayuda y por comprobar lo de Fenercom",
+      "t": "Decide tú: ¿probamos los anuncios con el Plan Renove?\n- Probamos los anuncios del Plan Renove; tras tu valoración, ya se han pausado. Mantendremos la información en la web para búsquedas orgánicas.",
       "prio": "Muy importante",
       "hecho": true
     },
@@ -142,8 +154,9 @@
       "prio": "Muy importante"
     },
     {
-      "t": "Plan Renove: apunta cada contacto que te entre\n- Dijiste que desde hoy lo vas a apuntar: perfecto\n- Anota por dónde llegó (WhatsApp, llamada o correo), si es de tu zona y si tiene ventanas que cambiar\n- El lunes te preguntamos cuántos han sido y cuáles eran buenos; con eso afinamos los anuncios\n- Si algún precio de la calculadora no te cuadra, dínoslo y lo ajustamos\n- Ya nos has contado que llevas unos 5 presupuestos dados y otros 5 pendientes: gracias. Cuando puedas, dinos cuáles de los pendientes son de varias ventanas",
-      "prio": "Muy importante"
+      "t": "Plan Renove: apunta cada contacto que te entre\n**Respuesta de Ig:** Perfecto, Javi. Gracias por apuntar los contactos. Sigue anotando cómo evolucionan: si piden medidas, si has pasado presupuesto y si finalmente contratan. Nos ayudará a mejorar la calidad de la publicidad.",
+      "prio": "Muy importante",
+      "hecho": true
     },
     {
       "t": "Deja tu WhatsApp Business listo (10 minutos)\n- Ya sabemos que los clientes te escriben al **654 12 89 99**: la web y las redes ya lo llevan\n- **1.** Pon el logo de AMS como foto y rellena el perfil: nombre AMS Cerramientos, descripción corta, horario (8 a 14 y 15 a 19), correo y web. Los textos van en el correo de hoy\n- **2.** Activa en Herramientas el mensaje de saludo y el de ausencia (los tienes escritos en el correo del 14 de diciembre)\n- **3.** Enlázalo con Facebook e Instagram, en Herramientas. Si te sale «la página no existe», mira en la app de Facebook, en tu foto de perfil, si «AMS Cerramientos» aparece en tus páginas. Si no, estás en otra cuenta de Facebook. Mándanos un pantallazo y lo vemos. Puede esperar\n- **4.** Instagram: añade la opción de contacto del perfil\n> Cuando acabes, mándanos dos pantallazos: tu WhatsApp Business configurado y la opción de contacto de Instagram. Te lo recordamos paso a paso en el correo de hoy.",
