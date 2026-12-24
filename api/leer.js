@@ -17,7 +17,7 @@ const counts=new Map()
 module.exports=async(req,res)=>{
  res.setHeader('Cache-Control','private, no-store')
  const fail=(status,error)=>res.status(status).json({error})
- if(process.env.VERCEL_ENV!=='preview'||process.env.VERCEL_GIT_COMMIT_REF!=='javi-ig')return fail(404,'Solo pruebas')
+ if(process.env.VERCEL_ENV!=='preview'||!['javi-ig','javi-presupuesto-fiel'].includes(process.env.VERCEL_GIT_COMMIT_REF))return fail(404,'Solo pruebas')
  if(req.method!=='POST'||req.headers.origin!=='https://'+req.headers.host||!timingSafeEqual(createHash('sha256').update(req.headers['x-ams']||'').digest(),Buffer.from(digest,'hex')))return fail(403,'Abre el enlace privado completo.')
  const token=process.env.AI_GATEWAY_API_KEY||req.headers['x-vercel-oidc-token']||process.env.VERCEL_OIDC_TOKEN
  if(!token)return fail(503,'Conexión de IA no configurada. Usa la lectura local.')
