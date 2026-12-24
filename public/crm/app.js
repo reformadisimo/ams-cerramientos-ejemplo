@@ -400,6 +400,9 @@ function vista(){
   }
   h+='<p class="nota">'+ic('ojo')+' Tu facturación es tuya: las cifras que pones se quedan en tu móvil. Solo nos llega el porcentaje de cada trabajo frente a tu media. Con eso sabemos qué anuncios traen los mejores trabajos y dónde poner el dinero.</p>';
  }
+ if(tab==='mensajes'){
+  $('tit').textContent='Mis mensajes';$('sub').textContent='Tus textos, siempre a mano';h=vistaMensajes();
+ }
  if(tab==='aj'){
   $('tit').textContent='Ajustes';$('sub').textContent='Se tocan una vez y ya';
   if(REAL)h='<div class="caja">'+ic('persona')+' Estás como <b>'+esc(D.yo)+'</b>. Este enlace es solo tuyo: no lo reenvíes. Para dar de alta a alguien de tu equipo, escríbenos y le mandamos el suyo.</div>';
