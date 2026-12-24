@@ -1,11 +1,11 @@
 {
-  "version": "2026-12-24-presupuestador-fiel",
+  "version": "2026-12-24-presupuestador-valoracion",
   "fecha": "24 de diciembre de 2026",
   "aviso": "Javi, ya puedes probar el presupuestador con IA desde el CRM y desde esta guía.",
   "ultimo": [
     {
       "f": "24 dic",
-      "t": "**Javi, nuevo presupuestador listo para probar**\n- Siguiendo tu idea, puedes partir de una foto o PDF del proveedor, cambiar el logo, cliente y los importes, añadir el montaje y descargar el PDF conservando dibujos y textos técnicos.\n> Pruébalo cuando puedas y dinos si hay algo que podamos mejorar. Si Vercel pide acceso, abre el enlace privado del correo del 23 de diciembre.",
+      "t": "**Javi, nuevo presupuestador listo para probar**\n- Siguiendo tu idea, puedes partir de una foto o PDF del proveedor, cambiar el logo, cliente y los importes, añadir el montaje y descargar el PDF conservando dibujos y textos técnicos.\n> Pruébalo con una oferta que conozcas bien y dinos, por favor, si es exactamente lo que estabas esperando. Si no, cuéntanos qué cambiarías o qué falta. Lo adaptamos a tu forma de trabajar. Si Vercel pide acceso, abre el enlace privado del correo del 23 de diciembre.",
       "u": "https://ams-cerramientos-ejemplo-git-javi-ig-refomadisimo-s-projects.vercel.app/presupuesto-fiel.html"
     },
     {
@@ -110,7 +110,7 @@
       "hecho": true
     },
     {
-      "t": "Prueba las herramientas para presupuestar (sin prisa)\n**Javi, ya hemos adaptado el presupuestador a tu forma de trabajar.**\n- Haz una foto, pega un pantallazo o sube el PDF del proveedor (sin datos personales ni bancarios).\n- Pulsa «Leer oferta con IA», escribe el nombre del cliente y cuánto quieres subir cada precio. Añade el montaje y selecciona el IVA que corresponda.\n- Revisa las partidas y los dibujos y descarga el PDF de AMS. Conserva los textos técnicos y dibujos de la oferta original.\n- Lo hemos probado con 44 partidas reales anonimizadas: todas cuadraron en la lectura principal; 14 necesitaron una comprobación manual adicional.\n- La herramienta está en pruebas. Si te pide iniciar sesión en Vercel, entra primero desde el enlace privado que te enviamos el 23 de diciembre y pulsa «Nuevo: del pantallazo al PDF».\n> Pruébala con una oferta que conozcas bien y dinos si te ahorra tiempo, qué sobra o qué necesitas que cambiemos. Nosotros nos encargamos de los ajustes. No envíes un presupuesto sin revisarlo.",
+      "t": "Prueba las herramientas para presupuestar (sin prisa)\n**Javi, ya hemos adaptado el presupuestador a tu forma de trabajar.**\n- Haz una foto, pega un pantallazo o sube el PDF del proveedor (sin datos personales ni bancarios).\n- Pulsa «Leer oferta con IA», escribe el nombre del cliente y cuánto quieres subir cada precio. Añade el montaje y selecciona el IVA que corresponda.\n- Revisa las partidas y los dibujos y descarga el PDF de AMS. Conserva los textos técnicos y dibujos de la oferta original.\n- Lo hemos probado con 44 partidas reales anonimizadas: todas cuadraron en la lectura principal; 14 necesitaron una comprobación manual adicional.\n- La herramienta está en pruebas. Si te pide iniciar sesión en Vercel, entra primero desde el enlace privado que te enviamos el 23 de diciembre y pulsa «Nuevo: del pantallazo al PDF».\n> Pruébalo con una oferta que conozcas bien y dinos, por favor, si es exactamente lo que estabas esperando. Si no, cuéntanos qué cambiarías o qué falta. Lo adaptamos a tu forma de trabajar. No envíes un presupuesto sin revisarlo.",
       "prio": "Importante",
       "u": "https://ams-cerramientos-ejemplo-git-javi-ig-refomadisimo-s-projects.vercel.app/presupuesto-fiel.html",
       "b": "Probar el nuevo presupuestador"
