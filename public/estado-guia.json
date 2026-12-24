@@ -1,8 +1,13 @@
 {
-  "version": "2026-12-24-mis-mensajes",
+  "version": "2026-12-24-presupuestador-fiel",
   "fecha": "24 de diciembre de 2026",
-  "aviso": "Javi, ya tienes una biblioteca de mensajes en el CRM, además de las respuestas de hoy.",
+  "aviso": "Javi, ya puedes probar el presupuestador con IA desde el CRM y desde esta guía.",
   "ultimo": [
+    {
+      "f": "24 dic",
+      "t": "**Javi, nuevo presupuestador listo para probar**\n- Siguiendo tu idea, puedes partir de una foto o PDF del proveedor, cambiar el logo, cliente y los importes, añadir el montaje y descargar el PDF conservando dibujos y textos técnicos.\n> Pruébalo cuando puedas y dinos si hay algo que podamos mejorar. Si Vercel pide acceso, abre el enlace privado del correo del 23 de diciembre.",
+      "u": "https://ams-cerramientos-ejemplo-git-javi-ig-refomadisimo-s-projects.vercel.app/presupuesto-fiel.html"
+    },
     {
       "f": "24 dic",
       "t": "**Javi, ya tienes Mis mensajes dentro de tu CRM**\n- Nos preguntabas dónde guardar los mensajes. Hemos añadido esta opción a Mis contactos para que tengas los textos siempre a mano: copiar, editar y añadir otros tuyos.\n- Entra como siempre con tu enlace personal. Pulsa «Mensajes» en el menú inferior o «Mis mensajes» en Hoy. Se guardan en el dispositivo y nada se envía solo.\n> ¿Te resulta útil? Si necesitas alguna otra herramienta para ahorrar tiempo, cuéntanoslo.",
@@ -105,8 +110,10 @@
       "hecho": true
     },
     {
-      "t": "Prueba las herramientas para presupuestar (sin prisa)\n- Nos contaste que presupuestar 5 ventanas te lleva más de media hora. Hemos empezado por ahí\n- El enlace al panel privado va en el correo de Ig de hoy. Guárdalo solo para ti: quien lo tenga puede abrirlo\n- Pulsa «Probar un presupuesto de ejemplo» y verás 18 partidas inventadas. Luego prueba con una oferta de proveedor que ya conozcas (usa copias sin datos personales ni bancarios) y, si tienes tres de la misma obra, el comparador\n- Revisa siempre los importes antes de enseñar nada\n> Dinos qué te ahorra tiempo y qué falla. Lo que sobre lo quitamos y lo que falte lo añadimos.\n**Respuesta de Ig:** Ve probando el presupuestador, el comparador y el seguimiento cuando tengas tiempo. Si hay una tarea que te quite mucho tiempo o te falta alguna herramienta, cuéntanosla. Seguramente podamos desarrollarte algo para automatizarla o simplificarla. Cualquier cosa que quieras cambiar, quitar o mejorar nos lo dices.",
-      "prio": "Importante"
+      "t": "Prueba las herramientas para presupuestar (sin prisa)\n**Javi, ya hemos adaptado el presupuestador a tu forma de trabajar.**\n- Haz una foto, pega un pantallazo o sube el PDF del proveedor (sin datos personales ni bancarios).\n- Pulsa «Leer oferta con IA», escribe el nombre del cliente y cuánto quieres subir cada precio. Añade el montaje y selecciona el IVA que corresponda.\n- Revisa las partidas y los dibujos y descarga el PDF de AMS. Conserva los textos técnicos y dibujos de la oferta original.\n- Lo hemos probado con 44 partidas reales anonimizadas: todas cuadraron en la lectura principal; 14 necesitaron una comprobación manual adicional.\n- La herramienta está en pruebas. Si te pide iniciar sesión en Vercel, entra primero desde el enlace privado que te enviamos el 23 de diciembre y pulsa «Nuevo: del pantallazo al PDF».\n> Pruébala con una oferta que conozcas bien y dinos si te ahorra tiempo, qué sobra o qué necesitas que cambiemos. Nosotros nos encargamos de los ajustes. No envíes un presupuesto sin revisarlo.",
+      "prio": "Importante",
+      "u": "https://ams-cerramientos-ejemplo-git-javi-ig-refomadisimo-s-projects.vercel.app/presupuesto-fiel.html",
+      "b": "Probar el nuevo presupuestador"
     },
     {
       "t": "Guía para tus llamadas: abre una ficha y pulsa «Guía para la llamada»\n- Hay tres opciones: A (entrada corta para escuchar al cliente), B (un minuto para presentar AMS) y C (tu propia versión, que se guarda en el móvil)\n- Los guiones son ejemplos: el que vale es el tuyo. Quien te llama no sabe que llevas 27 años instalando ventanas\n- En «Apuntar algo» anota cuál usaste, por ejemplo «B · me manda medidas». Así vemos qué te funciona mejor\n> Si te pide acceso, usa tu enlace personal.",
