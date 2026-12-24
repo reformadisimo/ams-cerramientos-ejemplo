@@ -1,7 +1,7 @@
 (function(root,factory){const api=factory();if(typeof module==='object')module.exports=api;else root.AMSFiel=api})(typeof globalThis!=='undefined'?globalThis:this,function(){
  const money=c=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(c/100);
  const cents=n=>Math.round((Number(n)+Number.EPSILON)*100);
- const finite=n=>n!==''&&n!==null&&Number.isFinite(Number(n));
+ const finite=n=>n!==''&&n!==null&&n!==undefined&&Number.isFinite(Number(n));
  function calculate(rows,percent,montaje,iva){
   if(!finite(percent)||Number(percent)<-100||Number(percent)>1000||!finite(montaje)||Number(montaje)<0||!finite(iva)||Number(iva)<0||Number(iva)>100)throw Error('Revisa incremento, montaje e IVA.');
   const result=rows.map((r,i)=>{
@@ -36,6 +36,16 @@
   });
   return canvas;
  }
+ function audit(rows,sourceTotals){
+  const source=(sourceTotals||[]).filter(t=>finite(t.base)).at(-1);
+  const known=rows.length&&rows.every(r=>finite(r.qty)&&Number(r.qty)>0&&finite(r.unit)&&Number(r.unit)>=0);
+  const cost=known?rows.reduce((s,r)=>s+Math.round(cents(r.unit)*Number(r.qty)),0):null;
+  const mismatch=source&&cost!==null&&Math.abs(cost-cents(source.base))>1;
+  const errors=rows.filter(r=>finite(r.originalAmount)&&finite(r.qty)&&finite(r.unit)&&Math.abs(Math.round(cents(r.unit)*Number(r.qty))-cents(r.originalAmount))>1);
+  const seen=new Set(),duplicates=rows.filter(r=>{const key=(r.page??'manual')+'|'+String(r.pos).trim().toLowerCase();if(seen.has(key))return true;seen.add(key);return false});
+  const uncertain=rows.filter(r=>r.verify!==true);
+  return {source,cost,mismatch:!!mismatch,errors,duplicates,uncertain,blocked:!!mismatch||errors.length>0||duplicates.length>0};
+ }
  function parseInstruction(str){
   const s=String(str).toLowerCase(),num=x=>Number(x.includes(',')?x.replaceAll('.','').replace(',','.'): /^\d{1,3}(?:\.\d{3})+$/.test(x)?x.replaceAll('.',''):x);
   const number='(-?\\d+(?:[.,]\\d+)*)';
@@ -43,5 +53,5 @@
   const m=s.match(new RegExp('montaje[^\\d]{0,24}'+number))||s.match(new RegExp(number+'\\s*(?:€|euros?)?\\s*(?:de|para|por)\\s+(?:el\\s+)?montaje'));
   return {percent:p?num(p[1]):null,montaje:m?num(m[1]):null};
  }
- return {calculate,normalize,render,parseInstruction,money,cents};
+ return {calculate,normalize,render,parseInstruction,money,cents,audit};
 });
