@@ -1,8 +1,12 @@
 {
-  "version": "2026-12-24-presupuestador-valoracion",
+  "version": "2026-12-24T17:55",
   "fecha": "24 de diciembre de 2026",
-  "aviso": "Javi, ya puedes probar el presupuestador con IA desde el CRM y desde esta guía.",
+  "aviso": "",
   "ultimo": [
+    {
+      "f": "24 dic",
+      "t": "**Tu aviso: te pide contraseña y no ves el correo del 23**\n- Gracias por decírnoslo, Javi. No tienes que hacer nada raro: el enlace de prueba del presupuestador no debería pedirte contraseña.\n- Lo estamos mirando para dejártelo abierto sin contraseñas. Te escribimos en cuanto esté.\n> Mientras tanto, no hace falta que hagas nada y no pierdes nada."
+    },
     {
       "f": "24 dic",
       "t": "**Javi, nuevo presupuestador listo para probar**\n- Siguiendo tu idea, puedes partir de una foto o PDF del proveedor, cambiar el logo, cliente y los importes, añadir el montaje y descargar el PDF conservando dibujos y textos técnicos.\n> Pruébalo con una oferta que conozcas bien y dinos, por favor, si es exactamente lo que estabas esperando. Si no, cuéntanos qué cambiarías o qué falta. Lo adaptamos a tu forma de trabajar. Si Vercel pide acceso, abre el enlace privado del correo del 23 de diciembre.",
