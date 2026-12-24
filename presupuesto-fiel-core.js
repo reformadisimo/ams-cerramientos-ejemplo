@@ -59,7 +59,16 @@
    if(median<8||gaps.some(g=>Math.abs(g-median)>Math.max(3,median*.18)))continue;
    const edges=[0];for(let x=1;x<W-1;x++){let n=0;for(let y=top.end+1;y<head.start;y++)if(dark(x,y))n++;if(n/Math.max(1,head.start-top.end-1)>=.90){if(x-edges.at(-1)>3)edges.push(x)}}edges.push(W);
    if(edges.length<5)continue;
-   const u=Number(layout.unitColumn),v=Number(layout.amountColumn),di=Number(layout.discountColumn);if(!Number.isInteger(u)||!Number.isInteger(v)||u<1||v<1||u===v||u>=edges.length||v>=edges.length)continue;
+   let u=Number(layout.unitColumn),v=Number(layout.amountColumn),di=Number(layout.discountColumn);
+   // A narrow discount column between two similarly-sized monetary columns is a
+   // physical signature, independent of how the vision model counts the header.
+   if(di>0){
+    const candidates=[];const width=k=>edges[k]-edges[k-1];
+    for(let k=3;k+2<edges.length-1;k++){const a=width(k),b=width(k+1),c=width(k+2);if(a>=18&&c>=18&&b>=8&&b<Math.min(a,c)*.72&&Math.abs(a-c)<Math.max(a,c)*.25&&width(k-1)>a*.75)candidates.push([k,k+2,k+1])}
+    if(candidates.length!==1)continue;
+    const candidate=candidates[0];if(Math.abs(candidate[1]-v)>1)continue;[u,v,di]=candidate;
+   }else if(v!==u+1||u<3)continue;
+   if(!Number.isInteger(u)||!Number.isInteger(v)||u<3||v<1||u===v||u>=edges.length||v>=edges.length)continue;
    if(edges[u]-edges[u-1]<18||edges[v]-edges[v-1]<18)continue;
    let boxes=[];
    for(let j=0;j<rows.length;j++){
