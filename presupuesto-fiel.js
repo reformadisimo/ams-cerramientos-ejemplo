@@ -68,7 +68,11 @@ $('read').onclick=async()=>{
    allRows.push(...local);
    for(const b of data.recuadros||[]){let pg=Number(b.page)+offset-1,match=local.find(r=>r.page===pg+1&&r.pos===b.pos);let box=A.normalize({x:b.x,y:b.y,w:b.w,h:b.h,type:b.type,rowId:match?.id,label:b.label});if(box&&pg>=offset&&pg<Math.min(offset+1,pages.length)){if(box.type!=='mask'&&!match)box.type='mask';allBoxes.push({pg,box})}}
    const aligned=A.gridBoxes(pages[offset].src,local,data.grid)||A.positionBoxes(pages[offset].src,local,data.grid);
-   if(aligned){allBoxes=allBoxes.filter(x=>x.pg!==offset||(data.grid?.kind==='positions'&&x.box.type==='mask'));for(const box of aligned)allBoxes.push({pg:offset,box});notices.push('Tabla alineada con las líneas reales de la captura. Revisa las celdas y cualquier cabecera comercial.')}
+   if(aligned){const retained=allBoxes.filter(x=>x.pg===offset&&x.box.type==='mask');allBoxes=allBoxes.filter(x=>x.pg!==offset);
+   if(data.grid?.kind==='positions'){for(const item of retained){const box=item.box,start=box.y,end=box.y+box.h;
+    // Only keep the portion of a suggested commercial mask outside technical bands.
+    for(const [a,b] of [[start,Math.min(end,aligned.protectedStart-2)],[Math.max(start,aligned.protectedEnd+2),end]]){if(b-a>=4){const clipped=A.normalize({...box,y:a,h:b-a});if(clipped)allBoxes.push({pg:offset,box:clipped})}}
+   }}for(const box of aligned)allBoxes.push({pg:offset,box});notices.push('Tabla alineada con las líneas reales de la captura. Revisa las celdas y cualquier cabecera comercial.')}
    if(data.base!=null||data.iva!=null)allTotals.push({base:data.base,iva:data.iva});notices.push(...(data.avisos||[]));
   }
   if(!allRows.length)throw Error('No se han reconocido partidas. Puedes añadirlas manualmente.');

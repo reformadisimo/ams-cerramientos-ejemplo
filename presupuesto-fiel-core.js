@@ -89,7 +89,7 @@
   const darkness=(x,y)=>{const k=(y*W+x)*4;return Math.max(px[k],px[k+1],px[k+2])<180};
   let bands=[];
   for(let y=0;y<H;y++){let n=0;for(let x=0;x<W;x++)if(orange(x,y))n++;if(n/W>.16){let q=bands.at(-1);if(q&&y===q.end+1)q.end=y;else bands.push({start:y,end:y})}}
-  bands=bands.filter(b=>b.end-b.start>=Math.max(4,H*.009)&&b.end-b.start<=H*.05);
+  const allBands=bands;bands=bands.filter(b=>b.end-b.start>=Math.max(4,H*.009)&&b.end-b.start<=H*.05);
   if(bands.length!==rows.length*2)return null;
   const out=[];
   for(let j=0;j<rows.length;j++){
@@ -101,6 +101,17 @@
    let [u,v]=groups;const split=(u.end+v.start)/2; if(v.start-u.end<W*.018)return null;
    const box=(x0,x1,type)=>({x:x0/W*1000,y:(b.start+1)/H*1000,w:(x1-x0)/W*1000,h:(b.end-b.start-1)/H*1000,type,rowId:rows[j].id,label:'Precio '+rows[j].pos});
    out.push(box(Math.max(W*.7,u.start-W*.025),split-2,'unit'),box(split+2,Math.min(W,v.end+W*.004),'amount'));
+  }
+  const first=bands[0].start,last=bands.at(-1).end;
+  out.protectedStart=first/H*1000;out.protectedEnd=last/H*1000;
+  // A continuation page has a short header, before the first technical band.
+  // Never allow a commercial mask into the drawings or description area.
+  if(first/H<.16){out.push({x:0,y:0,w:1000,h:Math.max(4,(first-3)/H*1000),type:'mask',label:'Cabecera / suma y sigue anterior'})}
+  // The totals box in this template is bounded by two thin colored rules
+  // immediately after the final price band (not by hallucinated coordinates).
+  const rules=allBands.filter(b=>b.start>last+H*.008&&b.start<last+H*.14&&b.end-b.start<Math.max(4,H*.009));
+  if(rules.length===2&&rules[1].start-rules[0].end>=H*.025&&rules[1].start-rules[0].end<=H*.09){
+   out.push({x:30,y:(rules[0].start-2)/H*1000,w:940,h:(rules[1].end-rules[0].start+5)/H*1000,type:'mask',label:'Base, IVA y total antiguos'});
   }
   return out;
  }
