@@ -67,6 +67,8 @@ $('read').onclick=async()=>{
    let local=(data.partidas||[]).map(r=>({id:'r'+(++id),pos:r.pos,desc:r.desc,qty:r.qty,unit:r.unit,originalAmount:r.amount,verify:r.verified===true,page:Number(r.page)+offset}));
    allRows.push(...local);
    for(const b of data.recuadros||[]){let pg=Number(b.page)+offset-1,match=local.find(r=>r.page===pg+1&&r.pos===b.pos);let box=A.normalize({x:b.x,y:b.y,w:b.w,h:b.h,type:b.type,rowId:match?.id,label:b.label});if(box&&pg>=offset&&pg<Math.min(offset+1,pages.length)){if(box.type!=='mask'&&!match)box.type='mask';allBoxes.push({pg,box})}}
+   const aligned=A.gridBoxes(pages[offset].src,local,data.grid)||A.positionBoxes(pages[offset].src,local,data.grid);
+   if(aligned){allBoxes=allBoxes.filter(x=>x.pg!==offset||(data.grid?.kind==='positions'&&x.box.type==='mask'));for(const box of aligned)allBoxes.push({pg:offset,box});notices.push('Tabla alineada con las líneas reales de la captura. Revisa las celdas y cualquier cabecera comercial.')}
    if(data.base!=null||data.iva!=null)allTotals.push({base:data.base,iva:data.iva});notices.push(...(data.avisos||[]));
   }
   if(!allRows.length)throw Error('No se han reconocido partidas. Puedes añadirlas manualmente.');

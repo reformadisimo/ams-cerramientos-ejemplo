@@ -24,7 +24,7 @@
   ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.drawImage(source,0,0,W,H);
   boxes.forEach((raw,i)=>{
    const b=normalize(raw);if(!b)return;
-   const x=Math.floor(b.x*W/1000),y=Math.floor(b.y*H/1000),w=Math.ceil(b.w*W/1000)+1,h=Math.ceil(b.h*H/1000)+1;
+   const x=Math.floor(b.x*W/1000),y=Math.floor(b.y*H/1000),w=Math.ceil(b.w*W/1000),h=Math.ceil(b.h*H/1000);
    ctx.fillStyle='#fff';ctx.fillRect(x,y,w,h);
    const item=result?.rows?.find(r=>r.id===b.rowId);
    if(item&&b.type!=='mask'){
@@ -46,6 +46,55 @@
   const uncertain=rows.filter(r=>r.verify!==true);
   return {source,cost,mismatch:!!mismatch,errors,duplicates,uncertain,blocked:!!mismatch||errors.length>0||duplicates.length>0};
  }
+ function gridBoxes(canvas,rows,layout){
+  const W=canvas.width,H=canvas.height;
+  if(!layout||layout.kind!=='grid'||rows.length<2||rows.length>60||W<200||H<100)return null;
+  const px=canvas.getContext('2d').getImageData(0,0,W,H).data;
+  const dark=(x,y)=>(px[(y*W+x)*4]+px[(y*W+x)*4+1]+px[(y*W+x)*4+2])/3<170;
+  const lines=[];
+  for(let y=0;y<H;y++){let n=0;for(let x=0;x<W;x++)if(dark(x,y))n++;if(n/W>=.35){const last=lines.at(-1);if(last&&y-last.end<=1){last.end=y;last.score=Math.max(last.score,n/W)}else lines.push({start:y,end:y,score:n/W})}}
+  for(let i=0;i+rows.length+1<lines.length;i++){
+   const top=lines[i],head=lines[i+1];if(top.score<.75||head.score<.75||head.start-top.end<8||head.start-top.end>H*.2)continue;
+   const body=lines.slice(i+1,i+rows.length+2),gaps=body.slice(1).map((b,j)=>b.start-body[j].end);const median=[...gaps].sort((a,b)=>a-b)[Math.floor(gaps.length/2)];
+   if(median<8||gaps.some(g=>Math.abs(g-median)>Math.max(3,median*.18)))continue;
+   const edges=[0];for(let x=1;x<W-1;x++){let n=0;for(let y=top.end+1;y<head.start;y++)if(dark(x,y))n++;if(n/Math.max(1,head.start-top.end-1)>=.90){if(x-edges.at(-1)>3)edges.push(x)}}edges.push(W);
+   if(edges.length<5)continue;
+   const u=Number(layout.unitColumn),v=Number(layout.amountColumn),di=Number(layout.discountColumn);if(!Number.isInteger(u)||!Number.isInteger(v)||u<1||v<1||u===v||u>=edges.length||v>=edges.length)continue;
+   if(edges[u]-edges[u-1]<18||edges[v]-edges[v-1]<18)continue;
+   let boxes=[];
+   for(let j=0;j<rows.length;j++){
+    const y=body[j].end+1,h=body[j+1].start-y;
+    for(const [col,type] of [[u,'unit'],[v,'amount'],...(Number.isInteger(di)&&di>0&&di<edges.length&&di!==u&&di!==v?[[di,'mask']]:[])]){
+     const x=edges[col-1]+1,w=edges[col]-x-1;if(w<8||h<5)return null;
+     boxes.push({x:x/W*1000,y:y/H*1000,w:w/W*1000,h:h/H*1000,type,rowId:type==='mask'?null:rows[j].id,label:'Celda '+rows[j].pos});
+    }
+   }
+   return boxes;
+  }
+  return null;
+ }
+ function positionBoxes(canvas,rows,layout){
+  const W=canvas.width,H=canvas.height;if(layout?.kind!=='positions'||rows.length<1||W<350||H<350)return null;
+  const px=canvas.getContext('2d').getImageData(0,0,W,H).data;
+  const orange=(x,y)=>{const k=(y*W+x)*4,r=px[k],g=px[k+1],b=px[k+2];return r>=230&&r-g>=10&&g-b>=10&&r-b>=23&&g>=130};
+  const darkness=(x,y)=>{const k=(y*W+x)*4;return Math.max(px[k],px[k+1],px[k+2])<180};
+  let bands=[];
+  for(let y=0;y<H;y++){let n=0;for(let x=0;x<W;x++)if(orange(x,y))n++;if(n/W>.16){let q=bands.at(-1);if(q&&y===q.end+1)q.end=y;else bands.push({start:y,end:y})}}
+  bands=bands.filter(b=>b.end-b.start>=Math.max(4,H*.009)&&b.end-b.start<=H*.05);
+  if(bands.length!==rows.length*2)return null;
+  const out=[];
+  for(let j=0;j<rows.length;j++){
+   const h=bands[j*2],b=bands[j*2+1];if(b.start-h.end<H*.06)return null;
+   let xs=[];
+   for(let x=Math.floor(W*.7);x<W;x++){let n=0;for(let y=b.start+2;y<=b.end-2;y++)if(darkness(x,y))n++;if(n>0)xs.push(x)}
+   let groups=[];for(const x of xs){const g=groups.at(-1);if(g&&x-g.end<=Math.max(5,W*.01))g.end=x;else groups.push({start:x,end:x})}
+   if(groups.length!==2||groups.some(g=>g.end-g.start<W*.018||g.end-g.start>W*.085))return null;
+   let [u,v]=groups;const split=(u.end+v.start)/2; if(v.start-u.end<W*.018)return null;
+   const box=(x0,x1,type)=>({x:x0/W*1000,y:(b.start+1)/H*1000,w:(x1-x0)/W*1000,h:(b.end-b.start-1)/H*1000,type,rowId:rows[j].id,label:'Precio '+rows[j].pos});
+   out.push(box(Math.max(W*.7,u.start-W*.025),split-2,'unit'),box(split+2,Math.min(W,v.end+W*.004),'amount'));
+  }
+  return out;
+ }
  function parseInstruction(str){
   const s=String(str).toLowerCase(),num=x=>Number(x.includes(',')?x.replaceAll('.','').replace(',','.'): /^\d{1,3}(?:\.\d{3})+$/.test(x)?x.replaceAll('.',''):x);
   const number='(-?\\d+(?:[.,]\\d+)*)';
@@ -53,5 +102,5 @@
   const m=s.match(new RegExp('montaje[^\\d]{0,24}'+number))||s.match(new RegExp(number+'\\s*(?:€|euros?)?\\s*(?:de|para|por)\\s+(?:el\\s+)?montaje'));
   return {percent:p?num(p[1]):null,montaje:m?num(m[1]):null};
  }
- return {calculate,normalize,render,parseInstruction,money,cents,audit};
+ return {calculate,normalize,render,parseInstruction,money,cents,audit,gridBoxes,positionBoxes};
 });
