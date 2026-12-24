@@ -286,6 +286,68 @@ const lista=(a,txt,ico)=>a.length?a.map(x=>card(x,x.est==='nuevo')).join(''):'<d
 function medalla(n){return n>=5?'¡Mes redondo!':n>=3?'Buen ritmo.':n>=1?'Ya hay uno. A por más.':'Todavía ninguno. Llegarán.'}
 const buscar=x=>D.L.find(y=>String(y.id)===String(x));
 
+// ---------- Mis mensajes: biblioteca de plantillas de este dispositivo ----------
+function claveMensajes(){return K+'-mensajes-'+encodeURIComponent(D.rol||'')+'-'+encodeURIComponent(D.yo||'')}
+function mensajesIniciales(){
+ const agente=String(D.yo||'Javi').trim().split(/\s+/)[0],saludo='Hola, soy '+(agente==='Javi'?'Javier':agente)+' de AMS. ';
+ return [
+  {id:'presupuesto',titulo:'Consultar un presupuesto',texto:saludo+'¿Has podido mirar el presupuesto? Si tienes otro, mándamelo y lo vemos juntos, sin compromiso. Si te encaja, también te cuento opciones de pago y de ayudas.'},
+  {id:'medidas',titulo:'Pedir fotos o medidas',texto:saludo+'Para darte un precio orientativo, envíame unas fotos de las ventanas desde dentro y, si puedes, sus medidas aproximadas. Con eso empezamos.'},
+  {id:'seguimiento',titulo:'Saber por qué no sigue',texto:saludo+'¿Al final lo has decidido? Si ha sido por precio, plazo u otra cosa, dímelo con confianza. Me ayuda mucho a mejorar. Gracias.'},
+  {id:'recomendados',titulo:'Pedir una recomendación',texto:saludo+'Si conoces a alguien que esté pensando en cambiar sus ventanas o instalar una cancela, estaremos encantados de ayudarle. Muchas gracias por recomendarnos y por confiar en nosotros.'}
+ ];
+}
+function misMensajes(){
+ const guardados=lsg(claveMensajes(),null);
+ return Array.isArray(guardados)?guardados.filter(m=>m&&typeof m.id==='string'&&typeof m.titulo==='string'&&typeof m.texto==='string'):mensajesIniciales();
+}
+function guardarMensajes(lista){
+ try{localStorage.setItem(claveMensajes(),JSON.stringify(lista));return true}
+ catch(e){aviso('No se pudo guardar en este navegador.','x');return false}
+}
+function vistaMensajes(){
+ const lista=misMensajes();
+ return '<button class="big" id="mensaje-nuevo">'+ic('mas')+'Añadir un mensaje</button>'+
+ '<p class="pista" style="margin:12px 0 16px">Guarda tus textos habituales, cópialos y pégalos donde quieras. No se envían solos.</p>'+
+ (lista.length?lista.map((m,i)=>'<article class="card" style="padding:16px"><b style="white-space:normal;overflow-wrap:anywhere">'+esc(m.titulo)+'</b><p style="white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;margin:10px 0 14px">'+esc(m.texto)+'</p><div class="acts" style="flex-wrap:wrap"><button type="button" class="wa" data-mcopy="'+i+'">'+ic('doc')+'Copiar</button><button type="button" data-medit="'+i+'">'+ic('lapiz')+'Editar</button></div></article>').join(''):'<div class="vacio">'+ic('bocadillo')+'Todavía no tienes mensajes. Añade uno con el botón de arriba.</div>')+
+ '<p class="pista">'+ic('ojo')+' Tus mensajes se guardan en este navegador, no en la nube. Evita añadir datos personales de clientes.</p>';
+}
+async function copiarMensaje(m){
+ if(!m)return;
+ try{await navigator.clipboard.writeText(m.texto);aviso('Copiado. Pégalo en WhatsApp o donde quieras.','check')}
+ catch(e){
+  abre(cab('Copiar mensaje','Mantén pulsado el texto y selecciona Copiar.')+'<textarea id="mensaje-copia" class="t" rows="7" readonly></textarea>');
+  $('mensaje-copia').value=m.texto;$('mensaje-copia').focus();$('mensaje-copia').select()
+ }
+}
+function editarMensaje(i){
+ const lista=misMensajes(),m=Number.isInteger(i)?lista[i]:null;
+ abre(cab(m?'Editar mensaje':'Nuevo mensaje','Dale un nombre para encontrarlo fácilmente.')+
+ '<label class="l" for="mensaje-titulo">Nombre del mensaje</label><input id="mensaje-titulo" class="t" maxlength="80" placeholder="Ej.: Presupuesto pendiente">'+
+ '<label class="l" for="mensaje-texto">Texto</label><textarea id="mensaje-texto" class="t" rows="7" maxlength="3000" placeholder="Escribe tu mensaje aquí."></textarea>'+
+ '<p id="mensaje-error" class="pista" role="status"></p><button class="big" id="mensaje-save" style="margin-top:12px">Guardar mensaje</button>'+
+ (m?'<button type="button" class="peq" id="mensaje-delete" style="width:100%;margin-top:12px;color:var(--ko)">Eliminar mensaje</button>':''));
+ $('mensaje-titulo').value=m?m.titulo:'';$('mensaje-texto').value=m?m.texto:'';
+ $('mensaje-save').onclick=()=>{
+  const titulo=$('mensaje-titulo').value.trim(),texto=$('mensaje-texto').value.trim();
+  if(!titulo||!texto){$('mensaje-error').textContent='Escribe un nombre y un mensaje.';return}
+  const actual=misMensajes(),pos=m?actual.findIndex(x=>x.id===m.id):-1;
+  if(m&&pos<0){$('mensaje-error').textContent='Este mensaje ya no está disponible.';return}
+  const item={id:m?m.id:'m-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),titulo,texto};
+  if(m)actual[pos]=item;else actual.unshift(item);
+  if(!guardarMensajes(actual))return;cierra();vista();aviso('Mensaje guardado en este navegador.','check');
+ };
+ if(m){let confirmar=false;$('mensaje-delete').onclick=()=>{
+  if(!confirmar){confirmar=true;$('mensaje-delete').textContent='¿Seguro? Toca otra vez para eliminar';return}
+  if(!guardarMensajes(misMensajes().filter(x=>x.id!==m.id)))return;cierra();vista();aviso('Mensaje eliminado.','check')
+ }}
+}
+function enlazaMensajes(){
+ const n=$('mensaje-nuevo');if(n)n.onclick=()=>editarMensaje();
+ document.querySelectorAll('[data-mcopy]').forEach(b=>b.onclick=()=>copiarMensaje(misMensajes()[+b.dataset.mcopy]));
+ document.querySelectorAll('[data-medit]').forEach(b=>b.onclick=()=>editarMensaje(+b.dataset.medit));
+}
+
 // ---------- vistas ----------
 function vista(){
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
@@ -297,7 +359,7 @@ function vista(){
   $('tit').textContent='Hola, '+D.yo;
   $('sub').textContent=nuevos.length?(nuevos.length===1?'Una persona espera tu llamada':nuevos.length+' personas esperan tu llamada'):'Nadie esperando. Todo al día.';
   const TH=tocaHacer();
-  h='<button class="big" id="nuevo">'+ic('mas')+'Apuntar a alguien</button>'+botonCaptura+
+  h='<button class="big" id="nuevo">'+ic('mas')+'Apuntar a alguien</button>'+botonCaptura+'<button class="big gris" data-ir="mensajes" style="min-height:50px;padding:12px;margin:0 0 16px">'+ic('bocadillo')+'Mis mensajes</button>'+
    (TH.length?'<h2>Toca preguntar<span class="n">'+TH.length+'</span></h2>'+TH.map(cardToca).join(''):'')+
    '<h2>Para llamar'+(nuevos.length?'<span class="n">'+nuevos.length+'</span>':'')+'</h2>'+lista(nuevos,'Nadie esperando. Los que piden presupuesto por la web aparecerán aquí solos.')+
    '<h2>En marcha'+(curso.length?'<span class="n">'+curso.length+'</span>':'')+'</h2>'+lista(curso,'Nada en marcha ahora mismo.','casa')+
@@ -353,6 +415,7 @@ function vista(){
  $('v').innerHTML=h;enlaza();
 }
 function enlaza(){
+ enlazaMensajes();
  document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>ficha(b.dataset.f));
  document.querySelectorAll('[data-ll]').forEach(a=>a.addEventListener('click',()=>{const x=buscar(a.dataset.ll);if(x){A.llamado(x,hoy());setTimeout(vista,800)}}));
  document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const x=buscar(b.dataset.h);A.llamado(x,0);A.cambiar(x,{est:'hablado'},'Ya hemos hablado');vibra();aviso('Apuntado: ya habéis hablado','check');vista()});

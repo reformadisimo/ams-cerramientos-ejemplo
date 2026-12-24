@@ -1,8 +1,13 @@
 {
-  "version": "2026-12-24-respuestas-ig",
+  "version": "2026-12-24-mis-mensajes",
   "fecha": "24 de diciembre de 2026",
-  "aviso": "Javi, gracias por responder. Tienes nuestras respuestas y tus mensajes de WhatsApp guardados en la guía.",
+  "aviso": "Javi, ya tienes una biblioteca de mensajes en el CRM, además de las respuestas de hoy.",
   "ultimo": [
+    {
+      "f": "24 dic",
+      "t": "**Javi, ya tienes Mis mensajes dentro de tu CRM**\n- Nos preguntabas dónde guardar los mensajes. Hemos añadido esta opción a Mis contactos para que tengas los textos siempre a mano: copiar, editar y añadir otros tuyos.\n- Entra como siempre con tu enlace personal. Pulsa «Mensajes» en el menú inferior o «Mis mensajes» en Hoy. Se guardan en el dispositivo y nada se envía solo.\n> ¿Te resulta útil? Si necesitas alguna otra herramienta para ahorrar tiempo, cuéntanoslo.",
+      "u": "https://www.amscerramientos.es/mis-contactos/"
+    },
     {
       "f": "24 dic",
       "t": "**Ig te responde: el plan de enero**\n- Perfecto, Javi. Arrancaremos a partir del 15 de enero, con ventanas y cancelas de aluminio soldado como prioridades. Proponemos 65 % y 35 %, sin subir el presupuesto, y ajustaremos según resultados.\n- Coincidimos contigo en que el enfoque de subvenciones no fue acertado. Las ayudas serán un argumento adicional, no el reclamo del anuncio.\n- Dejamos aparcados los garajes, las comunidades y el Colegio. Entendemos tu decisión. Las campañas están pausadas."
@@ -63,14 +68,18 @@
   "popup": {
     "etiqueta": "Hola, Javi",
     "titulo": "Ya tienes nuestras respuestas",
-    "intro": "Gracias por contestar. Hemos adaptado el plan de enero y te dejamos tus mensajes a mano.",
+    "intro": "Ya tienes una biblioteca de mensajes en el CRM y nuestras respuestas al plan de enero.",
     "items": [
       {
         "t": "Ver las respuestas de Ig",
         "h": "#est-n"
       },
       {
-        "t": "Guardar y recuperar tus mensajes de WhatsApp",
+        "t": "Abrir Mis mensajes en tu CRM",
+        "h": "https://www.amscerramientos.es/mis-contactos/"
+      },
+      {
+        "t": "Ver los textos y cómo guardarlos",
         "h": "#tareas"
       }
     ]
@@ -78,11 +87,13 @@
   "enlace": "#est-n",
   "tareas": [
     {
-      "t": "Recomendados: un mensaje bonito para tus clientes de siempre (decides tú)\n**Respuesta de Ig: dónde guardar los mensajes**\n1. En tu iPhone abre WhatsApp Business y entra en Herramientas → Respuestas rápidas.\n2. Pulsa +, pega uno de los mensajes de abajo, asigna un atajo (presupuesto, medidas, seguimiento o recomendados) y guarda.\n3. Cuando estés en un chat, escribe / y elige el mensaje que quieres. Puedes adaptarlo antes de enviarlo. No se envía solo.\n- También los dejamos guardados aquí, en esta misma tarea, para que siempre puedas recuperarlos.\n> Si se te atasca, dinos dónde y te ayudamos.\n- Mientras tanto, tres mensajes cortos para copiar y pegar:\n> **Con presupuesto:** «Hola, soy Javier de AMS. ¿Has podido mirar el presupuesto? Si tienes otro, mándamelo y lo vemos juntos, sin compromiso. Si te encaja, también te cuento opciones de pago y de ayudas.»\n> **Sin medidas:** «Hola, soy Javier de AMS. Para darte el precio me basta con unas fotos de las ventanas desde dentro. Con eso lo calculo yo.»\n> **Para saber por qué no sigue:** «Hola, soy Javier de AMS. ¿Al final lo has decidido? Si ha sido por precio, plazo u otra cosa, dímelo con confianza. Me ayuda mucho a mejorar. Gracias.»\n> **Recomendados:** «Hola, soy Javier de AMS. Si conoces a alguien que esté pensando en cambiar sus ventanas o instalar una cancela, estaremos encantados de ayudarle. Muchas gracias por recomendarnos y por confiar en nosotros.»",
+      "t": "Recomendados: un mensaje bonito para tus clientes de siempre (decides tú)\n**Respuesta de Ig: dónde guardar los mensajes**\n1. En tu iPhone abre WhatsApp Business y entra en Herramientas → Respuestas rápidas.\n2. Pulsa +, pega uno de los mensajes de abajo, asigna un atajo (presupuesto, medidas, seguimiento o recomendados) y guarda.\n3. Cuando estés en un chat, escribe / y elige el mensaje que quieres. Puedes adaptarlo antes de enviarlo. No se envía solo.\n- También los dejamos guardados aquí, en esta misma tarea, para que siempre puedas recuperarlos.\n> Si se te atasca, dinos dónde y te ayudamos.\n- Mientras tanto, tres mensajes cortos para copiar y pegar:\n> **Con presupuesto:** «Hola, soy Javier de AMS. ¿Has podido mirar el presupuesto? Si tienes otro, mándamelo y lo vemos juntos, sin compromiso. Si te encaja, también te cuento opciones de pago y de ayudas.»\n> **Sin medidas:** «Hola, soy Javier de AMS. Para darte el precio me basta con unas fotos de las ventanas desde dentro. Con eso lo calculo yo.»\n> **Para saber por qué no sigue:** «Hola, soy Javier de AMS. ¿Al final lo has decidido? Si ha sido por precio, plazo u otra cosa, dímelo con confianza. Me ayuda mucho a mejorar. Gracias.»\n> **Recomendados:** «Hola, soy Javier de AMS. Si conoces a alguien que esté pensando en cambiar sus ventanas o instalar una cancela, estaremos encantados de ayudarle. Muchas gracias por recomendarnos y por confiar en nosotros.»\n**Novedad: Mis mensajes en tu CRM**\n- Además, te lo hemos dejado todavía más fácil: abre Mis contactos y toca «Mis mensajes» en la pantalla Hoy o «Mensajes» en el menú de abajo.\n- Tienes los cuatro textos preparados. Puedes copiarlos para pegarlos en WhatsApp, editarlos, crear otros propios y eliminar los que no utilices.\n- Los cambios se guardan en el navegador de ese dispositivo. No se envía ningún mensaje automáticamente. Prueba la opción y dinos si te resulta cómoda.",
       "prio": "Importante",
       "hecho": false,
       "u": "https://faq.whatsapp.com/1791149784551042/?cms_platform=iphone",
-      "b": "Ayuda de WhatsApp Business"
+      "b": "Ayuda de WhatsApp Business",
+      "u2": "https://www.amscerramientos.es/mis-contactos/",
+      "b2": "Abrir el CRM"
     },
     {
       "t": "Google Ads: documentos de verificación enviados, ya está\n- Nos dices el 22 de diciembre que la verificación está hecha y que Google ha dado el OK: gracias, y por hacerlo con margen\n- Ya no hay riesgo de que Google pause los anuncios por este motivo\n> No tienes que hacer nada más con esto.",
